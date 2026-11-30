@@ -47,7 +47,7 @@ Noctara-dots bridges this gap by unifying these components into a consistent, mo
 
 <p align="center">
   <img
-    src="assets/showcase.gif"
+    src="assets/rice-showcase.gif"
     width="100%"
     alt="Noctara-dots Desktop Showcase"
   >
