@@ -20,23 +20,6 @@
 
 ---
 
-## 📌 Table of Contents
-
-- [Overview](#-overview)
-- [Why Noctara-dots?](#-why-noctara-dots)
-- [Showcase](#-showcase)
-- [Features](#-features)
-- [Software Used](#-software-used)
-- [Documentation](#-documentation)
-- [Quick Start](#-quick-start)
-- [Keybindings](#%EF%B8%8F-keybindings)
-- [Default Applications](#-default-applications)
-- [Wallpapers](#-wallpapers)
-- [Repository Structure](#-repository-structure)
-- [Credits](#%EF%B8%8F-credits)
-
----
-
 ## ✨ Overview
 
 **Noctara-dots** is a modular, ready-to-use desktop rice for **Arch Linux**, built around **Noctalia v5** for both **Niri** and **Hyprland** Wayland compositors.
@@ -62,48 +45,52 @@ Noctara-dots bridges this gap by unifying these components into a consistent, mo
 
 ## 🖼 Showcase
 
+<p align="center">
+  <img
+    src="assets/showcase.gif"
+    width="100%"
+    alt="Noctara-dots Desktop Showcase"
+  >
+</p>
+
 <details>
-<summary><strong>🌙 Desktop</strong></summary>
+<summary><strong>📸 View Full Showcase</strong></summary>
 
 <br>
 
-![](assets/desktop-cc.png)
-
-</details>
-
-<details>
-<summary><strong>💻 Terminal Setup</strong></summary>
-
-<br>
-
-![](assets/terminal-setup.png)
-
-</details>
-
-<details>
-<summary><strong>📝 Neovim Setup</strong></summary>
-
-<br>
-
-![](assets/nvim-setup.png)
-
-</details>
-
-<details>
-<summary><strong>🪟 Niri Overview</strong></summary>
-
-<br>
-
-![](assets/niri-overview.png)
-
-</details>
-
-<details>
-<summary><strong>📊 Resource Monitor</strong></summary>
-
-<br>
-
-![](assets/resources.png)
+<table>
+  <tr>
+    <td align="center">
+      <strong>🌙 Desktop</strong>
+      <br><br>
+      <img src="assets/desktop-cc.png" width="100%" alt="Desktop">
+    </td>
+    <td align="center">
+      <strong>💻 Terminal Setup</strong>
+      <br><br>
+      <img src="assets/terminal-setup.png" width="100%" alt="Terminal Setup">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>📝 Neovim Setup</strong>
+      <br><br>
+      <img src="assets/nvim-setup.png" width="100%" alt="Neovim Setup">
+    </td>
+    <td align="center">
+      <strong>🪟 Niri Overview</strong>
+      <br><br>
+      <img src="assets/niri-overview.png" width="100%" alt="Niri Overview">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <strong>📊 Resource Monitor</strong>
+      <br><br>
+      <img src="assets/resources.png" width="100%" alt="Resource Monitor">
+    </td>
+  </tr>
+</table>
 
 </details>
 
@@ -111,11 +98,11 @@ Noctara-dots bridges this gap by unifying these components into a consistent, mo
 
 ## ✨ Features
 
-- 🚀 **Automated Installer:** Setup script handles packages, dependencies, and shell selection.
-- 📦 **Smart Backups:** Automatic backup and restore support for existing configuration files.
-- 🧩 **Fully Modular:** Clean, organized directory structure for easy customization.
-- 🪟 **Compositor Support:** Out-of-the-box profiles for **Niri**, **Hyprland** and **Mango**.
-- 💻 **Complete Workflow:** Integrated terminal apps, media tools, and resource monitoring.
+- 🎨 **Dynamic Theming:** A unified color scheme that adapts to your wallpaper, keeping your entire desktop visually consistent.
+- 🐾 **Pokémon Terminal:** A terminal featuring Pokémon GIFs that match your current wallpaper, bringing a little personality to your workflow.
+- 🪟 **Compositor Support:** Ready-to-use configurations for **Niri**, **Hyprland**, and **Mango**.
+- 💻 **Complete Workflow:** An integrated collection of terminal applications, media tools, and system monitoring utilities for a seamless desktop experience.
+- 🚀 **Automated Installer:** A streamlined setup script that handles packages, dependencies, shell selection, and configuration setup automatically.
 
 ---
 
@@ -261,7 +248,7 @@ You can mix and match components however you'd like.
 | 📝 Code Editor  | VSCodium    |
 | 📖 Notes        | Obsidian    |
 | 📂 File Manager | Thunar      |
-| 🎵 Music        | Spotify     |
+| 🎵 Music        | Sonora      |
 
 All shortcuts are configured around these applications by default, but changing them only requires editing a few lines thanks to the modular configuration.
 

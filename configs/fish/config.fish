@@ -4,4 +4,8 @@ if status is-interactive
     set fish_greeting
 end
 
+if status is-interactive
+    pokefetch
+end
+
 starship init fish | source

@@ -1,23 +1,25 @@
 config_version = 20
 
 [accessibility]
-ui_scale = 0.80000000447034836
+ui_scale = 0.8000000044703484
 
 [audio]
 colorize_icons = true
 enable_sounds = true
 
 [bar]
-order = [ "default" ]
+order = [ "Utils" ]
 
-    [bar.default]
-    capsule_thickness = 0.92999998293817043
+    [bar.Utils]
+    capsule_padding = 7.0
+    capsule_radius = 0
+    capsule_thickness = 0.8999999836087227
     center = [ "cat", "clock" ]
     color = "primary"
     concave_edge_corners = false
     contact_shadow = true
-    end = [ "audio_visualizer", "media", "group:g1" ]
-    font_family = "Thunderman"
+    end = [ "group:g2", "group:g1" ]
+    font_family = "Minecraft"
     icon_color = "#FFFFFF"
     margin_ends = 0
     padding = 13
@@ -26,17 +28,33 @@ order = [ "default" ]
     radius_bottom_left = 0
     radius_bottom_right = 0
     radius_top_right = 0
-    scale = 0.95000000670552254
-    start = [ "dns-switcher", "control-center", "workspaces", "sysmon" ]
+    scale = 0.9500000067055225
+    start = [ "dns-switcher", "workspaces", "sysmon" ]
     widget_spacing = 11
 
-        [[bar.default.capsule_group]]
+        [[bar.Utils.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "bar_2", "notifications", "battery", "session" ]
+        members = [ "notifications", "battery", "session" ]
         opacity = 0.0
-        padding = 10.0
+        padding = 7.0
+        radius = 0.0
+
+        [[bar.Utils.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "audio_visualizer", "media" ]
+        opacity = 0.0
+        padding = 7.0
+        radius = 0.0
 
 [battery]
 warning_threshold = 15
@@ -56,6 +74,9 @@ sidebar_section = "none"
 
     [control_center.calendar]
     show_events_card = false
+
+    [control_center.media]
+    show_visualizer = false
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -99,8 +120,9 @@ widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-000000000000
         color_1 = "primary"
         color_2 = "primary"
         mirrored = true
+        reversed = false
         show_wave = false
-        show_when_idle = false
+        show_when_idle = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 272.0
@@ -118,12 +140,12 @@ widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-000000000000
         center_text = true
         clock_style = "digital"
         color = "secondary"
-        font_family = "Thunderman"
+        font_family = "Minecraft"
 
     [desktop_widgets.widget.desktop-widget-0000000000000003]
     box_height = 64.0
     box_width = 352.0
-    cx = 1099.0
+    cx = 1083.0
     cy = 240.0
     output = "eDP-1"
     placement_height = 768.0
@@ -133,7 +155,7 @@ widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-000000000000
 
         [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
         background = false
-        font_family = "Thunderman"
+        font_family = "Minecraft"
 
 [dock]
 colorize_icons = true
@@ -147,6 +169,9 @@ position = "right"
 reserve_space = false
 show_dots = true
 smart_auto_hide = true
+
+[hot_corners.top_left]
+action = "window_switcher"
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -172,9 +197,10 @@ auto_locate = true
 
 [lockscreen]
 allow_empty_password = true
-edge_smoothness = 0.99999997764825821
-tint_intensity = 0.63999998569488525
-transition = [ "zoom" ]
+blurred_desktop = false
+edge_smoothness = 0.9999999776482582
+tint_intensity = 0.6399999856948853
+transition = [ "crt" ]
 transition_duration = 600
 
 [lockscreen_widgets]
@@ -217,6 +243,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -245,6 +272,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -254,7 +282,7 @@ widget_order = [
     box_height = 70.0
     box_width = 400.0
     cx = 683.0
-    cy = 685.0
+    cy = 544.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -273,6 +301,7 @@ widget_order = [
         show_keyboard_layout = false
         show_login_button = false
         show_media = true
+        show_media_controls = true
         show_password_reveal = false
         show_session_buttons = true
         show_unlock_hint = false
@@ -282,7 +311,7 @@ widget_order = [
     box_height = 32.0
     box_width = 368.0
     cx = 683.0
-    cy = 80.0
+    cy = 240.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -293,14 +322,14 @@ widget_order = [
         background = false
         color = "tertiary"
         description = ""
-        font_family = "Thunderman"
+        font_family = "Minecraft"
         title = "L  O  C  K  E  D"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
     box_height = 64.0
     box_width = 64.0
-    cx = 459.0
-    cy = 682.0
+    cx = 451.0
+    cy = 547.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -313,12 +342,13 @@ widget_order = [
         hide_full = true
         hide_plugged = true
         layout = "vertical"
+        show_label = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
-    box_height = 576.0
-    box_width = 448.0
-    cx = 683.0
-    cy = 384.0
+    box_height = 416.0
+    box_width = 800.0
+    cx = 699.0
+    cy = 368.0
     output = "eDP-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -330,8 +360,8 @@ widget_order = [
         center_text = true
         clock_style = "digital"
         color = "primary"
-        font_family = "Thunderman"
-        format = "{:%H   %n   %M}"
+        font_family = "Minecraft"
+        format = "{:%H : %M}"
 
 [nightlight]
 enabled = true
@@ -351,6 +381,9 @@ position_vertical = "top_right"
 [plugin_settings."h465855hgg/lyrics"]
 player_allowlist = [ "Spotify" ]
 
+[plugin_settings."nightwatch75/dns-switcher"]
+panel_placement = "floating"
+
 [plugin_settings."noctalia/mpvpaper"]
 picker_placement = "floating"
 picker_position = "bottom_center"
@@ -360,12 +393,9 @@ video_directory = "/home/gigi/Pictures/Wallpapers"
 threshold = 32
 
 [plugin_settings."yngwe/wallpaperCarousel"]
-borderWidth = 0
-carouselMode = "infinite"
-cornerRadius = 9
 expandMultiplier = 190
 expandSelected = true
-selectedScale = 105
+selectedScale = 120
 wallpaperDirectory = "/home/gigi/Pictures/Wallpapers"
 
 [plugins]
@@ -376,7 +406,8 @@ enabled = [
     "yocraft/battery-widget",
     "noctalia/mpvpaper",
     "yugaaank/better-clock",
-    "nightwatch75/dns-switcher"
+    "nightwatch75/dns-switcher",
+    "yngwe/wallpaperCarousel"
 ]
 
     [[plugins.source]]
@@ -389,9 +420,15 @@ enabled = [
     location = "https://github.com/noctalia-dev/community-plugins"
     name = "community"
 
+    [[plugins.source]]
+    kind = "path"
+    location = "~/.local/share/noctalia/plugins"
+    name = "plugins"
+
 [shell]
 app_icon_color = "#FFFFFF"
-avatar_path = "/home/gigi/Pictures/Pfps-and-logos/icon.png"
+avatar_path = "/home/gigi/Pictures/Pfps-and-logos/adventure-time.jpg"
+circular_avatar = false
 corner_radius_scale = 0.0
 font_family = "JetBrains Mono"
 niri_overview_close_on_launch_enabled = true
@@ -401,8 +438,9 @@ polkit_agent = true
 polkit_colorize_icons = true
 screen_time_colorize_icons = true
 screen_time_enabled = true
+show_close_buttons = false
 show_location = false
-ui_scale = 0.80000000447034836
+ui_scale = 0.8000000044703484
 
     [shell.animation]
     enabled = true
@@ -412,6 +450,7 @@ ui_scale = 0.80000000447034836
     category_icons_only = true
     colorize_icons = true
     default_view = "pinned"
+    ignore_mouse = true
     layout = "simple"
     pinned = [
         "helium",
@@ -421,7 +460,10 @@ ui_scale = 0.80000000447034836
         "chrome-oemhpohpemccegfaemiccolmocijfngb-Default",
         "rmpc",
         "spotify",
-        "thunar"
+        "dev.noctalia.luciole",
+        "codium",
+        "sonora",
+        "kitty"
     ]
     show_session_button = false
     show_settings_button = false
@@ -431,8 +473,10 @@ ui_scale = 0.80000000447034836
         prefix = "="
 
     [shell.panel]
+    border_width = 0.0
+    borders = false
     clipboard_position = "top_center"
-    control_center_position = "top_center"
+    control_center_placement = "floating"
     launcher_position = "top_center"
     open_near_click_clipboard = true
     open_near_click_control_center = true
@@ -488,23 +532,25 @@ ui_scale = 0.80000000447034836
         variant = "default"
 
     [shell.shadow]
-    alpha = 0.99999997764825821
+    alpha = 0.9999999776482582
     direction = "center"
 
     [shell.window_switcher]
     colorize_icons = true
+    current_workspace_only = true
+    show_count = false
 
 [theme]
 community_palette = "Espresso Cream"
+custom_palette = "skwd-wall"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "niri", "qt", "starship" ]
+    builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "kcolorscheme", "kitty", "luciole", "niri", "qt" ]
     community_ids = [
-        "spicetify",
-        "spicetify-noctalia",
+        "sonora",
         "zen-browser",
         "blender",
         "libreoffice",
@@ -518,6 +564,7 @@ wallpaper_scheme = "m3-content"
         "obs",
         "zathura",
         "thunar",
+        "fzf",
         "starship",
         "yazi"
     ]
@@ -525,14 +572,14 @@ wallpaper_scheme = "m3-content"
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
 fill_color = "primary"
-transition = [ "disc", "honeycomb", "stripes", "wipe", "zoom" ]
-transition_on_startup = true
+transition = [ "crt", "diamond", "disc", "golden", "honeycomb", "melt", "pixel", "vortex" ]
+transition_duration = 900
 
     [wallpaper.default]
-    path = "/home/gigi/Pictures/Wallpapers/girl-in-balcony-2.png"
+    path = "/home/gigi/Pictures/Wallpapers/vagabond-2.jpg"
 
     [wallpaper.last]
-    path = "/home/gigi/Pictures/Wallpapers/girl-in-balcony-2.png"
+    path = "/home/gigi/Pictures/Wallpapers/vagabond-2.jpg"
 
     [wallpaper.monitor.eDP-1]
     fill_color = "primary"
@@ -541,24 +588,23 @@ transition_on_startup = true
     path = "/home/gigi/Pictures/Wallpapers/dwarf-saber.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/gigi/Pictures/Wallpapers/girl-in-balcony-2.png"
+    path = "/home/gigi/Pictures/Wallpapers/vagabond-2.jpg"
 
 [widget.active_window]
 colorize_icons = true
 
 [widget.audio_visualizer]
-bands = 87
-width = 83
+bands = 128
+capsule = true
+capsule_radius = 0
+width = 95
 
 [widget.bar]
 show_idle_on_horizontal = false
 type = "noctalia/timer:bar"
 
-[widget.bar_2]
-show_idle_on_horizontal = false
-type = "noctalia/timer:bar"
-
 [widget.battery]
+capsule = true
 display_mode = "graphic"
 show_label = false
 
@@ -572,8 +618,9 @@ type = "dotnetrob/cat:cat"
 type = "dotnetrob/cat:cat"
 
 [widget.clock]
+capsule_padding = 8
 color = "#FFFFFF"
-font_scale = 1.0900000000000001
+font_scale = 1.09
 format = "{:%H:%M -- :%a}"
 tooltip_format = "{:%a %d %b}"
 
@@ -583,7 +630,7 @@ custom_image_colorize = true
 enabled = false
 glyph = "hexagon-letter-g"
 icon_color = "primary"
-scale = 1.1000000000000001
+scale = 1.1
 
 [widget.dns-switcher]
 enable_scroll = false
@@ -596,19 +643,30 @@ capsule = true
 
 [widget.media]
 art_size = 31
+capsule = true
+capsule_radius = 0
+circular_album_art = true
+hide_artist = true
 hide_when_no_media = true
-max_length = 178
+max_length = 152
 min_length = 59
 rotate_album_art = true
 title_scroll = "on_hover"
 
+[widget.notifications]
+capsule = true
+capsule_radius = 0
+
 [widget.session]
+capsule = true
+capsule_radius = 0
 color = "#FF000C"
 font_family = "ESPACION"
 glyph = "power"
 icon_color = "#FF000C"
 
 [widget.sysmon]
+capsule_radius = 0
 stat = "cpu_temp"
 
 [widget.taskbar]

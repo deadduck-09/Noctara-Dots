@@ -13,7 +13,7 @@ binds {
 
   // Noctalia binds // 
   Super+L { spawn-sh "noctalia msg session lock"; }
-  Super+Comma { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+  Super+Comma { spawn-sh "noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"; }
   Super+Period { spawn-sh "noctalia msg panel-toggle launcher \"/emo \""; }
   Super+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
   Super+D { spawn-sh "noctalia msg panel-toggle control-center"; }
@@ -23,13 +23,13 @@ binds {
   Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
   Alt+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
   // -- wallpaper -- //
-  Mod+Shift+Comma { spawn "noctalia" "msg" "panel-toggle" "noctalia/mpvpaper:picker"; }
+  Super+Shift+Comma { spawn "noctalia" "msg" "panel-toggle" "noctalia/mpvpaper:picker"; }
 
   // Apps // 
   Super+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
   Super+B hotkey-overlay-title="Open a Browser: Helium" { spawn "helium-browser"; }
-  Super+E hotkey-overlay-title="Open a File Manager" { spawn "thunar"; }
-  Super+M hotkey-overlay-title="Open a Media Player" {spawn "io.github.htkhiem.Euphonica"; }
+  Super+E hotkey-overlay-title="Open a File Manager" { spawn "luciole"; }
+  Super+M hotkey-overlay-title="Open a Media Player" {spawn "sonora"; }
   Super+O hotkey-overlay-title="Open a Notes App" { spawn "obsidian"; }
   Super+C hotkey-overlay-title="Open a Code Editor" { spawn "vscodium"; }
 
@@ -41,10 +41,10 @@ binds {
   Super+Tab repeat=false { toggle-overview; } 
 
   // Focusing Windows // 
-  Super+Left  { focus-column-left; }
-  Super+Down  { focus-window-down; }
-  Super+Up    { focus-window-up; }
-  Super+Right { focus-column-right; }
+  Alt+H  { focus-column-left; }
+  Alt+J  { focus-window-down; }
+  Alt+K    { focus-window-up; }
+  Alt+L { focus-column-right; }
 
   // Moving Windows in workspace // 
   Super+Shift+Left  { move-column-left; }
@@ -188,6 +188,5 @@ binds {
   // Super+Shift+E { quit; } 
    Ctrl+Alt+Delete { quit; } 
   // Super+Shift+P { power-off-monitors; }
-
 
 }

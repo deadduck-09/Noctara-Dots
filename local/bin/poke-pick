@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+import colorsys
+import fcntl
+import glob
+import json
+import math
+import os
+import random
+import re
+import select
+import struct
+import subprocess
+import sys
+import termios
+import tty
+
+from PIL import Image, ImageSequence
+
+HOME = os.path.expanduser("~")
+GIF_DIR = f"{HOME}/.local/share/poke-gifs"
+SCALED_DIR = f"{HOME}/.cache/poke-gifs-boxed"
+CACHE = f"{HOME}/.cache/poke-gif-hues.json"
+KITTY_THEME = f"{HOME}/.config/kitty/themes/noctalia.conf"
+KEYS = [
+    "cursor",
+    "active_tab_background",
+    "url_color",
+    "selection_background",
+    "color5",
+    "color4",
+    "color6",
+]
+
+BOX_W = 22  # logo box width in columns (sprite is centered inside)
+BOX_H = 10  # logo box height in rows (~ number of fastfetch lines)
+SCALE = 3  # max integer zoom; shrinks automatically for big sprites
+PICK_FROM = 25
+FAME_BONUS = 0.08
+FAME_WEIGHT = 4
+PADDING = 2  # columns between the box and fastfetch text
+INFO_WIDTH = 44  # columns needed for fastfetch's text
+
+FAMOUS = {
+    1,
+    3,
+    4,
+    6,
+    7,
+    9,
+    25,
+    26,
+    37,
+    38,
+    39,
+    52,
+    54,
+    58,
+    59,
+    65,
+    68,
+    92,
+    93,
+    94,
+    123,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    143,
+    144,
+    145,
+    146,
+    149,
+    150,
+    151,
+    152,
+    155,
+    158,
+    175,
+    196,
+    197,
+    249,
+    250,
+    252,
+    254,
+    255,
+    257,
+    258,
+    260,
+    282,
+    359,
+    373,
+    376,
+    382,
+    383,
+    384,
+    387,
+    390,
+    392,
+    393,
+    445,
+    448,
+    468,
+    470,
+    471,
+    491,
+    493,
+    571,
+    643,
+    644,
+}
+
+DEBUG = "--debug" in sys.argv
+
+
+def log(*a):
+    if DEBUG:
+        print(*a, file=sys.stderr)
+
+
+def plain():
+    subprocess.run(["fastfetch", "--logo", "none"])
+
+
+# ---------- terminal helpers ----------
+def term_size():
+    fd = os.open("/dev/tty", os.O_RDWR)
+    try:
+        rows, cols, xp, yp = struct.unpack(
+            "HHHH", fcntl.ioctl(fd, termios.TIOCGWINSZ, b"\0" * 8)
+        )
+    finally:
+        os.close(fd)
+    return cols, rows, round(xp / cols) if xp else 10, round(yp / rows) if yp else 20
+
+
+def cursor_pos():
+    fd = os.open("/dev/tty", os.O_RDWR)
+    old = termios.tcgetattr(fd)
+    try:
+        tty.setraw(fd)
+        os.write(fd, b"\x1b[6n")
+        buf = b""
+        while not buf.endswith(b"R"):
+            if not select.select([fd], [], [], 0.5)[0]:
+                return None
+            buf += os.read(fd, 32)
+        m = re.search(rb"\[(\d+);(\d+)R", buf)
+        return (int(m[1]), int(m[2])) if m else None
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+        os.close(fd)
+
+
+# ---------- color matching ----------
+def analyze(path):
+    im = Image.open(path)
+    im.seek(0)
+    rgba = im.convert("RGBA")
+    x = y = wt = 0.0
+    pixels = (
+        rgba.get_flattened_data()
+        if hasattr(rgba, "get_flattened_data")
+        else rgba.getdata()
+    )
+    for r, g, b, a in pixels:
+        if a < 128:
+            continue
+        h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        w = s * v
+        x += math.cos(h * 2 * math.pi) * w
+        y += math.sin(h * 2 * math.pi) * w
+        wt += w
+    hue = (math.atan2(y, x) / (2 * math.pi)) % 1 if wt else 0.0
+    sat = min(1.0, wt / max(1, rgba.width * rgba.height) * 3)
+    return [hue, sat, im.width, im.height]
+
+
+def load_cache():
+    if os.path.exists(CACHE):
+        return json.load(open(CACHE))
+    files = glob.glob(f"{GIF_DIR}/*.gif")
+    if not files:
+        return {}
+    data = {os.path.basename(p)[:-4]: analyze(p) for p in files}
+    json.dump(data, open(CACHE, "w"))
+    return data
+
+
+def wallpaper_hsv():
+    try:
+        colors = {}
+        for line in open(KITTY_THEME):
+            p = line.split()
+            if len(p) >= 2 and re.fullmatch(r"#[0-9a-fA-F]{6}", p[1]):
+                colors[p[0]] = p[1]
+    except Exception as e:
+        log("failed reading kitty theme", e)
+        return None
+    first = None
+    for k in KEYS:
+        if k not in colors:
+            continue
+        h = colors[k].lstrip("#")
+        r, g, b = (int(h[i : i + 2], 16) / 255 for i in (0, 2, 4))
+        hsv = colorsys.rgb_to_hsv(r, g, b)
+        first = first or hsv
+        if hsv[1] >= 0.2:
+            log("color from", k, colors[k], "hsv", hsv)
+            return hsv
+    log("no saturated key found, using", first)
+    return first
+
+
+# ---------- build a box-sized gif with the sprite centered ----------
+def boxed_gif(n, scale, cw, ch):
+    os.makedirs(SCALED_DIR, exist_ok=True)
+    bw, bh = BOX_W * cw, BOX_H * ch
+    out = f"{SCALED_DIR}/{n}_s{scale}_{bw}x{bh}.gif"
+    if os.path.exists(out):
+        return out
+    im = Image.open(f"{GIF_DIR}/{n}.gif")
+    frames, durs = [], []
+    for fr in ImageSequence.Iterator(im):
+        durs.append(fr.info.get("duration", 80))
+        f = fr.convert("RGBA")
+        f = f.resize((f.width * scale, f.height * scale), Image.NEAREST)
+        canvas = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        canvas.paste(f, ((bw - f.width) // 2, (bh - f.height) // 2), f)
+        frames.append(canvas)
+    frames[0].save(
+        out,
+        save_all=True,
+        append_images=frames[1:],
+        duration=durs,
+        loop=0,
+        disposal=2,
+        optimize=False,
+    )
+    return out
+
+
+# ---------- main ----------
+def main():
+    cols, rows, cw, ch = term_size()
+    if BOX_W + PADDING + INFO_WIDTH > cols or BOX_H + 2 > rows:
+        log("terminal too small:", cols, "cols x", rows, "rows")
+        return plain()
+
+    data = load_cache()
+    if not data:
+        print("no gifs found in", GIF_DIR, file=sys.stderr)
+        return plain()
+
+    bw, bh = BOX_W * cw, BOX_H * ch
+    cands = {}
+    for n, (h, s, w, hh) in data.items():
+        sc = min(SCALE, bw // w, bh // hh)
+        if sc >= 1:
+            cands[n] = (h, s, sc)
+    if not cands:
+        return plain()
+
+    target = wallpaper_hsv()
+    if target is None:
+        dist = lambda n: random.random()
+    else:
+        th, ts, _ = target
+
+        def dist(n):
+            h, s = cands[n][0], cands[n][1]
+            if ts < 0.15:
+                return abs(s - ts)
+            d = abs(h - th)
+            return min(d, 1 - d) + abs(s - ts) * 0.15
+
+    fame = lambda n: int(n) in FAMOUS
+    ranked = sorted(cands, key=lambda n: dist(n) - (FAME_BONUS if fame(n) else 0))
+    pool = ranked[:PICK_FROM]
+    n = random.choices(pool, [FAME_WEIGHT if fame(m) else 1 for m in pool])[0]
+    scale = cands[n][2]
+    log("picked dex", n, "scale", scale)
+
+    gif = boxed_gif(n, scale, cw, ch)
+
+    # reserve space first so the screen scrolls BEFORE we measure the cursor
+    reserve = BOX_H + 1
+    sys.stdout.write("\n" * reserve + f"\x1b[{reserve}A")
+    sys.stdout.flush()
+    pos = cursor_pos()
+    if not pos:
+        return plain()
+    row, col = pos
+
+    subprocess.run(
+        [
+            "kitten",
+            "icat",
+            "--stdin=no",
+            "--transfer-mode=file",
+            "--place",
+            f"{BOX_W}x{BOX_H}@{col-1}x{row-1}",
+            gif,
+        ]
+    )
+    sys.stdout.write(f"\x1b[{row};{col}H")
+    sys.stdout.flush()
+
+    blank = f"{SCALED_DIR}/blank-{BOX_W}x{BOX_H}.txt"
+    open(blank, "w").write((" " * BOX_W + "\n") * BOX_H)
+    subprocess.run(
+        [
+            "fastfetch",
+            "--logo-type",
+            "file-raw",
+            "--logo",
+            blank,
+            "--logo-width",
+            str(BOX_W),
+            "--logo-height",
+            str(BOX_H),
+            "--logo-padding-right",
+            str(PADDING),
+        ]
+    )
+
+
+try:
+    main()
+except Exception as e:
+    log("error:", e)
+    plain()

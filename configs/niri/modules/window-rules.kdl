@@ -49,7 +49,7 @@ window-rule {
     blur true
     xray true
   }
-  open-maximized true
+  open-maximized false     // no need if you use the tiling script in ~/.config/niri/bin/tiling.sh
 }
 // Floating Noctalia settings window.
 window-rule {
