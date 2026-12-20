@@ -2,13 +2,9 @@
 
 # 🌙 Noctara-dots
 
-<sub><i>Because your desktop deserves better life choices.</i></sub>
+<i>Because your desktop deserves better life choices.</i>
 
-<br />
-
-<img src="assets/Logo.png" width="50%" alt="Noctara-dots">
-
-<br />
+<img src="assets/Logo.png" width="35%" alt="Noctara-dots">
 
 ![Arch Linux](https://img.shields.io/badge/Arch-Linux-1793D1?logo=arch-linux&logoColor=white)
 ![Wayland](https://img.shields.io/badge/Wayland-Niri%20%7C%20Hyprland-00BFFF)
