@@ -6,7 +6,7 @@
 
 <br />
 
-<img src="assets/logo.png" width="100%" alt="Noctara-dots">
+<img src="assets/Logo.png" width="100%" alt="Noctara-dots">
 
 <br />
 
