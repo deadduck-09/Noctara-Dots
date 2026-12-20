@@ -13,8 +13,9 @@ binds {
 
   // Noctalia binds // 
   Super+L { spawn-sh "noctalia msg session lock"; }
-  Super+Comma { spawn-sh "noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"; }
+  Super+Comma { spawn-sh "noctalia msg panel-toggle wallpaper"; }
   Super+Period { spawn-sh "noctalia msg panel-toggle launcher \"/emo \""; }
+  Super+Shift+Period { spawn-sh "noctalia msg panel-toggle launcher \"/kao \""; }
   Super+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
   Super+D { spawn-sh "noctalia msg panel-toggle control-center"; }
   Super+N { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
@@ -22,13 +23,15 @@ binds {
   Super+Alt+I { spawn-sh "noctalia msg settings-toggle"; }
   Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
   Alt+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+  Super+Shift+M { spawn "noctalia" "msg" "panel-toggle" "deadduck-09/manga:reader"; }
+  Super+Shift+N { spawn "noctalia" "msg" "panel-toggle" "gigi/novel:reader";}
   // -- wallpaper -- //
   Super+Shift+Comma { spawn "noctalia" "msg" "panel-toggle" "noctalia/mpvpaper:picker"; }
 
   // Apps // 
   Super+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-  Super+B hotkey-overlay-title="Open a Browser: Helium" { spawn "helium-browser"; }
-  Super+E hotkey-overlay-title="Open a File Manager" { spawn "luciole"; }
+  Super+B hotkey-overlay-title="Open a Browser: Helium" { spawn "helium-browser" "--profile-directory=Default"; }
+  Super+E hotkey-overlay-title="Open a File Manager" { spawn "thunar"; }
   Super+M hotkey-overlay-title="Open a Media Player" {spawn "sonora"; }
   Super+O hotkey-overlay-title="Open a Notes App" { spawn "obsidian"; }
   Super+C hotkey-overlay-title="Open a Code Editor" { spawn "vscodium"; }
@@ -100,7 +103,6 @@ binds {
 
   // Floating & Tiling
   Ctrl+Super+V  { toggle-window-floating; }
-  Ctrl+Alt+V  { switch-focus-between-floating-and-tiling; }
 
   // Screenshot Utilities
   Print { screenshot; }
@@ -186,7 +188,7 @@ binds {
 
   // Quitting & Power-Off 
   // Super+Shift+E { quit; } 
-   Ctrl+Alt+Delete { quit; } 
+  Ctrl+Alt+Delete { quit; } 
   // Super+Shift+P { power-off-monitors; }
 
 }

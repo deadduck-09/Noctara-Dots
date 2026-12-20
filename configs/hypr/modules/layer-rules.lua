@@ -15,7 +15,7 @@ hl.layer_rule({
 	match = {
 		namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$",
 	},
-	blur = true,
+	blur = false,
 	xray = false,
 })
 

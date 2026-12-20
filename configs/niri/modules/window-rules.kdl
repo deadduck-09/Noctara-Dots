@@ -42,9 +42,10 @@ window-rule {
 
   block-out-from "screen-capture"
 }
+
 // Open browser in full screen
 window-rule {
-  match app-id="helium"   // add any browser you use.
+  match app-id="helium-browser"   // add any browser you use.
   background-effect{
     blur true
     xray true

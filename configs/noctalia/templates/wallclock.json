@@ -1,0 +1,7 @@
+{
+  "image": "{{ image }}",
+  "primary": "{{ colors.primary.default.hex }}",
+  "secondary": "{{ colors.secondary.default.hex }}",
+  "tertiary": "{{ colors.tertiary.default.hex }}",
+  "on_surface": "{{ colors.on_surface.default.hex }}"
+}

@@ -17,7 +17,7 @@ local terminal = "kitty"
 local fileManager = "thunar"
 local mainMod = "SUPER"
 local browser = "helium-browser"
-local players = "spotify"
+local players = "sonora"
 local notes = "obsidian"
 local editor = "vscodium"
 
@@ -35,6 +35,8 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-ce
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 hl.bind(mainMod .. " + ALT + I", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
 hl.bind("ALT + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher"))
+hl.bind(mainMod .. " + Shift + M", hl.dsp.exec_cmd("noctalia msg panel-toggle gigi/manga:reader"))
+hl.bind(mainMod .. " + Shift + N", hl.dsp.exec_cmd("noctalia msg panel-toggle gigi/novel:reader"))
 
 --------------------
 ---- APPLICATION ---

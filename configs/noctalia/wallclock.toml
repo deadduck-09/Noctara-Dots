@@ -1,0 +1,5 @@
+# -> ~/.config/noctalia/wallclock.toml
+# Noctalia renders the palette, then runs place.py right away (no polling, no daemon).
+[theme.templates.user.wallclock]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/wallclock.json"
+output_path = "$XDG_CACHE_HOME/wallclock/colors.json"

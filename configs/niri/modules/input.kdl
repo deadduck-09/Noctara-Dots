@@ -55,7 +55,7 @@ input {
   }
 
   // Uncomment to make the mouse warp to the center of newly focused windows.
-  // warp-mouse-to-focus
+  warp-mouse-to-focus
 
   // Focus the window the mouse is on, max-scroll-amount="0%" makes it work only on windows already fully on screen
   focus-follows-mouse

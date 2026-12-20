@@ -1,0 +1,3 @@
+[theme.templates.user.noctara_web]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/noctara-web.json"
+output_path = "$XDG_DATA_HOME/noctara-web/palette.json"

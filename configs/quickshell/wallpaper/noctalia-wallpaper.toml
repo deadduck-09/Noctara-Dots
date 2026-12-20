@@ -1,0 +1,17 @@
+# Copy this file to ~/.config/noctalia/ (any name ending in .toml works).
+#
+# It makes Noctalia re-render the carousel's colours every time the palette
+# changes: new wallpaper, new scheme, light/dark switch. Defining the table is
+# what enables the template.
+
+[theme.templates.user.quickshell_wallpaper]
+input_path  = "$XDG_CONFIG_HOME/quickshell/wallpaper/noctalia-theme.tpl"
+output_path = "$XDG_CACHE_HOME/quickshell-wallpaper/theme.json"
+
+# Recommended with the sand transition. The sand dissolves the OLD wallpaper on
+# top of Noctalia's, so Noctalia's own transition would play hidden underneath
+# and could still be running when the sand clears. Keep it short:
+#
+# [wallpaper]
+# transition          = ["fade"]
+# transition_duration = 300

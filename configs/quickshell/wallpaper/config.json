@@ -1,0 +1,29 @@
+{
+  "wallpaperDirectory": "",
+  "carouselMode": "infinite",
+  "applyToAllMonitors": true,
+
+  "overlayOpacity": 80,
+  "borderWidth": 3,
+  "cornerRadius": 0,
+  "itemWidth": 300,
+  "itemHeight": 420,
+  "selectedScale": 140,
+
+  "expandSelected": true,
+  "expandMultiplier": 130,
+  "enableHoldExpand": false,
+  "holdExpandRatio": 35,
+  "holdDelay": 1500,
+
+  "cacheSize": 20,
+
+  "blurredBackdrop": true,
+  "backdropMode": "preview",
+  "backdropBlur": 0,
+
+  "sandTransition": true,
+  "sandDuration": 800,
+
+  "idleQuitMinutes": 0
+}
