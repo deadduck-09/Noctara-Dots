@@ -9,7 +9,7 @@
 ![Arch Linux](https://img.shields.io/badge/Arch-Linux-1793D1?logo=arch-linux&logoColor=white)
 ![Wayland](https://img.shields.io/badge/Wayland-Niri%20%7C%20Hyprland-00BFFF)
 ![Noctalia](https://img.shields.io/badge/Noctalia-v5-purple)
-![License](https://img.shields.io/github/license/deadduck-09/noctara-dots)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)
 ![Stars](https://img.shields.io/github/stars/deadduck-09/noctara-dots?style=social)
 
 </div>
