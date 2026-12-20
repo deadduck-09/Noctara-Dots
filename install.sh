@@ -1,21 +1,18 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# Noctara-Dots Installer 
+# Noctara-Dots Installer
 # Target: Arch Linux (Noctalia Rice)
 # Repo: https://github.com/deadduck-09/Noctara-Dots
 # ==============================================================================
 
-# Paranoia mode: Fail fast on errors, unset variables, and pipeline breaks
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
-# --- Stopwatch start ---
 START_TIME=$(date +%s)
 readonly START_TIME
 
-# --- The constants we don't want to mess up ---
-readonly VERSION="3.2.0"
+readonly VERSION="3.3.0"
 readonly AUTHOR="Gigi"
 readonly LOG_DIR="$HOME/.cache/noctara-dots"
 readonly LOG_FILE="$LOG_DIR/install.log"
@@ -23,7 +20,6 @@ TIMESTAMP=$(date +%Y-%m-%d-%H%M%S)
 readonly TIMESTAMP
 readonly BACKUP_DIR="$HOME/.config-backup-$TIMESTAMP"
 
-# --- Pretty terminal colors ---
 readonly NC='\033[0m'
 readonly BOLD='\033[1m'
 readonly RED='\033[0;31m'
@@ -36,6 +32,8 @@ readonly CYAN='\033[0;36m'
 # --- Order matters for these guys ---
 readonly PREFERRED_ORDER=(
     "niri"
+    "hypr"
+    "mango"
     "noctalia"
     "kitty"
     "waybar"
@@ -46,7 +44,18 @@ readonly PREFERRED_ORDER=(
     "rmpc"
 )
 
-# --- Mapping commands to their actual package names ---
+# --- Window managers: config dir -> binaries that prove the WM is installed ---
+# The config is ONLY deployed if one of these binaries exists on the system.
+# The installer never installs a WM for you. To support another WM, add a line.
+declare -A WM_BINARIES=(
+    ["niri"]="niri"
+    ["hypr"]="Hyprland hyprland"
+    ["mango"]="mango mangowc"
+)
+
+# --- Regular programs: config dir -> binary / package ---
+# Only modules listed here get checked and installed. Anything else in configs/
+# (gtk, fonts, etc.) is just copied, never treated as a package name.
 declare -A BINARY_MAP=(
     ["nvim"]="nvim"
     ["kitty"]="kitty"
@@ -54,7 +63,6 @@ declare -A BINARY_MAP=(
     ["fastfetch"]="fastfetch"
     ["mpv"]="mpv"
     ["mpd"]="mpd"
-    ["niri"]="niri"
     ["noctalia"]="noctalia"
     ["rmpc"]="rmpc"
     ["yazi"]="yazi"
@@ -67,13 +75,11 @@ declare -A PACKAGE_MAP=(
     ["fastfetch"]="fastfetch"
     ["mpv"]="mpv"
     ["mpd"]="mpd"
-    ["niri"]="niri"
     ["noctalia"]="noctalia-git"
     ["rmpc"]="rmpc"
     ["yazi"]="yazi"
 )
 
-# --- Keep track of what actually happened ---
 CURRENT_STEP=0
 TOTAL_STEPS=10
 
@@ -83,28 +89,38 @@ FAILED_CONFIGS=()
 INSTALLED_PACKAGES=()
 ALREADY_PRESENT_PACKAGES=()
 FAILED_PACKAGES=()
+MISSING_PKGS=()
 
+AUR_HELPER=""
 DRY_RUN=false
 HAS_INTERNET=true
 
 # ==============================================================================
-# 1. Boring setup stuff (Logs & error handling)
+# 1. Setup, logging, error handling
 # ==============================================================================
 
 mkdir -p "$LOG_DIR"
 echo "=== Noctara Installer woke up at $(date) ===" > "$LOG_FILE"
 
 log_to_file() {
-    local level="$1"
-    local msg="$2"
-    echo "[$(date +'%Y-%m-%d %H:%M:%S')] [$level] $msg" >> "$LOG_FILE"
+    echo "[$(date +'%Y-%m-%d %H:%M:%S')] [$1] $2" >> "$LOG_FILE"
 }
+
+# Records exactly which line/command killed the script (set -E makes it work
+# inside functions too).
+err_handler() {
+    local code=$1 line=$2 cmd=$3
+    log_to_file "ERR" "exit $code at line $line: $cmd"
+}
+trap 'err_handler $? $LINENO "$BASH_COMMAND"' ERR
 
 cleanup_handler() {
     local exit_code=$?
-    if [ "$exit_code" -ne 0 ]; then
-        echo -e "\n\n${RED}${BOLD}❌ Whoops! Script died a horrible death. Autopsy report here: $LOG_FILE${NC}" >&2
-        log_to_file "FATAL" "Script crashed and burned."
+    if [ "$exit_code" -ne 0 ] && [ "$exit_code" -ne 130 ]; then
+        echo -e "\n\n${RED}${BOLD}❌ Script died. Last log lines:${NC}" >&2
+        tail -n 5 "$LOG_FILE" >&2 || true
+        echo -e "${RED}Full log: $LOG_FILE${NC}" >&2
+        log_to_file "FATAL" "Script exited with code $exit_code"
     fi
     exit "$exit_code"
 }
@@ -112,7 +128,7 @@ trap cleanup_handler EXIT
 trap 'exit 130' SIGINT SIGTERM
 
 # ==============================================================================
-# 2. UI / Making things look nice
+# 2. UI
 # ==============================================================================
 
 print_banner() {
@@ -129,27 +145,23 @@ print_banner() {
     echo -e "───────────────────────────────────────────────────────────────────\n"
 }
 
+# Pure-bash bar (the old `tr ' ' '█'` trick mangles multibyte characters)
 render_progress() {
     local percent=$1
     local width=30
     local filled=$(( percent * width / 100 ))
-    local empty=$(( width - filled ))
-    
-    printf "  Progress: [" >&2
-    if [ "$filled" -gt 0 ]; then
-        printf "%${filled}s" "" | tr ' ' '█' >&2
-    fi
-    if [ "$empty" -gt 0 ]; then
-        printf "%${empty}s" "" | tr ' ' '░' >&2
-    fi
-    printf "] %d%%\n\n" "$percent" >&2
+    local bar="" i
+    for (( i = 0; i < width; i++ )); do
+        if (( i < filled )); then bar+="█"; else bar+="░"; fi
+    done
+    printf "  Progress: [%s] %d%%\n\n" "$bar" "$percent" >&2
 }
 
 log_step() {
-    ((++CURRENT_STEP))
+    CURRENT_STEP=$(( CURRENT_STEP + 1 ))
     local title="$1"
     local pct=$(( (CURRENT_STEP * 100) / TOTAL_STEPS ))
-    
+
     echo -e "\n${BLUE}${BOLD}───────────────────────────────────────────────────────────────────${NC}" >&2
     echo -e "${BLUE}${BOLD}[$CURRENT_STEP/$TOTAL_STEPS] $title${NC}" >&2
     echo -e "${BLUE}${BOLD}───────────────────────────────────────────────────────────────────${NC}" >&2
@@ -163,166 +175,184 @@ log_info()    { echo -e "  ${CYAN}ℹ${NC} $1" >&2; log_to_file "INFO" "$1"; }
 log_warn()    { echo -e "  ${YELLOW}⚠${NC} $1" >&2; log_to_file "WARN" "$1"; }
 
 # ==============================================================================
-# 3. Environment & Sanity Checks
+# 3. Environment checks & module discovery
 # ==============================================================================
 
 verify_environment() {
     if [ ! -d "configs" ]; then
-        log_fail "Where are you? Run this script from inside the git repository."
+        log_fail "Run this script from inside the git repository (no configs/ here)."
         exit 1
     fi
     if [ ! -f /etc/arch-release ]; then
-        log_fail "No Arch? No rice. We need Arch Linux for this to work."
+        log_fail "No Arch? No rice. This needs Arch Linux."
         exit 1
     fi
 }
 
 probe_network() {
-    log_to_file "NETWORK" "Pinging the outside world..."
     if { true > "/dev/tcp/1.1.1.1/53"; } &>/dev/null || \
        { true > "/dev/tcp/8.8.8.8/53"; } &>/dev/null; then
         HAS_INTERNET=true
-        log_to_file "NETWORK" "We have internet!"
+        log_to_file "NETWORK" "Online"
     else
         HAS_INTERNET=false
-        log_to_file "NETWORK" "You're offline. Some stuff is gonna fail."
+        log_to_file "NETWORK" "Offline"
     fi
 }
 
+# Every directory under configs/, preferred ones first.
 get_discovered_modules() {
-    local dynamic_modules=()
-    local ordered_item
-    
-    for ordered_item in "${PREFERRED_ORDER[@]}"; do
-        if [ -d "configs/$ordered_item" ]; then
-            dynamic_modules+=("$ordered_item")
-        fi
+    local modules=() item entry base known seen
+    for item in "${PREFERRED_ORDER[@]}"; do
+        if [ -d "configs/$item" ]; then modules+=("$item"); fi
     done
-    
-    if [ -d "configs" ]; then
-        local entry
-        for entry in configs/*; do
-            if [ -d "$entry" ]; then
-                local base_entry="${entry##*/}"
-                local is_known=false
-                local known_item
-                for known_item in "${dynamic_modules[@]}"; do
-                    if [[ "$known_item" == "$base_entry" ]]; then
-                        is_known=true
-                        break
-                    fi
-                done
-                if ! $is_known; then
-                    dynamic_modules+=("$base_entry")
-                fi
-            fi
+    for entry in configs/*; do
+        [ -d "$entry" ] || continue
+        base="${entry##*/}"
+        seen=false
+        for known in "${modules[@]}"; do
+            if [[ "$known" == "$base" ]]; then seen=true; break; fi
         done
-    fi
-    printf '%s\n' "${dynamic_modules[@]}"
+        if ! $seen; then modules+=("$base"); fi
+    done
+    if [ ${#modules[@]} -gt 0 ]; then printf '%s\n' "${modules[@]}"; fi
 }
+
+is_wm_module() { [[ -n "${WM_BINARIES[$1]+x}" ]]; }
+
+wm_installed() {
+    local bins bin
+    IFS=' ' read -ra bins <<< "${WM_BINARIES[$1]}"
+    for bin in "${bins[@]}"; do
+        if command -v "$bin" &>/dev/null; then return 0; fi
+    done
+    return 1
+}
+
+# Discovered modules MINUS window managers that aren't installed.
+# (fish is excluded too: the shell phase deploys it only if you pick Fish.)
+get_deployable_modules() {
+    local mod
+    while IFS= read -r mod; do
+        if [ -z "$mod" ]; then continue; fi
+        if [[ "$mod" == "fish" ]]; then continue; fi
+        if is_wm_module "$mod" && ! wm_installed "$mod"; then continue; fi
+        printf '%s\n' "$mod"
+    done < <(get_discovered_modules)
+}
+
+# ==============================================================================
+# 4. Package helpers
+# ==============================================================================
 
 install_aur_helper() {
-    log_info "No AUR helper found. Attempting to install 'yay' automatically..."
-    
+    log_info "No AUR helper found. Installing 'yay-bin'..."
+
     if $DRY_RUN; then
         log_info "Dry Run: Would install git, base-devel, and build yay."
         return 0
     fi
-
     if ! $HAS_INTERNET; then
-        log_fail "No internet connection. Cannot install an AUR helper."
+        log_fail "No internet. Cannot install an AUR helper."
         return 1
     fi
-
-    log_info "Installing build dependencies (git, base-devel)..."
     if ! sudo pacman -S --needed --noconfirm git base-devel 2>>"$LOG_FILE"; then
-        log_fail "Failed to install base-devel and git via pacman."
+        log_fail "Failed to install git/base-devel."
         return 1
     fi
 
     local build_dir
     build_dir=$(mktemp -d)
-    log_info "Cloning yay-bin into temporary directory..."
-
-    if git clone https://aur.archlinux.org/yay-bin.git "$build_dir" >>"$LOG_FILE" 2>&1; then
-        log_info "Building and installing yay..."
-        
-        if (cd "$build_dir" && makepkg -si --noconfirm) >>"$LOG_FILE" 2>&1; then
-            rm -rf "$build_dir"
-            log_success "'yay' installed successfully!"
-            INSTALLED_PACKAGES+=("yay")
-            return 0
-        else
-            rm -rf "$build_dir"
-            log_fail "Failed to build 'yay' from source."
-            return 1
-        fi
-    else
+    if git clone https://aur.archlinux.org/yay-bin.git "$build_dir" >>"$LOG_FILE" 2>&1 \
+       && (cd "$build_dir" && makepkg -si --noconfirm) >>"$LOG_FILE" 2>&1; then
         rm -rf "$build_dir"
-        log_fail "Failed to clone yay-bin repository from AUR."
-        return 1
+        log_success "'yay' installed."
+        INSTALLED_PACKAGES+=("yay")
+        return 0
     fi
+    rm -rf "$build_dir"
+    log_fail "Failed to build 'yay'. See log."
+    return 1
 }
 
-get_system_aur_helper() {
+# Sets the global AUR_HELPER (no subshell, so state isn't lost).
+ensure_aur_helper() {
+    if [ -n "$AUR_HELPER" ]; then return 0; fi
     if command -v yay &>/dev/null; then
-        echo "yay"
+        AUR_HELPER="yay"
     elif command -v paru &>/dev/null; then
-        echo "paru"
+        AUR_HELPER="paru"
+    elif install_aur_helper; then
+        AUR_HELPER="yay"
     else
-        if install_aur_helper; then
-            echo "yay"
-        else
-            echo ""
-        fi
+        return 1
     fi
+    return 0
+}
+
+# Official repos first, AUR as fallback. Returns 0/1 and never kills the script.
+install_pkg() {
+    local pkg="$1"
+    if sudo pacman -S --needed --noconfirm "$pkg" 2>>"$LOG_FILE"; then
+        return 0
+    fi
+    if ensure_aur_helper && "$AUR_HELPER" -S --needed --noconfirm "$pkg" 2>>"$LOG_FILE"; then
+        return 0
+    fi
+    return 1
 }
 
 # ==============================================================================
-# 4. The actual heavy lifting
+# 5. Phases
 # ==============================================================================
 
 phase_validate_env() {
-    log_step "Checking Window Manager"
-    if ! command -v niri &>/dev/null && ! command -v hyprland &>/dev/null; then
-        log_warn "Neither Niri nor Hyprland was detected on your system. You sure about this?"
-    elif command -v hyprland &>/dev/null && command -v niri &>/dev/null; then
-        log_success "Both Hyprland and Niri detected! We are good to go."
-    elif command -v hyprland &>/dev/null; then
-        log_success "Hyprland detected. We are good to go."
-    else
-        log_success "Niri detected. We are good to go."
+    log_step "Detecting Window Managers"
+    local mod found=0
+
+    while IFS= read -r mod; do
+        if [ -z "$mod" ]; then continue; fi
+        if ! is_wm_module "$mod"; then continue; fi
+        if wm_installed "$mod"; then
+            log_success "Found WM: $mod (config will be installed)"
+            found=$(( found + 1 ))
+        else
+            log_warn "WM not installed: $mod (config will be skipped)"
+            SKIPPED_CONFIGS+=("$mod")
+        fi
+    done < <(get_discovered_modules)
+
+    if [ "$found" -eq 0 ]; then
+        log_warn "None of the supported window managers are installed."
+        log_warn "Only non-WM configs will be deployed."
     fi
 }
 
 phase_build_noctalia() {
     log_step "Checking for Noctalia Shell"
     if command -v noctalia &>/dev/null; then
-        log_success "Noctalia is already chilling on your system."
+        log_success "Noctalia is already installed."
         ALREADY_PRESENT_PACKAGES+=("noctalia-git")
         return
     fi
 
-    log_warn "Noctalia shell is missing. Time to bother the AUR..."
+    log_warn "Noctalia shell is missing."
     if $DRY_RUN; then log_info "Dry Run: Skipping the Noctalia build."; return; fi
     if ! $HAS_INTERNET; then
-        log_fail "No internet? Can't build Noctalia then. Aborting."
+        log_fail "No internet, can't build Noctalia. Aborting."
+        exit 1
+    fi
+    if ! ensure_aur_helper; then
+        log_fail "No AUR helper available. Aborting."
         exit 1
     fi
 
-    local helper
-    helper=$(get_system_aur_helper)
-    if [ -z "$helper" ]; then
-        log_fail "Failed to find or install an AUR helper (yay/paru). Aborting."
-        exit 1
-    fi
-
-    log_info "Telling $helper to go fetch noctalia-git..."
-    if "$helper" -S --needed --noconfirm noctalia-git 2>>"$LOG_FILE"; then
-        log_success "Noctalia installed perfectly."
+    log_info "Asking $AUR_HELPER for noctalia-git..."
+    if "$AUR_HELPER" -S --needed --noconfirm noctalia-git 2>>"$LOG_FILE"; then
+        log_success "Noctalia installed."
         INSTALLED_PACKAGES+=("noctalia-git")
     else
-        log_fail "The AUR hated that. Noctalia install failed."
+        log_fail "Noctalia install failed."
         exit 1
     fi
 }
@@ -331,297 +361,230 @@ phase_system_refresh() {
     log_step "Updating Your System"
     if $DRY_RUN; then log_info "Dry Run: Skipping system updates."; return; fi
     if ! $HAS_INTERNET; then
-        log_warn "You're offline. Skipping pacman updates."
+        log_warn "Offline. Skipping pacman update."
         return
     fi
 
-    read -rp "  Wanna run a quick pacman upgrade first? [Y/n]: " choice
+    local choice
+    read -rp "  Run a pacman upgrade first? [Y/n]: " choice
     choice=${choice:-Y}
     if [[ "$choice" =~ ^[Yy]$ ]]; then
-        log_info "Unleashing pacman..."
+        log_info "Running pacman -Syu..."
         if sudo pacman -Syu --noconfirm; then
-            log_success "System is fresh and clean."
+            log_success "System updated."
         else
-            log_fail "Pacman tripped over something. Fix your mirrors maybe?"
-            exit 1
+            # Not fatal: --noconfirm answers "no" to conflict prompts, which
+            # makes -Syu fail on perfectly fixable things.
+            log_warn "pacman -Syu failed (see output above). Continuing without a full upgrade."
+            log_warn "Fix it manually afterwards: sudo pacman -Syu"
         fi
     else
-        log_info "Living dangerously. Skipping system update."
+        log_info "Skipping system update."
     fi
 }
 
+# Fills MISSING_PKGS with programs (not WMs) that deployable configs need.
 phase_inspect_dependencies() {
-    log_step "Checking Your Installed Toys"
-    local modules
-    mapfile -t modules < <(get_discovered_modules)
-    
-    local mod
-    for mod in "${modules[@]}"; do
-        local check_cmd="${BINARY_MAP[$mod]:-"$mod"}"
-        local target_pkg="${PACKAGE_MAP[$mod]:-"$mod"}"
-        
+    log_step "Checking Your Installed Programs"
+    MISSING_PKGS=()
+    local mod check_cmd target_pkg
+
+    while IFS= read -r mod; do
+        if [ -z "$mod" ]; then continue; fi
+        if is_wm_module "$mod"; then continue; fi                 # WMs are never installed by us
+        if [[ -z "${PACKAGE_MAP[$mod]+x}" ]]; then continue; fi   # plain config dir, no package
+
+        check_cmd="${BINARY_MAP[$mod]:-$mod}"
+        target_pkg="${PACKAGE_MAP[$mod]}"
+
         if command -v "$check_cmd" &>/dev/null; then
             log_success "Found: $mod"
             ALREADY_PRESENT_PACKAGES+=("$target_pkg")
         else
-            log_warn "Missing: $mod (Needs package: $target_pkg)"
+            log_warn "Missing: $mod (package: $target_pkg)"
+            MISSING_PKGS+=("$target_pkg")
         fi
-    done
+    done < <(get_deployable_modules)
 }
 
 phase_resolve_dependencies() {
     log_step "Installing The Missing Stuff"
-    if $DRY_RUN; then log_info "Dry Run: Not installing anything today."; return; fi
-    if ! $HAS_INTERNET; then
-        log_warn "No internet, no packages. Skipping."
+    if $DRY_RUN; then log_info "Dry Run: Not installing anything."; return; fi
+    if ! $HAS_INTERNET; then log_warn "No internet, skipping package installs."; return; fi
+
+    if [ ${#MISSING_PKGS[@]} -eq 0 ]; then
+        log_success "Nothing missing. Nice."
         return
     fi
 
-    local modules
-    mapfile -t modules < <(get_discovered_modules)
-    local missing_pkgs=()
-
-    local mod
-    for mod in "${modules[@]}"; do
-        local check_cmd="${BINARY_MAP[$mod]:-"$mod"}"
-        local target_pkg="${PACKAGE_MAP[$mod]:-"$mod"}"
-        
-        if ! command -v "$check_cmd" &>/dev/null; then
-            missing_pkgs+=("$target_pkg")
-        fi
-    done
-
-    if [ ${#missing_pkgs[@]} -eq 0 ]; then
-        log_success "You already have everything installed. Nice."
-        return
-    fi
-
-    echo -e "  You're missing these packages: ${YELLOW}${missing_pkgs[*]}${NC}"
+    echo -e "  Missing packages: ${YELLOW}${MISSING_PKGS[*]}${NC}" >&2
+    local choice pkg
     read -rp "  Install them now? [Y/n]: " choice
     choice=${choice:-Y}
-
     if [[ ! "$choice" =~ ^[Yy]$ ]]; then
-        log_warn "Skipped package installs. Stuff might look broken later."
+        log_warn "Skipped package installs. Some configs may not work."
         return
     fi
 
-    local helper
-    helper=$(get_system_aur_helper)
-
-    local pkg
-    for pkg in "${missing_pkgs[@]}"; do
-        log_info "Grabbin': $pkg"
-        if sudo pacman -S --needed --noconfirm "$pkg" 2>>"$LOG_FILE"; then
-            log_success "Got it from official repos: $pkg"
+    for pkg in "${MISSING_PKGS[@]}"; do
+        log_info "Installing: $pkg"
+        if install_pkg "$pkg"; then
+            log_success "Installed: $pkg"
             INSTALLED_PACKAGES+=("$pkg")
         else
-            if [ -n "$helper" ]; then
-                log_info "Not in pacman. Let's ask $helper to find it..."
-                if "$helper" -S --needed --noconfirm "$pkg" 2>>"$LOG_FILE"; then
-                    log_success "Got it from AUR: $pkg"
-                    INSTALLED_PACKAGES+=("$pkg")
-                    continue
-                fi
-            fi
-            log_fail "Could not install $pkg. You might have to do it yourself."
+            log_fail "Could not install $pkg. Install it manually."
             FAILED_PACKAGES+=("$pkg")
         fi
     done
 }
 
 phase_execute_backup() {
-    log_step "Backing Up Your Old Junk"
+    log_step "Backing Up Your Old Configs"
     if $DRY_RUN; then log_info "Dry Run: Not touching your files."; return; fi
 
-    local modules
-    mapfile -t modules < <(get_discovered_modules)
-    local verified_backups=()
+    local to_backup=() mod
+    while IFS= read -r mod; do
+        if [ -z "$mod" ]; then continue; fi
+        if [ -e "$HOME/.config/$mod" ]; then to_backup+=("$mod"); fi
+    done < <(get_deployable_modules)
 
-    local mod
-    for mod in "${modules[@]}"; do
-        if [ -e "$HOME/.config/$mod" ]; then
-            verified_backups+=("config/$mod")
-        fi
-    done
+    local backup_local=false backup_pics=false
+    if [ -d "local" ] && [ -e "$HOME/.local" ]; then backup_local=true; fi
+    if [ -d "Pictures" ] && [ -e "$HOME/Pictures" ]; then backup_pics=true; fi
 
-    if [ -d "local" ] && [ -e "$HOME/.local" ]; then
-        verified_backups+=("local")
-    fi
-
-    if [ -d "Pictures" ] && [ -e "$HOME/Pictures" ]; then
-        verified_backups+=("Pictures")
-    fi
-
-    if [ ${#verified_backups[@]} -eq 0 ]; then
-        log_info "No old configs or assets found to backup. Nothing to do here."
+    if [ ${#to_backup[@]} -eq 0 ] && ! $backup_local && ! $backup_pics; then
+        log_info "Nothing to back up."
         return
     fi
 
-    if ! mkdir -p "$BACKUP_DIR" 2>>"$LOG_FILE"; then
-        log_fail "Failed to create the backup folder. That's not great."
-        exit 1
-    fi
+    mkdir -p "$BACKUP_DIR/.config" 2>>"$LOG_FILE" || { log_fail "Can't create backup dir."; exit 1; }
 
-    local target
-    for target in "${verified_backups[@]}"; do
-        if [[ "$target" == config/* ]]; then
-            local folder="${target#config/}"
-            mkdir -p "$BACKUP_DIR/.config"
-            if cp -a "$HOME/.config/$folder" "$BACKUP_DIR/.config/" 2>>"$LOG_FILE"; then
-                log_success "Stashed your old ~/.config/$folder away safely."
-            else
-                log_fail "Failed to backup config/$folder. Watch out."
-            fi
-        elif [ "$target" == "local" ]; then
-            if cp -a "$HOME/.local" "$BACKUP_DIR/.local" 2>>"$LOG_FILE"; then
-                log_success "Stashed your old ~/.local away safely."
-            else
-                log_fail "Failed to backup ~/.local."
-            fi
-        elif [ "$target" == "Pictures" ]; then
-            if cp -a "$HOME/Pictures" "$BACKUP_DIR/Pictures" 2>>"$LOG_FILE"; then
-                log_success "Stashed your old ~/Pictures away safely."
-            else
-                log_fail "Failed to backup ~/Pictures."
-            fi
+    for mod in "${to_backup[@]}"; do
+        if cp -a "$HOME/.config/$mod" "$BACKUP_DIR/.config/" 2>>"$LOG_FILE"; then
+            log_success "Backed up ~/.config/$mod"
+        else
+            log_fail "Failed to back up ~/.config/$mod"
         fi
     done
+    if $backup_local; then
+        if cp -a "$HOME/.local" "$BACKUP_DIR/.local" 2>>"$LOG_FILE"; then
+            log_success "Backed up ~/.local"
+        else
+            log_fail "Failed to back up ~/.local"
+        fi
+    fi
+    if $backup_pics; then
+        if cp -a "$HOME/Pictures" "$BACKUP_DIR/Pictures" 2>>"$LOG_FILE"; then
+            log_success "Backed up ~/Pictures"
+        else
+            log_fail "Failed to back up ~/Pictures"
+        fi
+    fi
 }
 
 phase_deploy_configs() {
     local interactive=$1
     log_step "Deploying The Rice 🍚"
-    
-    local modules
-    mapfile -t modules < <(get_discovered_modules)
-    
-    if [ ! -d "$HOME/.config" ] && ! $DRY_RUN; then
-        mkdir -p "$HOME/.config" 2>>"$LOG_FILE"
-    fi
 
-    local mod
-    for mod in "${modules[@]}"; do
-        if [[ "$mod" == "hypr" ]] && ! command -v hyprland &>/dev/null; then
-            log_warn "Hyprland not detected on system. Skipping 'hypr' config."
-            SKIPPED_CONFIGS+=("hypr")
-            continue
-        fi
+    if ! $DRY_RUN; then mkdir -p "$HOME/.config" 2>>"$LOG_FILE"; fi
 
-        if [[ "$mod" == "niri" ]] && ! command -v niri &>/dev/null; then
-            log_warn "Niri not detected on system. Skipping 'niri' config."
-            SKIPPED_CONFIGS+=("niri")
-            continue
-        fi
+    local mod choice action tmp_dest final_dest
+    while IFS= read -r mod; do
+        if [ -z "$mod" ]; then continue; fi
 
-        local action=true
+        action=true
         if $interactive; then
             read -rp "  Install configs for [${mod}]? [Y/n]: " choice
             choice=${choice:-Y}
-            [[ ! "$choice" =~ ^[Yy]$ ]] && action=false
+            if [[ ! "$choice" =~ ^[Yy]$ ]]; then action=false; fi
         fi
 
-        if $action; then
-            if $DRY_RUN; then
-                log_info "Dry Run: Would have installed: $mod"
-                INSTALLED_CONFIGS+=("$mod")
-            else
-                local tmp_dest="$HOME/.config/.$mod.tmp.$TIMESTAMP"
-                local final_dest="$HOME/.config/$mod"
-                
-                rm -rf "$tmp_dest"
-                if cp -r "configs/$mod" "$tmp_dest" 2>>"$LOG_FILE"; then
-                    if [ -e "$final_dest" ]; then
-                        rm -rf "$final_dest" 2>>"$LOG_FILE"
-                    fi
-                    if mv "$tmp_dest" "$final_dest" 2>>"$LOG_FILE"; then
-                        log_success "Riced out: $mod"
-                        INSTALLED_CONFIGS+=("$mod")
-                    else
-                        log_fail "Failed moving config folder for: $mod"
-                        FAILED_CONFIGS+=("$mod")
-                    fi
-                else
-                    log_fail "Failed copying configs for: $mod"
-                    FAILED_CONFIGS+=("$mod")
-                    rm -rf "$tmp_dest"
-                fi
-            fi
-        else
+        if ! $action; then
             log_warn "Skipped: $mod"
             SKIPPED_CONFIGS+=("$mod")
+            continue
         fi
-    done
+
+        if $DRY_RUN; then
+            log_info "Dry Run: Would install: $mod"
+            INSTALLED_CONFIGS+=("$mod")
+            continue
+        fi
+
+        tmp_dest="$HOME/.config/.$mod.tmp.$TIMESTAMP"
+        final_dest="$HOME/.config/$mod"
+        rm -rf "$tmp_dest"
+        if cp -r "configs/$mod" "$tmp_dest" 2>>"$LOG_FILE" \
+           && { [ ! -e "$final_dest" ] || rm -rf "$final_dest" 2>>"$LOG_FILE"; } \
+           && mv "$tmp_dest" "$final_dest" 2>>"$LOG_FILE"; then
+            log_success "Riced out: $mod"
+            INSTALLED_CONFIGS+=("$mod")
+        else
+            log_fail "Failed to install config: $mod"
+            FAILED_CONFIGS+=("$mod")
+            rm -rf "$tmp_dest"
+        fi
+    done < <(get_deployable_modules)
 
     if [ -d "local" ]; then
-        log_info "Deploying local folder to ~/.local..."
-        if ! $DRY_RUN; then
-            mkdir -p "$HOME/.local" 2>>"$LOG_FILE"
+        if $DRY_RUN; then
+            log_info "Dry Run: Would copy local/ -> ~/.local/"
+        else
+            mkdir -p "$HOME/.local"
             if cp -a local/. "$HOME/.local/" 2>>"$LOG_FILE"; then
                 log_success "Copied local/ -> ~/.local/"
             else
-                log_fail "Failed to copy local folder contents."
+                log_fail "Failed to copy local/"
             fi
-        else
-            log_info "Dry Run: Would copy local/ -> ~/.local/"
         fi
     fi
 
     if [ -d "Pictures" ]; then
-        log_info "Deploying Pictures folder to ~/Pictures..."
-        if ! $DRY_RUN; then
-            mkdir -p "$HOME/Pictures" 2>>"$LOG_FILE"
+        if $DRY_RUN; then
+            log_info "Dry Run: Would copy Pictures/ -> ~/Pictures/"
+        else
+            mkdir -p "$HOME/Pictures"
             if cp -a Pictures/. "$HOME/Pictures/" 2>>"$LOG_FILE"; then
                 log_success "Copied Pictures/ -> ~/Pictures/"
             else
-                log_fail "Failed to copy Pictures folder contents."
+                log_fail "Failed to copy Pictures/"
             fi
-        else
-            log_info "Dry Run: Would copy Pictures/ -> ~/Pictures/"
         fi
     fi
 }
 
-# ==============================================================================
-# 5. The Shell Makeover
-# ==============================================================================
-
 phase_install_shell_config() {
     log_step "Terminal Makeover Time"
-    
-    echo -e "  ${BOLD}Pick your poison for the shell:${NC}"
-    echo -e "  ${GREEN}[1]${NC} Zsh + Powerlevel10k (The Classic)"
-    echo -e "  ${GREEN}[2]${NC} Fish + Starship (The Modern)"
-    echo -e "  ${YELLOW}[3]${NC} Nah, leave my shell alone"
-    echo -e "───────────────────────────────────────────────────────────────────${NC}"
+
+    echo -e "  ${BOLD}Pick your shell:${NC}"
+    echo -e "  ${GREEN}[1]${NC} Zsh + Powerlevel10k"
+    echo -e "  ${GREEN}[2]${NC} Fish + Starship"
+    echo -e "  ${YELLOW}[3]${NC} Leave my shell alone"
+    echo -e "───────────────────────────────────────────────────────────────────"
+    local shell_choice
     read -rp "Selection [1-3]: " shell_choice
 
     if [[ "$shell_choice" == "3" ]]; then
-        log_info "Alright, keeping your shell exactly as it is."
+        log_info "Keeping your shell as is."
         return
     fi
-
     if $DRY_RUN; then
-        log_info "Dry Run: Not messing with your shell configs today."
+        log_info "Dry Run: Not touching shell configs."
         return
     fi
 
-    local helper
-    helper=$(get_system_aur_helper)
+    local dep target_shell
 
     if [[ "$shell_choice" == "1" ]]; then
-        log_info "Setting up Zsh..."
-        local zsh_deps=("zsh" "git" "curl")
-        local dep
-        for dep in "${zsh_deps[@]}"; do
+        for dep in zsh git curl; do
             if ! command -v "$dep" &>/dev/null; then
-                log_info "Installing missing thing: $dep"
-                sudo pacman -S --needed --noconfirm "$dep" 2>>"$LOG_FILE" || "$helper" -S --needed --noconfirm "$dep" 2>>"$LOG_FILE"
+                install_pkg "$dep" || { log_fail "Could not install $dep"; exit 1; }
             fi
         done
 
         if [ ! -d "$HOME/.oh-my-zsh" ]; then
-            log_info "Grabbing Oh My Zsh..."
-            if ! $HAS_INTERNET; then log_fail "No internet. Can't download OMZ."; exit 1; fi
+            if ! $HAS_INTERNET; then log_fail "No internet. Can't download Oh My Zsh."; exit 1; fi
+            log_info "Installing Oh My Zsh..."
             curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh > "$LOG_DIR/omz-install.sh"
             sh "$LOG_DIR/omz-install.sh" --unattended --keep-zshrc >>"$LOG_FILE" 2>&1
         fi
@@ -632,12 +595,12 @@ phase_install_shell_config() {
             git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$p10k_dest" >>"$LOG_FILE" 2>&1
         fi
 
-        local plugins=("zsh-autosuggestions" "zsh-syntax-highlighting")
+        local pl
         declare -A urls=(
             ["zsh-autosuggestions"]="https://github.com/zsh-users/zsh-autosuggestions"
             ["zsh-syntax-highlighting"]="https://github.com/zsh-users/zsh-syntax-highlighting"
         )
-        for pl in "${plugins[@]}"; do
+        for pl in zsh-autosuggestions zsh-syntax-highlighting; do
             if [ ! -d "$HOME/.oh-my-zsh/custom/plugins/$pl" ]; then
                 log_info "Cloning plugin: $pl"
                 git clone --depth=1 "${urls[$pl]}" "$HOME/.oh-my-zsh/custom/plugins/$pl" >>"$LOG_FILE" 2>&1
@@ -646,147 +609,134 @@ phase_install_shell_config() {
 
         local f
         for f in ".zshrc" ".p10k.zsh"; do
-            if [ -f "$HOME/$f" ]; then mv "$HOME/$f" "$HOME/$f.backup" 2>>"$LOG_FILE"; fi
-            if [ -f "home/$f" ]; then 
+            if [ -f "home/$f" ]; then
+                if [ -f "$HOME/$f" ]; then mv "$HOME/$f" "$HOME/$f.backup"; fi
                 cp -f "home/$f" "$HOME/$f"
                 log_success "Applied: ~/$f"
             fi
         done
 
-        local target_shell
         target_shell=$(command -v zsh 2>/dev/null || echo "/usr/bin/zsh")
         log_info "Changing default shell to Zsh..."
-        sudo chsh -s "$target_shell" "$USER" </dev/null >>"$LOG_FILE" 2>&1 || true
+        sudo chsh -s "$target_shell" "$USER" </dev/null >>"$LOG_FILE" 2>&1 || log_warn "chsh failed. Run: chsh -s $target_shell"
 
     elif [[ "$shell_choice" == "2" ]]; then
-        log_info "Setting up Fish + Starship..."
-        local fish_deps=("fish" "starship")
-        local dep
-        for dep in "${fish_deps[@]}"; do
+        for dep in fish starship; do
             if ! command -v "$dep" &>/dev/null; then
-                log_info "Installing missing thing: $dep"
-                sudo pacman -S --needed --noconfirm "$dep" 2>>"$LOG_FILE" || "$helper" -S --needed --noconfirm "$dep" 2>>"$LOG_FILE"
+                install_pkg "$dep" || { log_fail "Could not install $dep"; exit 1; }
             fi
         done
 
         if [ -d "configs/fish" ]; then
-            log_info "Dropping in the Fish configs..."
+            if [ -e "$HOME/.config/fish" ] && [ ! -d "$BACKUP_DIR/.config/fish" ]; then
+                mkdir -p "$BACKUP_DIR/.config"
+                cp -a "$HOME/.config/fish" "$BACKUP_DIR/.config/" 2>>"$LOG_FILE" || true
+            fi
             rm -rf "$HOME/.config/fish"
             cp -r configs/fish "$HOME/.config/" 2>>"$LOG_FILE"
-            log_success "Fish is ready."
+            log_success "Fish config installed."
         fi
-
         if [ -f "configs/starship.toml" ]; then
-            log_info "Setting up Starship prompt..."
             cp -f configs/starship.toml "$HOME/.config/starship.toml" 2>>"$LOG_FILE"
-            log_success "Starship is ready."
+            log_success "Starship config installed."
         fi
 
-        local target_shell
         target_shell=$(command -v fish 2>/dev/null || echo "/usr/bin/fish")
         log_info "Changing default shell to Fish..."
-        sudo chsh -s "$target_shell" "$USER" </dev/null >>"$LOG_FILE" 2>&1 || true
+        sudo chsh -s "$target_shell" "$USER" </dev/null >>"$LOG_FILE" 2>&1 || log_warn "chsh failed. Run: chsh -s $target_shell"
     else
-        log_fail "That wasn't one of the options..."
+        log_fail "That wasn't one of the options."
         exit 1
     fi
 
-    log_success "Shell setup is officially done."
+    log_success "Shell setup done."
 }
 
 phase_signal_environments() {
     log_step "Telling Apps to Refresh"
-    if $DRY_RUN; then log_info "Dry Run: Skipping live app reloads."; return; fi
+    if $DRY_RUN; then log_info "Dry Run: Skipping live reloads."; return; fi
 
     if pgrep -x "kitty" &>/dev/null; then
-        killall -USR1 kitty 2>/dev/null && log_success "Told Kitty to reload." || true
+        if killall -USR1 kitty 2>/dev/null; then log_success "Kitty reloaded."; fi
     fi
     if pgrep -x "waybar" &>/dev/null; then
-        killall -SIGUSR2 waybar 2>/dev/null && log_success "Told Waybar to reload." || true
+        if killall -SIGUSR2 waybar 2>/dev/null; then log_success "Waybar reloaded."; fi
     fi
 }
 
 phase_compile_summary() {
     log_step "How'd We Do?"
-    local end_time
-    end_time=$(date +%s)
-    local elapsed=$((end_time - START_TIME))
-    
-    echo -e "  ${BOLD}✓ We installed:${NC}        ${GREEN}${INSTALLED_PACKAGES[*]:-Nothing}${NC}"
-    echo -e "  ${BOLD}✓ You already had:${NC}     ${CYAN}${ALREADY_PRESENT_PACKAGES[*]:-Nothing}${NC}"
-    echo -e "  ${BOLD}✓ Failed Installs:${NC}     ${RED}${FAILED_PACKAGES[*]:-None}${NC}"
-    echo -e "  ${BOLD}✓ Riced configs:${NC}       ${GREEN}${INSTALLED_CONFIGS[*]:-None}${NC}"
-    echo -e "  ${BOLD}✓ Skipped configs:${NC}     ${YELLOW}${SKIPPED_CONFIGS[*]:-None}${NC}"
-    echo -e "  ${BOLD}✓ Broken configs:${NC}      ${RED}${FAILED_CONFIGS[*]:-None}${NC}"
-    
+    local elapsed=$(( $(date +%s) - START_TIME ))
+
+    echo -e "  ${BOLD}✓ Installed:${NC}          ${GREEN}${INSTALLED_PACKAGES[*]:-Nothing}${NC}"
+    echo -e "  ${BOLD}✓ Already had:${NC}        ${CYAN}${ALREADY_PRESENT_PACKAGES[*]:-Nothing}${NC}"
+    echo -e "  ${BOLD}✓ Failed installs:${NC}    ${RED}${FAILED_PACKAGES[*]:-None}${NC}"
+    echo -e "  ${BOLD}✓ Riced configs:${NC}      ${GREEN}${INSTALLED_CONFIGS[*]:-None}${NC}"
+    echo -e "  ${BOLD}✓ Skipped configs:${NC}    ${YELLOW}${SKIPPED_CONFIGS[*]:-None}${NC}"
+    echo -e "  ${BOLD}✓ Broken configs:${NC}     ${RED}${FAILED_CONFIGS[*]:-None}${NC}"
+
     if [ -d "$BACKUP_DIR" ]; then
-        echo -e "  ${BOLD}✓ Your old stuff is at:${NC} ${PURPLE}$BACKUP_DIR${NC}"
+        echo -e "  ${BOLD}✓ Old stuff is at:${NC}    ${PURPLE}$BACKUP_DIR${NC}"
     fi
-    echo -e "  ${BOLD}✓ Error logs are here:${NC}  ${BLUE}$LOG_FILE${NC}"
-    echo -e "  ${BOLD}✓ Time wasted:${NC}          ${YELLOW}$elapsed seconds${NC}"
+    echo -e "  ${BOLD}✓ Log:${NC}                ${BLUE}$LOG_FILE${NC}"
+    echo -e "  ${BOLD}✓ Time:${NC}               ${YELLOW}${elapsed}s${NC}"
     echo -e "${BLUE}───────────────────────────────────────────────────────────────────${NC}"
 }
 
 # ==============================================================================
-# 6. Oh no, fix it (Backup/Restore)
+# 6. Restore
 # ==============================================================================
 
 execute_restore_operation() {
-    TOTAL_STEPS=2
+    TOTAL_STEPS=1
     log_step "Emergency Rollback Mode"
-    
-    local backups=()
-    if [ -d "$HOME" ]; then
-        local dir
-        for dir in "$HOME"/.config-backup-*; do
-            if [ -d "$dir" ]; then
-                backups+=("$dir")
-            fi
-        done
-    fi
+
+    local backups=() dir
+    for dir in "$HOME"/.config-backup-*; do
+        if [ -d "$dir" ]; then backups+=("$dir"); fi
+    done
 
     if [ ${#backups[@]} -eq 0 ]; then
-        log_fail "Uh oh. I didn't find any backups."
+        log_fail "No backups found."
         return
     fi
 
-    echo -e "\n  ${BOLD}Here's what you can restore:${NC}"
+    echo -e "\n  ${BOLD}Available backups:${NC}"
     local i
     for i in "${!backups[@]}"; do
         echo -e "  ${GREEN}[$((i+1))]${NC} $(basename "${backups[$i]}")"
     done
-    echo -e "  ${RED}[c]${NC} Changed my mind, cancel."
-    echo -e "${BLUE}───────────────────────────────────────────────────────────────────${NC}"
-    
+    echo -e "  ${RED}[c]${NC} Cancel"
+
+    local choice
     read -rp "Which backup do you want back? " choice
-    if [[ "$choice" =~ ^[0-9]+$ ]] && [ "$choice" -le "${#backups[@]}" ] && [ "$choice" -gt 0 ]; then
+    if [[ "$choice" =~ ^[0-9]+$ ]] && [ "$choice" -ge 1 ] && [ "$choice" -le "${#backups[@]}" ]; then
         local target_dir="${backups[$((choice - 1))]}"
-        log_info "Putting everything back from: $target_dir"
-        
+        log_info "Restoring from: $target_dir"
+
         if [ -d "$target_dir/.config" ]; then
             mkdir -p "$HOME/.config"
             cp -a "$target_dir/.config/." "$HOME/.config/" 2>>"$LOG_FILE"
             log_success "Restored ~/.config items."
         fi
-
         if [ -d "$target_dir/.local" ]; then
+            mkdir -p "$HOME/.local"
             cp -a "$target_dir/.local/." "$HOME/.local/" 2>>"$LOG_FILE"
             log_success "Restored ~/.local items."
         fi
-
         if [ -d "$target_dir/Pictures" ]; then
+            mkdir -p "$HOME/Pictures"
             cp -a "$target_dir/Pictures/." "$HOME/Pictures/" 2>>"$LOG_FILE"
             log_success "Restored ~/Pictures items."
         fi
-
-        log_success "Rollback finished. Hopefully things work again."
+        log_success "Rollback finished."
     else
-        log_info "Aborting. Leaving things as they are."
+        log_info "Cancelled."
     fi
 }
 
 # ==============================================================================
-# 7. The main brain
+# 7. Main
 # ==============================================================================
 
 run_orchestrated_installer() {
@@ -801,10 +751,9 @@ run_orchestrated_installer() {
     phase_install_shell_config
     phase_signal_environments
     phase_compile_summary
-    
+
     echo -e "\n${GREEN}═══════════════════════════════════════════════════════════════════${NC}"
     echo -e "${GREEN}${BOLD}                    All Done! The Rice is Served.                    ${NC}"
-    echo -e "${GREEN}                                                                    ${NC}"
     echo -e "${GREEN}          Log out and log back in to see the magic happen.          ${NC}"
     echo -e "${GREEN}                      Enjoy Noctara-Dots 🌿                         ${NC}"
     echo -e "${GREEN}═══════════════════════════════════════════════════════════════════${NC}\n"
@@ -816,39 +765,26 @@ main() {
     print_banner
 
     echo -e "  ${BOLD}What are we doing today?${NC}"
-    echo -e "  ${GREEN}[1]${NC} Just do it (Full Auto-Install)"
-    echo -e "  ${GREEN}[2]${NC} Let me pick and choose (Interactive Mode)"
-    echo -e "  ${YELLOW}[3]${NC} Go back! (Restore Backup)"
-    echo -e "  ${CYAN}[4]${NC} Show me what you'd do (Dry Run)"
-    echo -e "  ${RED}[5]${NC} Get me out of here (Exit)"
-    echo -e "───────────────────────────────────────────────────────────────────${NC}"
+    echo -e "  ${GREEN}[1]${NC} Full Auto-Install"
+    echo -e "  ${GREEN}[2]${NC} Interactive Mode"
+    echo -e "  ${YELLOW}[3]${NC} Restore Backup"
+    echo -e "  ${CYAN}[4]${NC} Dry Run"
+    echo -e "  ${RED}[5]${NC} Exit"
+    echo -e "───────────────────────────────────────────────────────────────────"
+    local menu_choice
     read -rp "Selection: " menu_choice
 
     case "$menu_choice" in
-        1)
-            DRY_RUN=false
-            run_orchestrated_installer false
-            ;;
-        2)
-            DRY_RUN=false
-            run_orchestrated_installer true
-            ;;
-        3)
-            execute_restore_operation
-            ;;
+        1) DRY_RUN=false; run_orchestrated_installer false ;;
+        2) DRY_RUN=false; run_orchestrated_installer true ;;
+        3) execute_restore_operation ;;
         4)
             DRY_RUN=true
-            log_warn "Dry run active. Look, don't touch. We won't actually break anything."
+            log_warn "Dry run: nothing will be changed."
             run_orchestrated_installer false
             ;;
-        5)
-            echo -e "\nPeace out! 🌿"
-            exit 0
-            ;;
-        *)
-            log_fail "I Don't Know What You Did. Quitting."
-            exit 1
-            ;;
+        5) echo -e "\nPeace out! 🌿"; exit 0 ;;
+        *) log_fail "Invalid selection."; exit 1 ;;
     esac
 }
 
