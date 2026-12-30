@@ -1,0 +1,58 @@
+# vertical_air animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 650
+curve = "0.16,1,0.3,1"
+style = "slide"
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 450
+curve = "0.4,0,0.6,1"
+style = "fade"
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:0.82,180"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,220"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:0.88,160"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:0.88,160"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:0.88,160"
+
+[animation.border]
+enabled = true
+duration_ms = 500
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 500
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 500
+curve = "0.2,0,0,1"
+effect = ""

@@ -1,0 +1,28 @@
+[effects.preset."anaglyph"]
+kind = "screen"
+shader = "anaglyph.glsl"
+
+[effects.preset."retro-tv"]
+kind = "screen"
+shader = "retro-tv.glsl"
+
+[effects.preset."grayscale"]
+kind = "screen"
+shader = "grayscale.glsl"
+
+[effects.preset."cursor_ripple"]
+kind = "cursor"
+shader = "cursor_ripple.glsl"
+
+[effects.preset."heat_haze"]
+kind = "screen"
+shader = "heat_haze.glsl"
+
+[effects.preset."water_show"]
+kind = "screen"
+shader = "water_show.glsl"
+
+[effects.preset."raindrops"]
+kind = "screen"
+shader = "raindrops.glsl"
+

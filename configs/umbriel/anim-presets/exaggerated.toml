@@ -1,0 +1,64 @@
+# exaggerated animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 700
+curve = "0.2,2.2,0.3,1"
+style = "popin"
+scale = 0.15
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 420
+curve = "0.5,-0.8,0.75,0.2"
+style = "popin"
+scale = 0.3
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:0.35,320"
+effect = "anim-squash"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:0.45,380"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:0.42,280"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:0.42,280"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:0.42,280"
+
+[animation.border]
+enabled = true
+duration_ms = 320
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 320
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 320
+curve = "0.2,0,0,1"
+effect = ""
+
+[effects.preset.anim-squash]
+kind = "animation"
+shader = "/usr/share/umbriel/effects/animation/squash/shader.glsl"

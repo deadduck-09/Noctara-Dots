@@ -1,0 +1,37 @@
+
+#     █████╗ ██████╗ ██████╗ ███████╗ █████╗ ██████╗  █████╗ ███╗   ██╗ ██████╗███████╗
+#    ██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔══██╗██╔══██╗████╗  ██║██╔════╝██╔════╝
+#    ███████║██████╔╝██████╔╝█████╗  ███████║██████╔╝███████║██╔██╗ ██║██║     █████╗  
+#    ██╔══██║██╔═══╝ ██╔═══╝ ██╔══╝  ██╔══██║██╔══██╗██╔══██║██║╚██╗██║██║     ██╔══╝  
+#    ██║  ██║██║     ██║     ███████╗██║  ██║██║  ██║██║  ██║██║ ╚████║╚██████╗███████╗
+#    ╚═╝  ╚═╝╚═╝     ╚═╝     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝╚══════╝
+#                                                                                      
+
+[appearance]
+prefer_no_csd = true      
+border_width = 2          
+outer_border_width = 0
+corner_radius = 0          
+corner_shape = "smooth" # Or "circular" for plain circular arcs.
+
+# Windows and shell surfaces share shadow settings. Set opacity in colors.shadow.
+[appearance.shadow]
+enabled = true
+softness = 30              
+offset_x = 0               
+offset_y = 5
+
+[appearance.blur]
+enabled = true
+passes = 2                 
+radius = 3                
+noise = 0.03               
+saturation = 1.0           
+brightness = 1.0           
+contrast = 1.0
+optimized = true         
+
+# Choose the background color shown if the lock screen takes too long to appear.
+[colors]
+shadow = "#00000070"       
+# backdrop = "#000000FF"

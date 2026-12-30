@@ -1,0 +1,40 @@
+
+#    ██╗      █████╗ ██╗   ██╗███████╗██████╗       ██████╗ ██╗   ██╗██╗     ███████╗███████╗
+#    ██║     ██╔══██╗╚██╗ ██╔╝██╔════╝██╔══██╗      ██╔══██╗██║   ██║██║     ██╔════╝██╔════╝
+#    ██║     ███████║ ╚████╔╝ █████╗  ██████╔╝█████╗██████╔╝██║   ██║██║     █████╗  ███████╗
+#    ██║     ██╔══██║  ╚██╔╝  ██╔══╝  ██╔══██╗╚════╝██╔══██╗██║   ██║██║     ██╔══╝  ╚════██║
+#    ███████╗██║  ██║   ██║   ███████╗██║  ██║      ██║  ██║╚██████╔╝███████╗███████╗███████║
+#    ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝      ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝╚══════╝
+#                                                                                            
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# Delete this rule if you prefer them blurred.
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur = false
+blur_optimized = false
+
+# live blur on the window switcher.
+[[layer_rule]]
+match.namespace = "noctalia-window-switcher"
+blur = true
+blur_optimized = false
+
+# Keep notifications visible locally but absent from screenshots and recordings.
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = false
+
+[[layer_rule]]
+match.namespace = "^noctalia:plugins:wallpaperCarousel$"
+blur = true
+blur_optimized = false

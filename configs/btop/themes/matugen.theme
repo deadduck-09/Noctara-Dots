@@ -1,0 +1,89 @@
+# Matugen template for btop
+
+
+# Colors should be in 6 or 2 character hexadecimal or single spaced rgb decimal: "#RRGGBB", "#BW" or "0-255 0-255 0-255"
+# example for white: "#ffffff", "#ff" or "255 255 255".
+
+# All graphs and meters can be gradients
+# For single color graphs leave "mid" and "end" variable empty.
+# Use "start" and "end" variables for two color gradient
+# Use "start", "mid" and "end" for three color gradient
+
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="#dee3e9"
+
+# Title color for boxes
+theme[title]="#87ceff"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#a2cceb"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#87ceff"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#00344d"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#bdc8d2"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#e9b3ff"
+
+# Cpu box outline color
+theme[cpu_box]="#87929b"
+
+# Memory/disks box outline color
+theme[mem_box]="#87929b"
+
+# Net up/down box outline color
+theme[net_box]="#87929b"
+
+# Processes box outline color
+theme[proc_box]="#87929b"
+
+# Box divider line and small boxes line color
+theme[div_line]="#3e4850"
+
+# Temperature graph colors
+theme[temp_start]="#a2cceb"
+theme[temp_mid]="#87ceff"
+theme[temp_end]="#ffb4ab"
+
+# CPU graph colors
+theme[cpu_start]="#a2cceb"
+theme[cpu_mid]="#87ceff"
+theme[cpu_end]="#ffb4ab"
+
+# Mem/Disk free meter
+theme[free_start]="#a2cceb"
+theme[free_mid]=""
+theme[free_end]="#1f4b65"
+
+# Mem/Disk cached meter
+theme[cached_start]="#e9b3ff"
+theme[cached_mid]=""
+theme[cached_end]="#d58df5"
+
+# Mem/Disk available meter
+theme[available_start]="#87ceff"
+theme[available_mid]=""
+theme[available_end]="#15b4fb"
+
+# Mem/Disk used meter
+theme[used_start]="#ffb4ab"
+theme[used_mid]=""
+theme[used_end]="#93000a"
+
+# Download graph colors
+theme[download_start]="#a2cceb"
+theme[download_mid]="#87ceff"
+theme[download_end]="#e9b3ff"
+
+# Upload graph colors
+theme[upload_start]="#a2cceb"
+theme[upload_mid]="#87ceff"
+theme[upload_end]="#e9b3ff"

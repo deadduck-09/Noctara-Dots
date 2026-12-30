@@ -1,0 +1,67 @@
+id = "local/gifi"
+name = "Gifi"
+version = "1.0.0"
+plugin_api = 61
+author = "local"
+license = "MIT"
+icon = "mood-smile"
+description = "Fast offline emoji, kaomoji and maths picker with a GIF search."
+dependencies = ["curl", "wtype", "imagemagick"]
+
+[[setting]]
+key = "giphy_key"
+type = "string"
+secret = true
+default = ""
+label_key = "giphy_key"
+[[setting]]
+key = "klipy_key"
+type = "string"
+secret = true
+default = ""
+label_key = "klipy_key"
+[[setting]]
+key = "auto_paste"
+type = "bool"
+default = true
+label_key = "auto_paste"
+[[setting]]
+key = "category"
+type = "select"
+default = "Emoji"
+label_key = "category"
+options = [
+  { value = "Emoji", label_key = "emoji" },
+  { value = "Kamoji", label_key = "kamoji" },
+  { value = "GIFs", label_key = "gifs" },
+  { value = "Maths Symbols", label_key = "maths" },
+]
+[[setting]]
+key = "debounce"
+type = "int"
+default = 180
+min = 100
+max = 1500
+label_key = "debounce"
+[[setting]]
+key = "max_mb"
+type = "int"
+default = 8
+min = 3
+max = 20
+label_key = "max_mb"
+[[setting]]
+key = "gif_as_file"
+type = "bool"
+default = true
+label_key = "gif_as_file"
+
+[[panel]]
+id = "search"
+entry = "panel.luau"
+width = 640
+height = 620
+placement = "floating"
+position = "center"
+keyboard_focus = "exclusive"
+capture_keys = ["Up","Down","Left","Right","Home","End","Tab","Return","ctrl+Return","ctrl+c","ctrl+r","ctrl+s","ctrl+o","ctrl+l"]

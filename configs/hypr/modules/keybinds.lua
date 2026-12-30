@@ -14,7 +14,7 @@
 ---------------------
 
 local terminal = "kitty"
-local fileManager = "thunar"
+local fileManager = "luciole"
 local mainMod = "SUPER"
 local browser = "helium-browser"
 local players = "sonora"
@@ -26,8 +26,8 @@ local editor = "vscodium"
 ------------------------
 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
-hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
-hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd('noctalia msg panel-toggle launcher "/emo "'))
+hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd("noctara-walls show ~/Pictures/Wallpapers/"))
+hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd("noctalia msg panel-toggle local/gifi:search"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
 hl.bind("ALT + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
@@ -49,6 +49,12 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(players), { description = "Open Media
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(notes), { description = "Open Notes App" })
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(editor), { description = "Open Code Editor" })
 
+---------------------
+---- Bar Layouts ----
+---------------------
+
+hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("~/.local/bin/noctalia-preset.py menu"))
+
 ----------------------------
 ---- WINDOW MANAGEMENT ----
 ----------------------------
@@ -60,16 +66,16 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 
 -- Focusing Windows
-hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+hl.bind("ALT + H", hl.dsp.focus({ direction = "left" }))
+hl.bind("ALT + L", hl.dsp.focus({ direction = "right" }))
+hl.bind("ALT + K", hl.dsp.focus({ direction = "up" }))
+hl.bind("ALT + J", hl.dsp.focus({ direction = "down" }))
 
 -- Moving Windows
-hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ direction = "left" }))
-hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
-hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "up" }))
-hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "down" }))
+hl.bind("ALT + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind("ALT + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind("ALT + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind("ALT + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 
 ----------------------------
 ---- WORKSPACE & SCROLL ----

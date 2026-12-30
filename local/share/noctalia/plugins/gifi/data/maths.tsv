@@ -1,0 +1,821 @@
++	plus sign	+ plus add addition sum plus sign
+-	minus sign	- minus subtract subtraction dash hyphen minus sign
+*	asterisk	* times multiply star asterisk
+/	solidus	/ divide division slash fraction solidus
+=	equals sign	= equals equal equality equals sign
+<	less-than sign	< less than lt less-than sign
+>	greater-than sign	> greater than gt greater-than sign
+%	percent sign	% percent percentage mod modulo percent sign
+^	circumflex accent	^ caret exponent power xor circumflex accent
+(	left parenthesis	( open bracket paren left parenthesis
+)	right parenthesis	) close bracket paren right parenthesis
+[	left square bracket	[ open bracket left square bracket
+]	right square bracket	] close bracket right square bracket
+{	left curly bracket	{ open brace set left curly bracket
+}	right curly bracket	} close brace set right curly bracket
+!	exclamation mark	! factorial bang not exclamation mark
+|	vertical line	| absolute value abs bar divides vertical line
+~	tilde	~ similar approx tilde
+±	plus-minus sign	± plus minus plusminus pm plus-minus sign
+∓	minus-or-plus sign	∓ minus plus mp minus-or-plus sign
+×	multiplication sign	× times multiply multiplication cross multiplication sign
+÷	division sign	÷ divide division obelus division sign
+·	middle dot	· dot multiply times middle dot
+∙	bullet operator	∙ dot multiply bullet operator
+°	degree sign	° degree deg temperature angle degree sign
+µ	micro sign	µ micro mu micro sign
+²	superscript two	² squared square power 2 superscript two
+³	superscript three	³ cubed cube power 3 superscript three
+¹	superscript one	¹ power 1 superscript one
+⁴	superscript four	⁴ power 4 superscript four
+⁻	superscript minus	⁻ negative power superscript minus
+ⁿ	superscript latin small letter n	ⁿ power n superscript latin small letter n
+½	vulgar fraction one half	½ half one half vulgar fraction one half
+⅓	vulgar fraction one third	⅓ third one third vulgar fraction one third
+⅔	vulgar fraction two thirds	⅔ two thirds vulgar fraction two thirds
+¼	vulgar fraction one quarter	¼ quarter one fourth vulgar fraction one quarter
+¾	vulgar fraction three quarters	¾ three fourths vulgar fraction three quarters
+⅛	vulgar fraction one eighth	⅛ eighth vulgar fraction one eighth
+⅜	vulgar fraction three eighths	⅜ three eighths vulgar fraction three eighths
+⅝	vulgar fraction five eighths	⅝ five eighths vulgar fraction five eighths
+⅞	vulgar fraction seven eighths	⅞ seven eighths vulgar fraction seven eighths
+≠	not equal to	≠ not equal neq ne not equal to
+≈	almost equal to	≈ approx approximately almost equal almost equal to
+≤	less-than or equal to	≤ less equal leq le less-than or equal to
+≥	greater-than or equal to	≥ greater equal geq ge greater-than or equal to
+≡	identical to	≡ identical congruent equivalence identical to
+≅	approximately equal to	≅ congruent iso approximately equal to
+∼	tilde operator	∼ similar tilde tilde operator
+∝	proportional to	∝ proportional prop proportional to
+√	square root	√ sqrt root radical square root
+∛	cube root	∛ cbrt cube root cube root
+∜	fourth root	∜ root fourth root
+∑	n-ary summation	∑ sum sigma summation total n-ary summation
+∏	n-ary product	∏ product prod pi capital n-ary product
+∐	n-ary coproduct	∐ coproduct n-ary coproduct
+∫	integral	∫ integral int calculus integral
+∬	double integral	∬ double integral double integral
+∭	triple integral	∭ triple integral triple integral
+∮	contour integral	∮ contour closed integral contour integral
+∂	partial differential	∂ partial derivative del partial differential
+∇	nabla	∇ nabla gradient del nabla
+∞	infinity	∞ infinity inf infinity
+∅	empty set	∅ empty set null nothing empty set
+∈	element of	∈ element in belongs member element of
+∉	not an element of	∉ not element not in not an element of
+∋	contains as member	∋ contains member contains as member
+⊂	subset of	⊂ subset proper subset of
+⊃	superset of	⊃ superset superset of
+⊆	subset of or equal to	⊆ subset equal subseteq subset of or equal to
+⊇	superset of or equal to	⊇ superset equal supseteq superset of or equal to
+⊄	not a subset of	⊄ not subset not a subset of
+⊅	not a superset of	⊅ not superset not a superset of
+⊊	subset of with not equal to	⊊ proper subset subset of with not equal to
+⊋	superset of with not equal to	⊋ proper superset superset of with not equal to
+∪	union	∪ union cup union
+∩	intersection	∩ intersection cap intersection
+∧	logical and	∧ and wedge logical logical and
+∨	logical or	∨ or vee logical logical or
+¬	not sign	¬ not negation logical not sign
+⊕	circled plus	⊕ xor oplus direct sum circled plus
+⊗	circled times	⊗ otimes tensor product circled times
+⊙	circled dot operator	⊙ odot dot product circled dot operator
+∀	for all	∀ for all universal for all
+∃	there exists	∃ exists existential there exists
+∄	there does not exist	∄ not exists there does not exist
+∴	therefore	∴ therefore so therefore
+∵	because	∵ because since because
+∠	angle	∠ angle angle
+∟	right angle	∟ right angle right angle
+⊥	up tack	⊥ perpendicular perp orthogonal up tack
+∥	parallel to	∥ parallel parallel to
+△	white up-pointing triangle	△ triangle delta white up-pointing triangle
+□	white square	□ square box white square
+○	white circle	○ circle ring white circle
+◇	white diamond	◇ diamond white diamond
+′	prime	′ prime minutes derivative prime
+″	double prime	″ double prime seconds double prime
+‴	triple prime	‴ triple prime triple prime
+…	horizontal ellipsis	… ellipsis dots horizontal ellipsis
+→	rightwards arrow	→ arrow right implies to rightwards arrow
+←	leftwards arrow	← arrow left leftwards arrow
+↑	upwards arrow	↑ arrow up upwards arrow
+↓	downwards arrow	↓ arrow down downwards arrow
+↔	left right arrow	↔ arrow left right iff left right arrow
+⇒	rightwards double arrow	⇒ implies arrow double rightwards double arrow
+⇔	left right double arrow	⇔ iff if and only if arrow left right double arrow
+⇐	leftwards double arrow	⇐ implied by leftwards double arrow
+↦	rightwards arrow from bar	↦ maps mapsto rightwards arrow from bar
+∘	ring operator	∘ compose composition circle ring operator
+π	greek small letter pi	π pi greek small letter pi
+θ	greek small letter theta	θ theta greek small letter theta
+α	greek small letter alpha	α alpha greek small letter alpha
+β	greek small letter beta	β beta greek small letter beta
+γ	greek small letter gamma	γ gamma greek small letter gamma
+δ	greek small letter delta	δ delta greek small letter delta
+ε	greek small letter epsilon	ε epsilon greek small letter epsilon
+λ	greek small letter lamda	λ lambda greek small letter lamda
+μ	greek small letter mu	μ mu micro greek small letter mu
+ρ	greek small letter rho	ρ rho greek small letter rho
+σ	greek small letter sigma	σ sigma greek small letter sigma
+τ	greek small letter tau	τ tau greek small letter tau
+φ	greek small letter phi	φ phi greek small letter phi
+ω	greek small letter omega	ω omega greek small letter omega
+Δ	greek capital letter delta	δ delta greek capital letter delta
+Σ	greek capital letter sigma	σ sigma sum greek capital letter sigma
+Ω	greek capital letter omega	ω omega ohm greek capital letter omega
+ℏ	planck constant over two pi	ℏ hbar planck planck constant over two pi
+ℓ	script small l	ℓ ell liter length script small l
+ℝ	double-struck capital r	ℝ real numbers reals double-struck capital r
+ℕ	double-struck capital n	ℕ natural numbers naturals double-struck capital n
+ℤ	double-struck capital z	ℤ integers ints double-struck capital z
+ℚ	double-struck capital q	ℚ rational numbers rationals double-struck capital q
+ℂ	double-struck capital c	ℂ complex numbers double-struck capital c
+ℙ	double-struck capital p	ℙ prime numbers double-struck capital p
+℃	degree celsius	℃ celsius temperature degree celsius
+℉	degree fahrenheit	℉ fahrenheit degree fahrenheit
+№	numero sign	№ number numero numero sign
+Α	greek capital letter alpha	α greek capital letter alpha greek capital letter alpha
+Β	greek capital letter beta	β greek capital letter beta greek capital letter beta
+Γ	greek capital letter gamma	γ greek capital letter gamma greek capital letter gamma
+Ε	greek capital letter epsilon	ε greek capital letter epsilon greek capital letter epsilon
+Ζ	greek capital letter zeta	ζ greek capital letter zeta greek capital letter zeta
+Η	greek capital letter eta	η greek capital letter eta greek capital letter eta
+Θ	greek capital letter theta	θ greek capital letter theta greek capital letter theta
+Ι	greek capital letter iota	ι greek capital letter iota greek capital letter iota
+Κ	greek capital letter kappa	κ greek capital letter kappa greek capital letter kappa
+Λ	greek capital letter lamda	λ greek capital letter lamda greek capital letter lamda
+Μ	greek capital letter mu	μ greek capital letter mu greek capital letter mu
+Ν	greek capital letter nu	ν greek capital letter nu greek capital letter nu
+Ξ	greek capital letter xi	ξ greek capital letter xi greek capital letter xi
+Ο	greek capital letter omicron	ο greek capital letter omicron greek capital letter omicron
+Π	greek capital letter pi	π greek capital letter pi greek capital letter pi
+Ρ	greek capital letter rho	ρ greek capital letter rho greek capital letter rho
+Τ	greek capital letter tau	τ greek capital letter tau greek capital letter tau
+Υ	greek capital letter upsilon	υ greek capital letter upsilon greek capital letter upsilon
+Φ	greek capital letter phi	φ greek capital letter phi greek capital letter phi
+Χ	greek capital letter chi	χ greek capital letter chi greek capital letter chi
+Ψ	greek capital letter psi	ψ greek capital letter psi greek capital letter psi
+Ϊ	greek capital letter iota with dialytika	ϊ greek capital letter iota with dialytika greek capital letter iota with dialytika
+Ϋ	greek capital letter upsilon with dialytika	ϋ greek capital letter upsilon with dialytika greek capital letter upsilon with dialytika
+ά	greek small letter alpha with tonos	ά greek small letter alpha with tonos greek small letter alpha with tonos
+έ	greek small letter epsilon with tonos	έ greek small letter epsilon with tonos greek small letter epsilon with tonos
+ή	greek small letter eta with tonos	ή greek small letter eta with tonos greek small letter eta with tonos
+ί	greek small letter iota with tonos	ί greek small letter iota with tonos greek small letter iota with tonos
+ΰ	greek small letter upsilon with dialytika and tonos	ΰ greek small letter upsilon with dialytika and tonos greek small letter upsilon with dialytika and tonos
+ζ	greek small letter zeta	ζ greek small letter zeta greek small letter zeta
+η	greek small letter eta	η greek small letter eta greek small letter eta
+ι	greek small letter iota	ι greek small letter iota greek small letter iota
+κ	greek small letter kappa	κ greek small letter kappa greek small letter kappa
+ν	greek small letter nu	ν greek small letter nu greek small letter nu
+ξ	greek small letter xi	ξ greek small letter xi greek small letter xi
+ο	greek small letter omicron	ο greek small letter omicron greek small letter omicron
+ς	greek small letter final sigma	ς greek small letter final sigma greek small letter final sigma
+υ	greek small letter upsilon	υ greek small letter upsilon greek small letter upsilon
+χ	greek small letter chi	χ greek small letter chi greek small letter chi
+ψ	greek small letter psi	ψ greek small letter psi greek small letter psi
+⁰	superscript zero	⁰ superscript zero superscript zero
+ⁱ	superscript latin small letter i	ⁱ superscript latin small letter i superscript latin small letter i
+⁵	superscript five	⁵ superscript five superscript five
+⁶	superscript six	⁶ superscript six superscript six
+⁷	superscript seven	⁷ superscript seven superscript seven
+⁸	superscript eight	⁸ superscript eight superscript eight
+⁹	superscript nine	⁹ superscript nine superscript nine
+⁺	superscript plus sign	⁺ superscript plus sign superscript plus sign
+⁼	superscript equals sign	⁼ superscript equals sign superscript equals sign
+⁽	superscript left parenthesis	⁽ superscript left parenthesis superscript left parenthesis
+⁾	superscript right parenthesis	⁾ superscript right parenthesis superscript right parenthesis
+₀	subscript zero	₀ subscript zero subscript zero
+₁	subscript one	₁ subscript one subscript one
+₂	subscript two	₂ subscript two subscript two
+₃	subscript three	₃ subscript three subscript three
+₄	subscript four	₄ subscript four subscript four
+₅	subscript five	₅ subscript five subscript five
+₆	subscript six	₆ subscript six subscript six
+₇	subscript seven	₇ subscript seven subscript seven
+₈	subscript eight	₈ subscript eight subscript eight
+₉	subscript nine	₉ subscript nine subscript nine
+₊	subscript plus sign	₊ subscript plus sign subscript plus sign
+₋	subscript minus	₋ subscript minus subscript minus
+₌	subscript equals sign	₌ subscript equals sign subscript equals sign
+₍	subscript left parenthesis	₍ subscript left parenthesis subscript left parenthesis
+₎	subscript right parenthesis	₎ subscript right parenthesis subscript right parenthesis
+ₐ	latin subscript small letter a	ₐ latin subscript small letter a latin subscript small letter a
+ₑ	latin subscript small letter e	ₑ latin subscript small letter e latin subscript small letter e
+ₒ	latin subscript small letter o	ₒ latin subscript small letter o latin subscript small letter o
+ₓ	latin subscript small letter x	ₓ latin subscript small letter x latin subscript small letter x
+ₔ	latin subscript small letter schwa	ₔ latin subscript small letter schwa latin subscript small letter schwa
+ₕ	latin subscript small letter h	ₕ latin subscript small letter h latin subscript small letter h
+ₖ	latin subscript small letter k	ₖ latin subscript small letter k latin subscript small letter k
+ₗ	latin subscript small letter l	ₗ latin subscript small letter l latin subscript small letter l
+ₘ	latin subscript small letter m	ₘ latin subscript small letter m latin subscript small letter m
+ₙ	latin subscript small letter n	ₙ latin subscript small letter n latin subscript small letter n
+ₚ	latin subscript small letter p	ₚ latin subscript small letter p latin subscript small letter p
+ₛ	latin subscript small letter s	ₛ latin subscript small letter s latin subscript small letter s
+ₜ	latin subscript small letter t	ₜ latin subscript small letter t latin subscript small letter t
+℅	care of	℅ care of care of
+ℊ	script small g	ℊ script small g script small g
+ℋ	script capital h	ℋ script capital h script capital h
+ℍ	double-struck capital h	ℍ double-struck capital h double-struck capital h
+ℎ	planck constant	ℎ planck constant planck constant
+ℐ	script capital i	ℐ script capital i script capital i
+ℒ	script capital l	ℒ script capital l script capital l
+℘	script capital p	℘ script capital p script capital p
+ℛ	script capital r	ℛ script capital r script capital r
+℞	prescription take	℞ prescription take prescription take
+Ω	ohm sign	ω ohm sign ohm sign
+℧	inverted ohm sign	℧ inverted ohm sign inverted ohm sign
+℩	turned greek small letter iota	℩ turned greek small letter iota turned greek small letter iota
+ℬ	script capital b	ℬ script capital b script capital b
+℮	estimated symbol	℮ estimated symbol estimated symbol
+ℯ	script small e	ℯ script small e script small e
+ℰ	script capital e	ℰ script capital e script capital e
+ℱ	script capital f	ℱ script capital f script capital f
+Ⅎ	turned capital f	ⅎ turned capital f turned capital f
+ℳ	script capital m	ℳ script capital m script capital m
+ℴ	script small o	ℴ script small o script small o
+℻	facsimile sign	℻ facsimile sign facsimile sign
+ℼ	double-struck small pi	ℼ double-struck small pi double-struck small pi
+ℽ	double-struck small gamma	ℽ double-struck small gamma double-struck small gamma
+ℾ	double-struck capital gamma	ℾ double-struck capital gamma double-struck capital gamma
+ℿ	double-struck capital pi	ℿ double-struck capital pi double-struck capital pi
+⅀	double-struck n-ary summation	⅀ double-struck n-ary summation double-struck n-ary summation
+⅁	turned sans-serif capital g	⅁ turned sans-serif capital g turned sans-serif capital g
+⅂	turned sans-serif capital l	⅂ turned sans-serif capital l turned sans-serif capital l
+⅄	turned sans-serif capital y	⅄ turned sans-serif capital y turned sans-serif capital y
+ⅅ	double-struck italic capital d	ⅅ double-struck italic capital d double-struck italic capital d
+ⅆ	double-struck italic small d	ⅆ double-struck italic small d double-struck italic small d
+ⅇ	double-struck italic small e	ⅇ double-struck italic small e double-struck italic small e
+ⅈ	double-struck italic small i	ⅈ double-struck italic small i double-struck italic small i
+ⅉ	double-struck italic small j	ⅉ double-struck italic small j double-struck italic small j
+⅋	turned ampersand	⅋ turned ampersand turned ampersand
+ⅎ	turned small f	ⅎ turned small f turned small f
+⅐	vulgar fraction one seventh	⅐ vulgar fraction one seventh vulgar fraction one seventh
+⅑	vulgar fraction one ninth	⅑ vulgar fraction one ninth vulgar fraction one ninth
+⅒	vulgar fraction one tenth	⅒ vulgar fraction one tenth vulgar fraction one tenth
+⅕	vulgar fraction one fifth	⅕ vulgar fraction one fifth vulgar fraction one fifth
+⅖	vulgar fraction two fifths	⅖ vulgar fraction two fifths vulgar fraction two fifths
+⅗	vulgar fraction three fifths	⅗ vulgar fraction three fifths vulgar fraction three fifths
+⅘	vulgar fraction four fifths	⅘ vulgar fraction four fifths vulgar fraction four fifths
+⅙	vulgar fraction one sixth	⅙ vulgar fraction one sixth vulgar fraction one sixth
+⅚	vulgar fraction five sixths	⅚ vulgar fraction five sixths vulgar fraction five sixths
+⅟	fraction numerator one	⅟ fraction numerator one fraction numerator one
+↚	leftwards arrow with stroke	↚ leftwards arrow with stroke leftwards arrow with stroke
+↛	rightwards arrow with stroke	↛ rightwards arrow with stroke rightwards arrow with stroke
+↜	leftwards wave arrow	↜ leftwards wave arrow leftwards wave arrow
+↝	rightwards wave arrow	↝ rightwards wave arrow rightwards wave arrow
+↞	leftwards two headed arrow	↞ leftwards two headed arrow leftwards two headed arrow
+↟	upwards two headed arrow	↟ upwards two headed arrow upwards two headed arrow
+↠	rightwards two headed arrow	↠ rightwards two headed arrow rightwards two headed arrow
+↡	downwards two headed arrow	↡ downwards two headed arrow downwards two headed arrow
+↢	leftwards arrow with tail	↢ leftwards arrow with tail leftwards arrow with tail
+↣	rightwards arrow with tail	↣ rightwards arrow with tail rightwards arrow with tail
+↤	leftwards arrow from bar	↤ leftwards arrow from bar leftwards arrow from bar
+↥	upwards arrow from bar	↥ upwards arrow from bar upwards arrow from bar
+↧	downwards arrow from bar	↧ downwards arrow from bar downwards arrow from bar
+↨	up down arrow with base	↨ up down arrow with base up down arrow with base
+↫	leftwards arrow with loop	↫ leftwards arrow with loop leftwards arrow with loop
+↬	rightwards arrow with loop	↬ rightwards arrow with loop rightwards arrow with loop
+↭	left right wave arrow	↭ left right wave arrow left right wave arrow
+↮	left right arrow with stroke	↮ left right arrow with stroke left right arrow with stroke
+↯	downwards zigzag arrow	↯ downwards zigzag arrow downwards zigzag arrow
+↰	upwards arrow with tip leftwards	↰ upwards arrow with tip leftwards upwards arrow with tip leftwards
+↱	upwards arrow with tip rightwards	↱ upwards arrow with tip rightwards upwards arrow with tip rightwards
+↲	downwards arrow with tip leftwards	↲ downwards arrow with tip leftwards downwards arrow with tip leftwards
+↳	downwards arrow with tip rightwards	↳ downwards arrow with tip rightwards downwards arrow with tip rightwards
+↴	rightwards arrow with corner downwards	↴ rightwards arrow with corner downwards rightwards arrow with corner downwards
+↵	downwards arrow with corner leftwards	↵ downwards arrow with corner leftwards downwards arrow with corner leftwards
+↶	anticlockwise top semicircle arrow	↶ anticlockwise top semicircle arrow anticlockwise top semicircle arrow
+↷	clockwise top semicircle arrow	↷ clockwise top semicircle arrow clockwise top semicircle arrow
+↸	north west arrow to long bar	↸ north west arrow to long bar north west arrow to long bar
+↹	leftwards arrow to bar over rightwards arrow to bar	↹ leftwards arrow to bar over rightwards arrow to bar leftwards arrow to bar over rightwards arrow to bar
+↺	anticlockwise open circle arrow	↺ anticlockwise open circle arrow anticlockwise open circle arrow
+↻	clockwise open circle arrow	↻ clockwise open circle arrow clockwise open circle arrow
+↼	leftwards harpoon with barb upwards	↼ leftwards harpoon with barb upwards leftwards harpoon with barb upwards
+↽	leftwards harpoon with barb downwards	↽ leftwards harpoon with barb downwards leftwards harpoon with barb downwards
+↾	upwards harpoon with barb rightwards	↾ upwards harpoon with barb rightwards upwards harpoon with barb rightwards
+↿	upwards harpoon with barb leftwards	↿ upwards harpoon with barb leftwards upwards harpoon with barb leftwards
+⇀	rightwards harpoon with barb upwards	⇀ rightwards harpoon with barb upwards rightwards harpoon with barb upwards
+⇁	rightwards harpoon with barb downwards	⇁ rightwards harpoon with barb downwards rightwards harpoon with barb downwards
+⇂	downwards harpoon with barb rightwards	⇂ downwards harpoon with barb rightwards downwards harpoon with barb rightwards
+⇃	downwards harpoon with barb leftwards	⇃ downwards harpoon with barb leftwards downwards harpoon with barb leftwards
+⇄	rightwards arrow over leftwards arrow	⇄ rightwards arrow over leftwards arrow rightwards arrow over leftwards arrow
+⇅	upwards arrow leftwards of downwards arrow	⇅ upwards arrow leftwards of downwards arrow upwards arrow leftwards of downwards arrow
+⇆	leftwards arrow over rightwards arrow	⇆ leftwards arrow over rightwards arrow leftwards arrow over rightwards arrow
+⇇	leftwards paired arrows	⇇ leftwards paired arrows leftwards paired arrows
+⇈	upwards paired arrows	⇈ upwards paired arrows upwards paired arrows
+⇉	rightwards paired arrows	⇉ rightwards paired arrows rightwards paired arrows
+⇊	downwards paired arrows	⇊ downwards paired arrows downwards paired arrows
+⇋	leftwards harpoon over rightwards harpoon	⇋ leftwards harpoon over rightwards harpoon leftwards harpoon over rightwards harpoon
+⇌	rightwards harpoon over leftwards harpoon	⇌ rightwards harpoon over leftwards harpoon rightwards harpoon over leftwards harpoon
+⇍	leftwards double arrow with stroke	⇍ leftwards double arrow with stroke leftwards double arrow with stroke
+⇎	left right double arrow with stroke	⇎ left right double arrow with stroke left right double arrow with stroke
+⇏	rightwards double arrow with stroke	⇏ rightwards double arrow with stroke rightwards double arrow with stroke
+⇑	upwards double arrow	⇑ upwards double arrow upwards double arrow
+⇓	downwards double arrow	⇓ downwards double arrow downwards double arrow
+⇕	up down double arrow	⇕ up down double arrow up down double arrow
+⇖	north west double arrow	⇖ north west double arrow north west double arrow
+⇗	north east double arrow	⇗ north east double arrow north east double arrow
+⇘	south east double arrow	⇘ south east double arrow south east double arrow
+⇙	south west double arrow	⇙ south west double arrow south west double arrow
+⇚	leftwards triple arrow	⇚ leftwards triple arrow leftwards triple arrow
+⇛	rightwards triple arrow	⇛ rightwards triple arrow rightwards triple arrow
+⇜	leftwards squiggle arrow	⇜ leftwards squiggle arrow leftwards squiggle arrow
+⇝	rightwards squiggle arrow	⇝ rightwards squiggle arrow rightwards squiggle arrow
+⇞	upwards arrow with double stroke	⇞ upwards arrow with double stroke upwards arrow with double stroke
+⇟	downwards arrow with double stroke	⇟ downwards arrow with double stroke downwards arrow with double stroke
+⇠	leftwards dashed arrow	⇠ leftwards dashed arrow leftwards dashed arrow
+⇡	upwards dashed arrow	⇡ upwards dashed arrow upwards dashed arrow
+⇢	rightwards dashed arrow	⇢ rightwards dashed arrow rightwards dashed arrow
+⇣	downwards dashed arrow	⇣ downwards dashed arrow downwards dashed arrow
+⇤	leftwards arrow to bar	⇤ leftwards arrow to bar leftwards arrow to bar
+⇥	rightwards arrow to bar	⇥ rightwards arrow to bar rightwards arrow to bar
+⇦	leftwards white arrow	⇦ leftwards white arrow leftwards white arrow
+⇧	upwards white arrow	⇧ upwards white arrow upwards white arrow
+⇨	rightwards white arrow	⇨ rightwards white arrow rightwards white arrow
+⇩	downwards white arrow	⇩ downwards white arrow downwards white arrow
+⇪	upwards white arrow from bar	⇪ upwards white arrow from bar upwards white arrow from bar
+⇫	upwards white arrow on pedestal	⇫ upwards white arrow on pedestal upwards white arrow on pedestal
+⇬	upwards white arrow on pedestal with horizontal bar	⇬ upwards white arrow on pedestal with horizontal bar upwards white arrow on pedestal with horizontal bar
+⇭	upwards white arrow on pedestal with vertical bar	⇭ upwards white arrow on pedestal with vertical bar upwards white arrow on pedestal with vertical bar
+⇮	upwards white double arrow	⇮ upwards white double arrow upwards white double arrow
+⇯	upwards white double arrow on pedestal	⇯ upwards white double arrow on pedestal upwards white double arrow on pedestal
+⇰	rightwards white arrow from wall	⇰ rightwards white arrow from wall rightwards white arrow from wall
+⇱	north west arrow to corner	⇱ north west arrow to corner north west arrow to corner
+⇲	south east arrow to corner	⇲ south east arrow to corner south east arrow to corner
+⇳	up down white arrow	⇳ up down white arrow up down white arrow
+⇴	right arrow with small circle	⇴ right arrow with small circle right arrow with small circle
+⇵	downwards arrow leftwards of upwards arrow	⇵ downwards arrow leftwards of upwards arrow downwards arrow leftwards of upwards arrow
+⇶	three rightwards arrows	⇶ three rightwards arrows three rightwards arrows
+⇷	leftwards arrow with vertical stroke	⇷ leftwards arrow with vertical stroke leftwards arrow with vertical stroke
+⇸	rightwards arrow with vertical stroke	⇸ rightwards arrow with vertical stroke rightwards arrow with vertical stroke
+⇹	left right arrow with vertical stroke	⇹ left right arrow with vertical stroke left right arrow with vertical stroke
+⇺	leftwards arrow with double vertical stroke	⇺ leftwards arrow with double vertical stroke leftwards arrow with double vertical stroke
+⇻	rightwards arrow with double vertical stroke	⇻ rightwards arrow with double vertical stroke rightwards arrow with double vertical stroke
+⇼	left right arrow with double vertical stroke	⇼ left right arrow with double vertical stroke left right arrow with double vertical stroke
+⇽	leftwards open-headed arrow	⇽ leftwards open-headed arrow leftwards open-headed arrow
+⇾	rightwards open-headed arrow	⇾ rightwards open-headed arrow rightwards open-headed arrow
+⇿	left right open-headed arrow	⇿ left right open-headed arrow left right open-headed arrow
+∁	complement	∁ complement complement
+∆	increment	∆ increment increment
+∊	small element of	∊ small element of small element of
+∌	does not contain as member	∌ does not contain as member does not contain as member
+∍	small contains as member	∍ small contains as member small contains as member
+∎	end of proof	∎ end of proof end of proof
+−	minus sign	− minus sign minus sign
+∔	dot plus	∔ dot plus dot plus
+∕	division slash	∕ division slash division slash
+∖	set minus	∖ set minus set minus
+∗	asterisk operator	∗ asterisk operator asterisk operator
+∡	measured angle	∡ measured angle measured angle
+∢	spherical angle	∢ spherical angle spherical angle
+∣	divides	∣ divides divides
+∤	does not divide	∤ does not divide does not divide
+∦	not parallel to	∦ not parallel to not parallel to
+∯	surface integral	∯ surface integral surface integral
+∰	volume integral	∰ volume integral volume integral
+∱	clockwise integral	∱ clockwise integral clockwise integral
+∲	clockwise contour integral	∲ clockwise contour integral clockwise contour integral
+∳	anticlockwise contour integral	∳ anticlockwise contour integral anticlockwise contour integral
+∶	ratio	∶ ratio ratio
+∷	proportion	∷ proportion proportion
+∸	dot minus	∸ dot minus dot minus
+∹	excess	∹ excess excess
+∺	geometric proportion	∺ geometric proportion geometric proportion
+∻	homothetic	∻ homothetic homothetic
+∽	reversed tilde	∽ reversed tilde reversed tilde
+∾	inverted lazy s	∾ inverted lazy s inverted lazy s
+∿	sine wave	∿ sine wave sine wave
+≀	wreath product	≀ wreath product wreath product
+≁	not tilde	≁ not tilde not tilde
+≂	minus tilde	≂ minus tilde minus tilde
+≃	asymptotically equal to	≃ asymptotically equal to asymptotically equal to
+≄	not asymptotically equal to	≄ not asymptotically equal to not asymptotically equal to
+≆	approximately but not actually equal to	≆ approximately but not actually equal to approximately but not actually equal to
+≇	neither approximately nor actually equal to	≇ neither approximately nor actually equal to neither approximately nor actually equal to
+≉	not almost equal to	≉ not almost equal to not almost equal to
+≊	almost equal or equal to	≊ almost equal or equal to almost equal or equal to
+≋	triple tilde	≋ triple tilde triple tilde
+≌	all equal to	≌ all equal to all equal to
+≍	equivalent to	≍ equivalent to equivalent to
+≎	geometrically equivalent to	≎ geometrically equivalent to geometrically equivalent to
+≏	difference between	≏ difference between difference between
+≐	approaches the limit	≐ approaches the limit approaches the limit
+≑	geometrically equal to	≑ geometrically equal to geometrically equal to
+≒	approximately equal to or the image of	≒ approximately equal to or the image of approximately equal to or the image of
+≓	image of or approximately equal to	≓ image of or approximately equal to image of or approximately equal to
+≔	colon equals	≔ colon equals colon equals
+≕	equals colon	≕ equals colon equals colon
+≖	ring in equal to	≖ ring in equal to ring in equal to
+≗	ring equal to	≗ ring equal to ring equal to
+≘	corresponds to	≘ corresponds to corresponds to
+≙	estimates	≙ estimates estimates
+≚	equiangular to	≚ equiangular to equiangular to
+≛	star equals	≛ star equals star equals
+≜	delta equal to	≜ delta equal to delta equal to
+≝	equal to by definition	≝ equal to by definition equal to by definition
+≞	measured by	≞ measured by measured by
+≟	questioned equal to	≟ questioned equal to questioned equal to
+≢	not identical to	≢ not identical to not identical to
+≣	strictly equivalent to	≣ strictly equivalent to strictly equivalent to
+≦	less-than over equal to	≦ less-than over equal to less-than over equal to
+≧	greater-than over equal to	≧ greater-than over equal to greater-than over equal to
+≨	less-than but not equal to	≨ less-than but not equal to less-than but not equal to
+≩	greater-than but not equal to	≩ greater-than but not equal to greater-than but not equal to
+≪	much less-than	≪ much less-than much less-than
+≫	much greater-than	≫ much greater-than much greater-than
+≬	between	≬ between between
+≭	not equivalent to	≭ not equivalent to not equivalent to
+≮	not less-than	≮ not less-than not less-than
+≯	not greater-than	≯ not greater-than not greater-than
+≰	neither less-than nor equal to	≰ neither less-than nor equal to neither less-than nor equal to
+≱	neither greater-than nor equal to	≱ neither greater-than nor equal to neither greater-than nor equal to
+≲	less-than or equivalent to	≲ less-than or equivalent to less-than or equivalent to
+≳	greater-than or equivalent to	≳ greater-than or equivalent to greater-than or equivalent to
+≴	neither less-than nor equivalent to	≴ neither less-than nor equivalent to neither less-than nor equivalent to
+≵	neither greater-than nor equivalent to	≵ neither greater-than nor equivalent to neither greater-than nor equivalent to
+≶	less-than or greater-than	≶ less-than or greater-than less-than or greater-than
+≷	greater-than or less-than	≷ greater-than or less-than greater-than or less-than
+≸	neither less-than nor greater-than	≸ neither less-than nor greater-than neither less-than nor greater-than
+≹	neither greater-than nor less-than	≹ neither greater-than nor less-than neither greater-than nor less-than
+≺	precedes	≺ precedes precedes
+≻	succeeds	≻ succeeds succeeds
+≼	precedes or equal to	≼ precedes or equal to precedes or equal to
+≽	succeeds or equal to	≽ succeeds or equal to succeeds or equal to
+≾	precedes or equivalent to	≾ precedes or equivalent to precedes or equivalent to
+≿	succeeds or equivalent to	≿ succeeds or equivalent to succeeds or equivalent to
+⊀	does not precede	⊀ does not precede does not precede
+⊁	does not succeed	⊁ does not succeed does not succeed
+⊈	neither a subset of nor equal to	⊈ neither a subset of nor equal to neither a subset of nor equal to
+⊉	neither a superset of nor equal to	⊉ neither a superset of nor equal to neither a superset of nor equal to
+⊌	multiset	⊌ multiset multiset
+⊍	multiset multiplication	⊍ multiset multiplication multiset multiplication
+⊎	multiset union	⊎ multiset union multiset union
+⊏	square image of	⊏ square image of square image of
+⊐	square original of	⊐ square original of square original of
+⊑	square image of or equal to	⊑ square image of or equal to square image of or equal to
+⊒	square original of or equal to	⊒ square original of or equal to square original of or equal to
+⊓	square cap	⊓ square cap square cap
+⊔	square cup	⊔ square cup square cup
+⊖	circled minus	⊖ circled minus circled minus
+⊘	circled division slash	⊘ circled division slash circled division slash
+⊚	circled ring operator	⊚ circled ring operator circled ring operator
+⊛	circled asterisk operator	⊛ circled asterisk operator circled asterisk operator
+⊜	circled equals	⊜ circled equals circled equals
+⊝	circled dash	⊝ circled dash circled dash
+⊞	squared plus	⊞ squared plus squared plus
+⊟	squared minus	⊟ squared minus squared minus
+⊠	squared times	⊠ squared times squared times
+⊡	squared dot operator	⊡ squared dot operator squared dot operator
+⊢	right tack	⊢ right tack right tack
+⊣	left tack	⊣ left tack left tack
+⊤	down tack	⊤ down tack down tack
+⊦	assertion	⊦ assertion assertion
+⊧	models	⊧ models models
+⊨	true	⊨ true true
+⊩	forces	⊩ forces forces
+⊪	triple vertical bar right turnstile	⊪ triple vertical bar right turnstile triple vertical bar right turnstile
+⊫	double vertical bar double right turnstile	⊫ double vertical bar double right turnstile double vertical bar double right turnstile
+⊬	does not prove	⊬ does not prove does not prove
+⊭	not true	⊭ not true not true
+⊮	does not force	⊮ does not force does not force
+⊯	negated double vertical bar double right turnstile	⊯ negated double vertical bar double right turnstile negated double vertical bar double right turnstile
+⊰	precedes under relation	⊰ precedes under relation precedes under relation
+⊱	succeeds under relation	⊱ succeeds under relation succeeds under relation
+⊲	normal subgroup of	⊲ normal subgroup of normal subgroup of
+⊳	contains as normal subgroup	⊳ contains as normal subgroup contains as normal subgroup
+⊴	normal subgroup of or equal to	⊴ normal subgroup of or equal to normal subgroup of or equal to
+⊵	contains as normal subgroup or equal to	⊵ contains as normal subgroup or equal to contains as normal subgroup or equal to
+⊶	original of	⊶ original of original of
+⊷	image of	⊷ image of image of
+⊸	multimap	⊸ multimap multimap
+⊹	hermitian conjugate matrix	⊹ hermitian conjugate matrix hermitian conjugate matrix
+⊺	intercalate	⊺ intercalate intercalate
+⊻	xor	⊻ xor xor
+⊼	nand	⊼ nand nand
+⊽	nor	⊽ nor nor
+⊾	right angle with arc	⊾ right angle with arc right angle with arc
+⊿	right triangle	⊿ right triangle right triangle
+⋀	n-ary logical and	⋀ n-ary logical and n-ary logical and
+⋁	n-ary logical or	⋁ n-ary logical or n-ary logical or
+⋂	n-ary intersection	⋂ n-ary intersection n-ary intersection
+⋃	n-ary union	⋃ n-ary union n-ary union
+⋄	diamond operator	⋄ diamond operator diamond operator
+⋅	dot operator	⋅ dot operator dot operator
+⋆	star operator	⋆ star operator star operator
+⋇	division times	⋇ division times division times
+⋈	bowtie	⋈ bowtie bowtie
+⋉	left normal factor semidirect product	⋉ left normal factor semidirect product left normal factor semidirect product
+⋊	right normal factor semidirect product	⋊ right normal factor semidirect product right normal factor semidirect product
+⋋	left semidirect product	⋋ left semidirect product left semidirect product
+⋌	right semidirect product	⋌ right semidirect product right semidirect product
+⋍	reversed tilde equals	⋍ reversed tilde equals reversed tilde equals
+⋎	curly logical or	⋎ curly logical or curly logical or
+⋏	curly logical and	⋏ curly logical and curly logical and
+⋐	double subset	⋐ double subset double subset
+⋑	double superset	⋑ double superset double superset
+⋒	double intersection	⋒ double intersection double intersection
+⋓	double union	⋓ double union double union
+⋔	pitchfork	⋔ pitchfork pitchfork
+⋕	equal and parallel to	⋕ equal and parallel to equal and parallel to
+⋖	less-than with dot	⋖ less-than with dot less-than with dot
+⋗	greater-than with dot	⋗ greater-than with dot greater-than with dot
+⋘	very much less-than	⋘ very much less-than very much less-than
+⋙	very much greater-than	⋙ very much greater-than very much greater-than
+⋚	less-than equal to or greater-than	⋚ less-than equal to or greater-than less-than equal to or greater-than
+⋛	greater-than equal to or less-than	⋛ greater-than equal to or less-than greater-than equal to or less-than
+⋜	equal to or less-than	⋜ equal to or less-than equal to or less-than
+⋝	equal to or greater-than	⋝ equal to or greater-than equal to or greater-than
+⋞	equal to or precedes	⋞ equal to or precedes equal to or precedes
+⋟	equal to or succeeds	⋟ equal to or succeeds equal to or succeeds
+⋠	does not precede or equal	⋠ does not precede or equal does not precede or equal
+⋡	does not succeed or equal	⋡ does not succeed or equal does not succeed or equal
+⋢	not square image of or equal to	⋢ not square image of or equal to not square image of or equal to
+⋣	not square original of or equal to	⋣ not square original of or equal to not square original of or equal to
+⋤	square image of or not equal to	⋤ square image of or not equal to square image of or not equal to
+⋥	square original of or not equal to	⋥ square original of or not equal to square original of or not equal to
+⋦	less-than but not equivalent to	⋦ less-than but not equivalent to less-than but not equivalent to
+⋧	greater-than but not equivalent to	⋧ greater-than but not equivalent to greater-than but not equivalent to
+⋨	precedes but not equivalent to	⋨ precedes but not equivalent to precedes but not equivalent to
+⋩	succeeds but not equivalent to	⋩ succeeds but not equivalent to succeeds but not equivalent to
+⋪	not normal subgroup of	⋪ not normal subgroup of not normal subgroup of
+⋫	does not contain as normal subgroup	⋫ does not contain as normal subgroup does not contain as normal subgroup
+⋬	not normal subgroup of or equal to	⋬ not normal subgroup of or equal to not normal subgroup of or equal to
+⋭	does not contain as normal subgroup or equal	⋭ does not contain as normal subgroup or equal does not contain as normal subgroup or equal
+⋮	vertical ellipsis	⋮ vertical ellipsis vertical ellipsis
+⋯	midline horizontal ellipsis	⋯ midline horizontal ellipsis midline horizontal ellipsis
+⋰	up right diagonal ellipsis	⋰ up right diagonal ellipsis up right diagonal ellipsis
+⋱	down right diagonal ellipsis	⋱ down right diagonal ellipsis down right diagonal ellipsis
+⋲	element of with long horizontal stroke	⋲ element of with long horizontal stroke element of with long horizontal stroke
+⋳	element of with vertical bar at end of horizontal stroke	⋳ element of with vertical bar at end of horizontal stroke element of with vertical bar at end of horizontal stroke
+⋴	small element of with vertical bar at end of horizontal stroke	⋴ small element of with vertical bar at end of horizontal stroke small element of with vertical bar at end of horizontal stroke
+⋵	element of with dot above	⋵ element of with dot above element of with dot above
+⋶	element of with overbar	⋶ element of with overbar element of with overbar
+⋷	small element of with overbar	⋷ small element of with overbar small element of with overbar
+⋸	element of with underbar	⋸ element of with underbar element of with underbar
+⋹	element of with two horizontal strokes	⋹ element of with two horizontal strokes element of with two horizontal strokes
+⋺	contains with long horizontal stroke	⋺ contains with long horizontal stroke contains with long horizontal stroke
+⋻	contains with vertical bar at end of horizontal stroke	⋻ contains with vertical bar at end of horizontal stroke contains with vertical bar at end of horizontal stroke
+⋼	small contains with vertical bar at end of horizontal stroke	⋼ small contains with vertical bar at end of horizontal stroke small contains with vertical bar at end of horizontal stroke
+⋽	contains with overbar	⋽ contains with overbar contains with overbar
+⋾	small contains with overbar	⋾ small contains with overbar small contains with overbar
+⋿	z notation bag membership	⋿ z notation bag membership z notation bag membership
+⌀	diameter sign	⌀ diameter sign diameter sign
+⟰	upwards quadruple arrow	⟰ upwards quadruple arrow upwards quadruple arrow
+⟱	downwards quadruple arrow	⟱ downwards quadruple arrow downwards quadruple arrow
+⨀	n-ary circled dot operator	⨀ n-ary circled dot operator n-ary circled dot operator
+⨁	n-ary circled plus operator	⨁ n-ary circled plus operator n-ary circled plus operator
+⨂	n-ary circled times operator	⨂ n-ary circled times operator n-ary circled times operator
+⨃	n-ary union operator with dot	⨃ n-ary union operator with dot n-ary union operator with dot
+⨄	n-ary union operator with plus	⨄ n-ary union operator with plus n-ary union operator with plus
+⨅	n-ary square intersection operator	⨅ n-ary square intersection operator n-ary square intersection operator
+⨆	n-ary square union operator	⨆ n-ary square union operator n-ary square union operator
+⨇	two logical and operator	⨇ two logical and operator two logical and operator
+⨈	two logical or operator	⨈ two logical or operator two logical or operator
+⨉	n-ary times operator	⨉ n-ary times operator n-ary times operator
+⨊	modulo two sum	⨊ modulo two sum modulo two sum
+⨋	summation with integral	⨋ summation with integral summation with integral
+⨌	quadruple integral operator	⨌ quadruple integral operator quadruple integral operator
+⨍	finite part integral	⨍ finite part integral finite part integral
+⨎	integral with double stroke	⨎ integral with double stroke integral with double stroke
+⨏	integral average with slash	⨏ integral average with slash integral average with slash
+⨐	circulation function	⨐ circulation function circulation function
+⨑	anticlockwise integration	⨑ anticlockwise integration anticlockwise integration
+⨒	line integration with rectangular path around pole	⨒ line integration with rectangular path around pole line integration with rectangular path around pole
+⨓	line integration with semicircular path around pole	⨓ line integration with semicircular path around pole line integration with semicircular path around pole
+⨔	line integration not including the pole	⨔ line integration not including the pole line integration not including the pole
+⨕	integral around a point operator	⨕ integral around a point operator integral around a point operator
+⨖	quaternion integral operator	⨖ quaternion integral operator quaternion integral operator
+⨗	integral with leftwards arrow with hook	⨗ integral with leftwards arrow with hook integral with leftwards arrow with hook
+⨘	integral with times sign	⨘ integral with times sign integral with times sign
+⨙	integral with intersection	⨙ integral with intersection integral with intersection
+⨚	integral with union	⨚ integral with union integral with union
+⨛	integral with overbar	⨛ integral with overbar integral with overbar
+⨜	integral with underbar	⨜ integral with underbar integral with underbar
+⨝	join	⨝ join join
+⨞	large left triangle operator	⨞ large left triangle operator large left triangle operator
+⨟	z notation schema composition	⨟ z notation schema composition z notation schema composition
+⨠	z notation schema piping	⨠ z notation schema piping z notation schema piping
+⨡	z notation schema projection	⨡ z notation schema projection z notation schema projection
+⨢	plus sign with small circle above	⨢ plus sign with small circle above plus sign with small circle above
+⨣	plus sign with circumflex accent above	⨣ plus sign with circumflex accent above plus sign with circumflex accent above
+⨤	plus sign with tilde above	⨤ plus sign with tilde above plus sign with tilde above
+⨥	plus sign with dot below	⨥ plus sign with dot below plus sign with dot below
+⨦	plus sign with tilde below	⨦ plus sign with tilde below plus sign with tilde below
+⨧	plus sign with subscript two	⨧ plus sign with subscript two plus sign with subscript two
+⨨	plus sign with black triangle	⨨ plus sign with black triangle plus sign with black triangle
+⨩	minus sign with comma above	⨩ minus sign with comma above minus sign with comma above
+⨪	minus sign with dot below	⨪ minus sign with dot below minus sign with dot below
+⨫	minus sign with falling dots	⨫ minus sign with falling dots minus sign with falling dots
+⨬	minus sign with rising dots	⨬ minus sign with rising dots minus sign with rising dots
+⨭	plus sign in left half circle	⨭ plus sign in left half circle plus sign in left half circle
+⨮	plus sign in right half circle	⨮ plus sign in right half circle plus sign in right half circle
+⨯	vector or cross product	⨯ vector or cross product vector or cross product
+⨰	multiplication sign with dot above	⨰ multiplication sign with dot above multiplication sign with dot above
+⨱	multiplication sign with underbar	⨱ multiplication sign with underbar multiplication sign with underbar
+⨲	semidirect product with bottom closed	⨲ semidirect product with bottom closed semidirect product with bottom closed
+⨳	smash product	⨳ smash product smash product
+⨴	multiplication sign in left half circle	⨴ multiplication sign in left half circle multiplication sign in left half circle
+⨵	multiplication sign in right half circle	⨵ multiplication sign in right half circle multiplication sign in right half circle
+⨶	circled multiplication sign with circumflex accent	⨶ circled multiplication sign with circumflex accent circled multiplication sign with circumflex accent
+⨷	multiplication sign in double circle	⨷ multiplication sign in double circle multiplication sign in double circle
+⨸	circled division sign	⨸ circled division sign circled division sign
+⨹	plus sign in triangle	⨹ plus sign in triangle plus sign in triangle
+⨺	minus sign in triangle	⨺ minus sign in triangle minus sign in triangle
+⨻	multiplication sign in triangle	⨻ multiplication sign in triangle multiplication sign in triangle
+⨼	interior product	⨼ interior product interior product
+⨽	righthand interior product	⨽ righthand interior product righthand interior product
+⨾	z notation relational composition	⨾ z notation relational composition z notation relational composition
+⨿	amalgamation or coproduct	⨿ amalgamation or coproduct amalgamation or coproduct
+⩀	intersection with dot	⩀ intersection with dot intersection with dot
+⩁	union with minus sign	⩁ union with minus sign union with minus sign
+⩂	union with overbar	⩂ union with overbar union with overbar
+⩃	intersection with overbar	⩃ intersection with overbar intersection with overbar
+⩄	intersection with logical and	⩄ intersection with logical and intersection with logical and
+⩅	union with logical or	⩅ union with logical or union with logical or
+⩆	union above intersection	⩆ union above intersection union above intersection
+⩇	intersection above union	⩇ intersection above union intersection above union
+⩈	union above bar above intersection	⩈ union above bar above intersection union above bar above intersection
+⩉	intersection above bar above union	⩉ intersection above bar above union intersection above bar above union
+⩊	union beside and joined with union	⩊ union beside and joined with union union beside and joined with union
+⩋	intersection beside and joined with intersection	⩋ intersection beside and joined with intersection intersection beside and joined with intersection
+⩌	closed union with serifs	⩌ closed union with serifs closed union with serifs
+⩍	closed intersection with serifs	⩍ closed intersection with serifs closed intersection with serifs
+⩎	double square intersection	⩎ double square intersection double square intersection
+⩏	double square union	⩏ double square union double square union
+⩐	closed union with serifs and smash product	⩐ closed union with serifs and smash product closed union with serifs and smash product
+⩑	logical and with dot above	⩑ logical and with dot above logical and with dot above
+⩒	logical or with dot above	⩒ logical or with dot above logical or with dot above
+⩓	double logical and	⩓ double logical and double logical and
+⩔	double logical or	⩔ double logical or double logical or
+⩕	two intersecting logical and	⩕ two intersecting logical and two intersecting logical and
+⩖	two intersecting logical or	⩖ two intersecting logical or two intersecting logical or
+⩗	sloping large or	⩗ sloping large or sloping large or
+⩘	sloping large and	⩘ sloping large and sloping large and
+⩙	logical or overlapping logical and	⩙ logical or overlapping logical and logical or overlapping logical and
+⩚	logical and with middle stem	⩚ logical and with middle stem logical and with middle stem
+⩛	logical or with middle stem	⩛ logical or with middle stem logical or with middle stem
+⩜	logical and with horizontal dash	⩜ logical and with horizontal dash logical and with horizontal dash
+⩝	logical or with horizontal dash	⩝ logical or with horizontal dash logical or with horizontal dash
+⩞	logical and with double overbar	⩞ logical and with double overbar logical and with double overbar
+⩟	logical and with underbar	⩟ logical and with underbar logical and with underbar
+⩠	logical and with double underbar	⩠ logical and with double underbar logical and with double underbar
+⩡	small vee with underbar	⩡ small vee with underbar small vee with underbar
+⩢	logical or with double overbar	⩢ logical or with double overbar logical or with double overbar
+⩣	logical or with double underbar	⩣ logical or with double underbar logical or with double underbar
+⩤	z notation domain antirestriction	⩤ z notation domain antirestriction z notation domain antirestriction
+⩥	z notation range antirestriction	⩥ z notation range antirestriction z notation range antirestriction
+⩦	equals sign with dot below	⩦ equals sign with dot below equals sign with dot below
+⩧	identical with dot above	⩧ identical with dot above identical with dot above
+⩨	triple horizontal bar with double vertical stroke	⩨ triple horizontal bar with double vertical stroke triple horizontal bar with double vertical stroke
+⩩	triple horizontal bar with triple vertical stroke	⩩ triple horizontal bar with triple vertical stroke triple horizontal bar with triple vertical stroke
+⩪	tilde operator with dot above	⩪ tilde operator with dot above tilde operator with dot above
+⩫	tilde operator with rising dots	⩫ tilde operator with rising dots tilde operator with rising dots
+⩬	similar minus similar	⩬ similar minus similar similar minus similar
+⩭	congruent with dot above	⩭ congruent with dot above congruent with dot above
+⩮	equals with asterisk	⩮ equals with asterisk equals with asterisk
+⩯	almost equal to with circumflex accent	⩯ almost equal to with circumflex accent almost equal to with circumflex accent
+⩰	approximately equal or equal to	⩰ approximately equal or equal to approximately equal or equal to
+⩱	equals sign above plus sign	⩱ equals sign above plus sign equals sign above plus sign
+⩲	plus sign above equals sign	⩲ plus sign above equals sign plus sign above equals sign
+⩳	equals sign above tilde operator	⩳ equals sign above tilde operator equals sign above tilde operator
+⩴	double colon equal	⩴ double colon equal double colon equal
+⩵	two consecutive equals signs	⩵ two consecutive equals signs two consecutive equals signs
+⩶	three consecutive equals signs	⩶ three consecutive equals signs three consecutive equals signs
+⩷	equals sign with two dots above and two dots below	⩷ equals sign with two dots above and two dots below equals sign with two dots above and two dots below
+⩸	equivalent with four dots above	⩸ equivalent with four dots above equivalent with four dots above
+⩹	less-than with circle inside	⩹ less-than with circle inside less-than with circle inside
+⩺	greater-than with circle inside	⩺ greater-than with circle inside greater-than with circle inside
+⩻	less-than with question mark above	⩻ less-than with question mark above less-than with question mark above
+⩼	greater-than with question mark above	⩼ greater-than with question mark above greater-than with question mark above
+⩽	less-than or slanted equal to	⩽ less-than or slanted equal to less-than or slanted equal to
+⩾	greater-than or slanted equal to	⩾ greater-than or slanted equal to greater-than or slanted equal to
+⩿	less-than or slanted equal to with dot inside	⩿ less-than or slanted equal to with dot inside less-than or slanted equal to with dot inside
+⪀	greater-than or slanted equal to with dot inside	⪀ greater-than or slanted equal to with dot inside greater-than or slanted equal to with dot inside
+⪁	less-than or slanted equal to with dot above	⪁ less-than or slanted equal to with dot above less-than or slanted equal to with dot above
+⪂	greater-than or slanted equal to with dot above	⪂ greater-than or slanted equal to with dot above greater-than or slanted equal to with dot above
+⪃	less-than or slanted equal to with dot above right	⪃ less-than or slanted equal to with dot above right less-than or slanted equal to with dot above right
+⪄	greater-than or slanted equal to with dot above left	⪄ greater-than or slanted equal to with dot above left greater-than or slanted equal to with dot above left
+⪅	less-than or approximate	⪅ less-than or approximate less-than or approximate
+⪆	greater-than or approximate	⪆ greater-than or approximate greater-than or approximate
+⪇	less-than and single-line not equal to	⪇ less-than and single-line not equal to less-than and single-line not equal to
+⪈	greater-than and single-line not equal to	⪈ greater-than and single-line not equal to greater-than and single-line not equal to
+⪉	less-than and not approximate	⪉ less-than and not approximate less-than and not approximate
+⪊	greater-than and not approximate	⪊ greater-than and not approximate greater-than and not approximate
+⪋	less-than above double-line equal above greater-than	⪋ less-than above double-line equal above greater-than less-than above double-line equal above greater-than
+⪌	greater-than above double-line equal above less-than	⪌ greater-than above double-line equal above less-than greater-than above double-line equal above less-than
+⪍	less-than above similar or equal	⪍ less-than above similar or equal less-than above similar or equal
+⪎	greater-than above similar or equal	⪎ greater-than above similar or equal greater-than above similar or equal
+⪏	less-than above similar above greater-than	⪏ less-than above similar above greater-than less-than above similar above greater-than
+⪐	greater-than above similar above less-than	⪐ greater-than above similar above less-than greater-than above similar above less-than
+⪑	less-than above greater-than above double-line equal	⪑ less-than above greater-than above double-line equal less-than above greater-than above double-line equal
+⪒	greater-than above less-than above double-line equal	⪒ greater-than above less-than above double-line equal greater-than above less-than above double-line equal
+⪓	less-than above slanted equal above greater-than above slanted equal	⪓ less-than above slanted equal above greater-than above slanted equal less-than above slanted equal above greater-than above slanted equal
+⪔	greater-than above slanted equal above less-than above slanted equal	⪔ greater-than above slanted equal above less-than above slanted equal greater-than above slanted equal above less-than above slanted equal
+⪕	slanted equal to or less-than	⪕ slanted equal to or less-than slanted equal to or less-than
+⪖	slanted equal to or greater-than	⪖ slanted equal to or greater-than slanted equal to or greater-than
+⪗	slanted equal to or less-than with dot inside	⪗ slanted equal to or less-than with dot inside slanted equal to or less-than with dot inside
+⪘	slanted equal to or greater-than with dot inside	⪘ slanted equal to or greater-than with dot inside slanted equal to or greater-than with dot inside
+⪙	double-line equal to or less-than	⪙ double-line equal to or less-than double-line equal to or less-than
+⪚	double-line equal to or greater-than	⪚ double-line equal to or greater-than double-line equal to or greater-than
+⪛	double-line slanted equal to or less-than	⪛ double-line slanted equal to or less-than double-line slanted equal to or less-than
+⪜	double-line slanted equal to or greater-than	⪜ double-line slanted equal to or greater-than double-line slanted equal to or greater-than
+⪝	similar or less-than	⪝ similar or less-than similar or less-than
+⪞	similar or greater-than	⪞ similar or greater-than similar or greater-than
+⪟	similar above less-than above equals sign	⪟ similar above less-than above equals sign similar above less-than above equals sign
+⪠	similar above greater-than above equals sign	⪠ similar above greater-than above equals sign similar above greater-than above equals sign
+⪡	double nested less-than	⪡ double nested less-than double nested less-than
+⪢	double nested greater-than	⪢ double nested greater-than double nested greater-than
+⪣	double nested less-than with underbar	⪣ double nested less-than with underbar double nested less-than with underbar
+⪤	greater-than overlapping less-than	⪤ greater-than overlapping less-than greater-than overlapping less-than
+⪥	greater-than beside less-than	⪥ greater-than beside less-than greater-than beside less-than
+⪦	less-than closed by curve	⪦ less-than closed by curve less-than closed by curve
+⪧	greater-than closed by curve	⪧ greater-than closed by curve greater-than closed by curve
+⪨	less-than closed by curve above slanted equal	⪨ less-than closed by curve above slanted equal less-than closed by curve above slanted equal
+⪩	greater-than closed by curve above slanted equal	⪩ greater-than closed by curve above slanted equal greater-than closed by curve above slanted equal
+⪪	smaller than	⪪ smaller than smaller than
+⪫	larger than	⪫ larger than larger than
+⪬	smaller than or equal to	⪬ smaller than or equal to smaller than or equal to
+⪭	larger than or equal to	⪭ larger than or equal to larger than or equal to
+⪮	equals sign with bumpy above	⪮ equals sign with bumpy above equals sign with bumpy above
+⪯	precedes above single-line equals sign	⪯ precedes above single-line equals sign precedes above single-line equals sign
+⪰	succeeds above single-line equals sign	⪰ succeeds above single-line equals sign succeeds above single-line equals sign
+⪱	precedes above single-line not equal to	⪱ precedes above single-line not equal to precedes above single-line not equal to
+⪲	succeeds above single-line not equal to	⪲ succeeds above single-line not equal to succeeds above single-line not equal to
+⪳	precedes above equals sign	⪳ precedes above equals sign precedes above equals sign
+⪴	succeeds above equals sign	⪴ succeeds above equals sign succeeds above equals sign
+⪵	precedes above not equal to	⪵ precedes above not equal to precedes above not equal to
+⪶	succeeds above not equal to	⪶ succeeds above not equal to succeeds above not equal to
+⪷	precedes above almost equal to	⪷ precedes above almost equal to precedes above almost equal to
+⪸	succeeds above almost equal to	⪸ succeeds above almost equal to succeeds above almost equal to
+⪹	precedes above not almost equal to	⪹ precedes above not almost equal to precedes above not almost equal to
+⪺	succeeds above not almost equal to	⪺ succeeds above not almost equal to succeeds above not almost equal to
+⪻	double precedes	⪻ double precedes double precedes
+⪼	double succeeds	⪼ double succeeds double succeeds
+⪽	subset with dot	⪽ subset with dot subset with dot
+⪾	superset with dot	⪾ superset with dot superset with dot
+⪿	subset with plus sign below	⪿ subset with plus sign below subset with plus sign below
+⫀	superset with plus sign below	⫀ superset with plus sign below superset with plus sign below
+⫁	subset with multiplication sign below	⫁ subset with multiplication sign below subset with multiplication sign below
+⫂	superset with multiplication sign below	⫂ superset with multiplication sign below superset with multiplication sign below
+⫃	subset of or equal to with dot above	⫃ subset of or equal to with dot above subset of or equal to with dot above
+⫄	superset of or equal to with dot above	⫄ superset of or equal to with dot above superset of or equal to with dot above
+⫅	subset of above equals sign	⫅ subset of above equals sign subset of above equals sign
+⫆	superset of above equals sign	⫆ superset of above equals sign superset of above equals sign
+⫇	subset of above tilde operator	⫇ subset of above tilde operator subset of above tilde operator
+⫈	superset of above tilde operator	⫈ superset of above tilde operator superset of above tilde operator
+⫉	subset of above almost equal to	⫉ subset of above almost equal to subset of above almost equal to
+⫊	superset of above almost equal to	⫊ superset of above almost equal to superset of above almost equal to
+⫋	subset of above not equal to	⫋ subset of above not equal to subset of above not equal to
+⫌	superset of above not equal to	⫌ superset of above not equal to superset of above not equal to
+⫍	square left open box operator	⫍ square left open box operator square left open box operator
+⫎	square right open box operator	⫎ square right open box operator square right open box operator
+⫏	closed subset	⫏ closed subset closed subset
+⫐	closed superset	⫐ closed superset closed superset
+⫑	closed subset or equal to	⫑ closed subset or equal to closed subset or equal to
+⫒	closed superset or equal to	⫒ closed superset or equal to closed superset or equal to
+⫓	subset above superset	⫓ subset above superset subset above superset
+⫔	superset above subset	⫔ superset above subset superset above subset
+⫕	subset above subset	⫕ subset above subset subset above subset
+⫖	superset above superset	⫖ superset above superset superset above superset
+⫗	superset beside subset	⫗ superset beside subset superset beside subset
+⫘	superset beside and joined by dash with subset	⫘ superset beside and joined by dash with subset superset beside and joined by dash with subset
+⫙	element of opening downwards	⫙ element of opening downwards element of opening downwards
+⫚	pitchfork with tee top	⫚ pitchfork with tee top pitchfork with tee top
+⫛	transversal intersection	⫛ transversal intersection transversal intersection
+⫝̸	forking	⫝̸ forking forking
+⫝	nonforking	⫝ nonforking nonforking
+⫞	short left tack	⫞ short left tack short left tack
+⫟	short down tack	⫟ short down tack short down tack
+⫠	short up tack	⫠ short up tack short up tack
+⫡	perpendicular with s	⫡ perpendicular with s perpendicular with s
+⫢	vertical bar triple right turnstile	⫢ vertical bar triple right turnstile vertical bar triple right turnstile
+⫣	double vertical bar left turnstile	⫣ double vertical bar left turnstile double vertical bar left turnstile
+⫤	vertical bar double left turnstile	⫤ vertical bar double left turnstile vertical bar double left turnstile
+⫥	double vertical bar double left turnstile	⫥ double vertical bar double left turnstile double vertical bar double left turnstile
+⫦	long dash from left member of double vertical	⫦ long dash from left member of double vertical long dash from left member of double vertical
+⫧	short down tack with overbar	⫧ short down tack with overbar short down tack with overbar
+⫨	short up tack with underbar	⫨ short up tack with underbar short up tack with underbar
+⫩	short up tack above short down tack	⫩ short up tack above short down tack short up tack above short down tack
+⫪	double down tack	⫪ double down tack double down tack
+⫫	double up tack	⫫ double up tack double up tack
+⫬	double stroke not sign	⫬ double stroke not sign double stroke not sign
+⫭	reversed double stroke not sign	⫭ reversed double stroke not sign reversed double stroke not sign
+⫮	does not divide with reversed negation slash	⫮ does not divide with reversed negation slash does not divide with reversed negation slash
+⫯	vertical line with circle above	⫯ vertical line with circle above vertical line with circle above
+⫰	vertical line with circle below	⫰ vertical line with circle below vertical line with circle below
+⫱	down tack with circle below	⫱ down tack with circle below down tack with circle below
+⫲	parallel with horizontal stroke	⫲ parallel with horizontal stroke parallel with horizontal stroke
+⫳	parallel with tilde operator	⫳ parallel with tilde operator parallel with tilde operator
+⫴	triple vertical bar binary relation	⫴ triple vertical bar binary relation triple vertical bar binary relation
+⫵	triple vertical bar with horizontal stroke	⫵ triple vertical bar with horizontal stroke triple vertical bar with horizontal stroke
+⫶	triple colon operator	⫶ triple colon operator triple colon operator
+⫷	triple nested less-than	⫷ triple nested less-than triple nested less-than
+⫸	triple nested greater-than	⫸ triple nested greater-than triple nested greater-than
+⫹	double-line slanted less-than or equal to	⫹ double-line slanted less-than or equal to double-line slanted less-than or equal to
+⫺	double-line slanted greater-than or equal to	⫺ double-line slanted greater-than or equal to double-line slanted greater-than or equal to
+⫻	triple solidus binary relation	⫻ triple solidus binary relation triple solidus binary relation
+⫼	large triple vertical bar operator	⫼ large triple vertical bar operator large triple vertical bar operator
+⫽	double solidus operator	⫽ double solidus operator double solidus operator
+⫾	white vertical bar	⫾ white vertical bar white vertical bar
+⫿	n-ary white vertical bar	⫿ n-ary white vertical bar n-ary white vertical bar

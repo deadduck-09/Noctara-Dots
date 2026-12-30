@@ -1,0 +1,319 @@
+{
+  "normalisation": true,
+  "gapless": true,
+  "sponsorblock": false,
+  "skip_ai_music": false,
+  "keep_tracks": true,
+  "cache_gb": 1,
+  "offline_mode": false,
+  "equalizer": true,
+  "equalizer_profiles": [
+    {
+      "name": "",
+      "preamp": "auto",
+      "filters": [
+        {
+          "kind": "peak",
+          "frequency": 31.25,
+          "gain": -2.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 62.5,
+          "gain": -3.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 125.0,
+          "gain": -3.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 250.0,
+          "gain": 1.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 500.0,
+          "gain": 4.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 1000.0,
+          "gain": 4.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 2000.0,
+          "gain": 3.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 4000.0,
+          "gain": 1.5,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 8000.0,
+          "gain": 0.0,
+          "q": 1.4142135623730951,
+          "enabled": true
+        },
+        {
+          "kind": "peak",
+          "frequency": 16000.0,
+          "gain": -1.5,
+          "q": 1.4142135623730951,
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "equalizer_profile": 0,
+  "equalizer_rules": [],
+  "equalizer_advanced": false,
+  "equalizer_bass": 0.0,
+  "equalizer_treble": 0.0,
+  "spotify_connect": true,
+  "spotify_connect_name": "both",
+  "spotify_connect_custom_name": "",
+  "sessions_button": true,
+  "sessions_official": true,
+  "sessions_server": "",
+  "discord_presence": true,
+  "discord_name": "sonora",
+  "discord_show_paused": false,
+  "discord_badge": "off",
+  "discord_without_details": false,
+  "discord_show_album": true,
+  "discord_hide_on_connect": false,
+  "discord_sonora_button": true,
+  "discord_provider_button": true,
+  "artwork_for_local_files": true,
+  "discord_upload_covers": true,
+  "discord_cover_official": true,
+  "discord_cover_server": "",
+  "lyrics_for_local_files": true,
+  "output_device": null,
+  "output_rate": null,
+  "output_buffer": null,
+  "output_match_rate": false,
+  "subsonic_format": null,
+  "subsonic_bitrate": null,
+  "stream_quality": "hi-res",
+  "local_lyrics_offered": false,
+  "subsonic_lyrics_offered": true,
+  "jellyfin_lyrics_offered": true,
+  "lyrics_enabled": true,
+  "plex_lyrics_offered": true,
+  "lyrics_providers": [
+    "Local",
+    "Subsonic",
+    "Jellyfin",
+    "Spotify",
+    "YouTube Music",
+    "Apple Music",
+    "Musixmatch",
+    "LrcLib",
+    "Plex"
+  ],
+  "lyrics_provider_priority": [
+    "Local",
+    "Subsonic",
+    "Jellyfin",
+    "Spotify",
+    "YouTube Music",
+    "Apple Music",
+    "Musixmatch",
+    "LrcLib",
+    "Kugou",
+    "NetEase"
+  ],
+  "lyrics_prefer_word_synced": true,
+  "karaoke_lyrics": true,
+  "blur_lyrics": true,
+  "scroll_plain_lyrics": true,
+  "romanized_lyrics": true,
+  "panel_lyrics_scale": 1.0,
+  "fullscreen_lyrics_scale": 1.0,
+  "romanization_scripts": {
+    "japanese": true,
+    "chinese": true,
+    "korean": true,
+    "cyrillic": true,
+    "greek": true,
+    "arabic": true,
+    "other": true
+  },
+  "adaptive_menu": true,
+  "check_updates": true,
+  "auto_update": true,
+  "update_channel": "",
+  "close_to_tray": false,
+  "tray_icon": true,
+  "launch_at_login": false,
+  "stay_awake": true,
+  "now_playing_on_file_open": true,
+  "taskbar_progress": true,
+  "language": "auto",
+  "font": "JetBrains Mono NL",
+  "startup": "home",
+  "local_folders": [
+    "/home/gigi/Music"
+  ],
+  "hidden_nav": [
+    "songs",
+    "artists",
+    "sidebar-pins",
+    "history"
+  ],
+  "panels": {
+    "library": [
+      "albums",
+      "playlists",
+      "new"
+    ],
+    "player": [
+      "lyrics",
+      "queue"
+    ],
+    "sidebar": [
+      "home",
+      "search"
+    ],
+    "title-end": [],
+    "title-start": [
+      "back",
+      "forward",
+      "refresh"
+    ]
+  },
+  "scrobble_percent": 50,
+  "scrobble_four_minutes": true,
+  "keybinds": {
+    "navigate-back": [
+      "back"
+    ],
+    "navigate-forward": [
+      "forward"
+    ],
+    "open-search": [
+      "ctrl-f"
+    ],
+    "open-settings": [
+      "alt-,"
+    ],
+    "refresh": [
+      "alt-r"
+    ],
+    "song-next": [
+      "alt-right"
+    ],
+    "song-previous": [
+      "alt-left"
+    ],
+    "toggle-powerbar": [
+      "alt-f"
+    ],
+    "toggle-repeat": [
+      "r"
+    ],
+    "toggle-shuffle": [
+      "s"
+    ]
+  },
+  "appearance": {
+    "theme": "dark",
+    "adaptive_theme": false,
+    "ambient": true,
+    "ambient_motion": true,
+    "visualizer": true,
+    "visualizer_style": "wave",
+    "visualizer_absolute": false,
+    "visualizer_screens": {
+      "cover": true,
+      "lyrics": true,
+      "queue": true
+    },
+    "player_bar_layout": "classic",
+    "player_bar_island": "off",
+    "player_bar_island_page": true,
+    "player_bar_transparent": false,
+    "player_bar_time_left": false,
+    "icons": "lucide",
+    "rounding": "square",
+    "row_size": "regular",
+    "page_width": "centered",
+    "blur": true,
+    "blur_window": true,
+    "font_size": 14.0,
+    "transparent": true,
+    "transparency": 0.1020813,
+    "server_side_decorations": true,
+    "window_rounding": "square",
+    "window_controls": true,
+    "traffic_light_controls": false,
+    "traffic_light_reversed": false,
+    "controls_on_left": false,
+    "reduce_motion": "system",
+    "motion_pace": "base",
+    "battery_saver": 0,
+    "frame_cap": 0,
+    "theme_overrides": {
+      "background": null,
+      "foreground": null,
+      "border": null,
+      "muted": null,
+      "overlay": null,
+      "overlay_foreground": null,
+      "muted_foreground": null,
+      "secondary": null,
+      "secondary_hover": null,
+      "secondary_active": null,
+      "primary": null,
+      "primary_foreground": null,
+      "primary_hover": null,
+      "danger": null,
+      "danger_foreground": null,
+      "danger_hover": null,
+      "popover": null,
+      "popover_foreground": null,
+      "progress_bar": null,
+      "selection": null,
+      "sidebar": null,
+      "sidebar_accent": null,
+      "sidebar_border": null,
+      "title_bar_border": null,
+      "table_head": null,
+      "table_head_foreground": null,
+      "table_row_border": null,
+      "table_hover": null,
+      "table_active": null,
+      "table_active_border": null,
+      "status_error": null,
+      "status_success": null,
+      "status_warning": null,
+      "status_info": null,
+      "radius": null,
+      "font_size": null
+    },
+    "fullscreen_controls_autohide": "automatic",
+    "os_fullscreen": false
+  }
+}

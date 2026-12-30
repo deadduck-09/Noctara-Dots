@@ -1,0 +1,443 @@
+config_version = 20
+
+[accessibility]
+ui_scale = 0.8000000044703484
+
+[audio]
+enable_sounds = true
+
+[bar]
+order = [ "Utils" ]
+
+    [bar.Utils]
+    auto_hide_reserve_space = true
+    capsule_group = []
+    capsule_padding = 7.0
+
+[battery.device."/org/freedesktop/UPower/devices/headphones_dev_C8_2B_6B_5B_DC_63"]
+warning_threshold = 15
+
+[calendar.account.personal_google]
+name = "Gigi"
+type = "google"
+
+[control_center.calendar]
+show_events_card = false
+
+[control_center.media]
+show_visualizer = false
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 272.0
+    box_width = 512.0
+    cx = 1115.0
+    cy = 184.0
+    enabled = false
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "secondary"
+        font_family = "Minecraft"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 64.0
+    box_width = 352.0
+    cx = 1099.0
+    cy = 288.0
+    enabled = false
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        font_family = "Minecraft"
+
+[dock]
+colorize_icons = true
+reserve_space = false
+show_dots = true
+
+[hot_corners.top_left]
+action = "window_switcher"
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blurred_desktop = false
+edge_smoothness = 0.2899999935179949
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@WL-1",
+    "lockscreen-login-box@WAYLAND-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000009"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 167.5
+    cy = 241.0
+    output = "WAYLAND-1"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 658.0
+    cy = 570.0
+    output = "WL-1"
+    placement_height = 752.0
+    placement_width = 1316.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 683.0
+    cy = 544.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "primary"
+        background_opacity = 0.0
+        background_radius = 0.0
+        center_password_text = true
+        input_opacity = 0.0
+        input_radius = 0.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = false
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 32.0
+    box_width = 368.0
+    cx = 683.0
+    cy = 240.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+        color = "tertiary"
+        description = ""
+        font_family = "Minecraft"
+        title = "L  O  C  K  E  D"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 451.0
+    cy = 547.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "yocraft/battery-widget:widget"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background = false
+        color = "primary"
+        hide_full = true
+        hide_plugged = true
+        layout = "vertical"
+        show_label = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
+    box_height = 416.0
+    box_width = 800.0
+    cx = 699.0
+    cy = 368.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "primary"
+        font_family = "Minecraft"
+        format = "{:%H : %M}"
+
+[nightlight]
+enabled = true
+
+[notification]
+layer = "overlay"
+
+[shell]
+avatar_path = "/home/gigi/Pictures/Pfps-and-logos/adventure-time.jpg"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+show_close_buttons = false
+show_location = false
+ui_scale = 0.8000000044703484
+
+    [shell.animation]
+    enabled = true
+
+    [shell.launcher]
+    categories = false
+    default_view = "pinned"
+    width = 610
+
+        [shell.launcher.providers.calculator]
+        prefix = "="
+
+        [shell.launcher.providers.wallpaper]
+        global = true
+
+    [shell.panel]
+    border_width = 0.0
+    open_near_click_clipboard = true
+    open_near_click_launcher = true
+    open_near_click_wallpaper = true
+    wallpaper_placement = "floating"
+    wallpaper_position = "bottom_center"
+
+    [shell.screen_corners]
+    size = 1
+
+    [shell.session]
+    grid_columns = 4
+
+[theme]
+builtin = "Rosé Pine"
+community_palette = "ADW"
+custom_palette = "skwd-wall"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [
+        "btop",
+        "cava",
+        "foot",
+        "gtk3",
+        "gtk4",
+        "hyprland",
+        "kcolorscheme",
+        "kitty",
+        "luciole",
+        "niri",
+        "qt",
+        "umbriel"
+    ]
+    community_ids = [
+        "opencode",
+        "sonora",
+        "zen-browser",
+        "blender",
+        "libreoffice",
+        "neovim",
+        "obsidian",
+        "vscode",
+        "zed",
+        "steam",
+        "fuzzel",
+        "fastfetch",
+        "obs",
+        "zathura",
+        "thunar",
+        "fzf",
+        "starship",
+        "yazi"
+    ]
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+transition = [ "melt" ]
+
+    [wallpaper.default]
+    path = "/home/gigi/Pictures/Wallpapers/gtr.jpg"
+
+    [wallpaper.last]
+    path = "/home/gigi/Pictures/Wallpapers/gtr.jpg"
+
+    [wallpaper.monitors.WAYLAND-1]
+    path = "/home/gigi/Pictures/Wallpapers/dwarf-saber.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/gigi/Pictures/Wallpapers/gtr.jpg"
+
+[widget.active_window]
+colorize_icons = true
+
+[widget.audio_visualizer]
+bands = 128
+capsule = true
+capsule_radius = 0
+width = 95
+
+[widget.bar]
+show_idle_on_horizontal = false
+type = "noctalia/timer:bar"
+
+[widget.bar_2]
+type = "noctalia/timer:bar"
+
+[widget.battery]
+capsule = true
+display_mode = "graphic"
+show_label = false
+
+[widget.cat_2]
+type = "dotnetrob/cat:cat"
+
+[widget.clock]
+capsule_padding = 8
+color = "#FFFFFF"
+font_scale = 1.09
+format = "{:%H:%M . %a}"
+tooltip_format = "{:%a %d %b}"
+
+[widget.control-center]
+color = "primary"
+custom_image_colorize = true
+glyph = "hexagon-letter-g"
+icon_color = "primary"
+scale = 1.1
+
+[widget.dns-switcher]
+enable_scroll = false
+show_label = false
+type = "nightwatch75/dns-switcher:dns-switcher"
+
+[widget.keybinds]
+enabled = false
+type = "kenn/keybind-cheatsheet:keybinds"
+
+[widget.launcher]
+anchor = true
+capsule = true
+
+[widget.media]
+art_size = 31
+capsule_radius = 0
+circular_album_art = true
+hide_artist = true
+hide_when_no_media = true
+max_length = 152
+min_length = 59
+rotate_album_art = true
+title_scroll = "on_hover"
+
+[widget.notifications]
+capsule = true
+capsule_radius = 0
+
+[widget.session]
+capsule = true
+capsule_radius = 0
+color = "#FF000C"
+font_family = "ESPACION"
+glyph = "power"
+icon_color = "#FF000C"
+
+[widget.shaders-bar]
+type = "barrulus/umbriel-shaders:shaders-bar"
+
+[widget.sysmon]
+capsule_radius = 0
+stat = "cpu_temp"
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.tray]
+colorize_icons = true
+
+[widget.workspaces]
+capsule = true
+capsule_border_width = 0.0
+capsule_opacity = 0.0
+colorize_icons = true
+style = "minimal"

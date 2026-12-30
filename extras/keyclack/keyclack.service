@@ -1,0 +1,15 @@
+[Unit]
+Description=Keyclack mechanical keyboard sounds
+After=pipewire.service pipewire-pulse.service
+Wants=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/keyclack
+Restart=always
+RestartSec=1
+MemoryMax=15M
+MemorySwapMax=0
+
+[Install]
+WantedBy=default.target

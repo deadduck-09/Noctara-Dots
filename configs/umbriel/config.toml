@@ -1,0 +1,34 @@
+
+#    ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██████╗  █████╗       ██████╗  ██████╗ ████████╗███████╗
+#    ████╗  ██║██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔══██╗      ██╔══██╗██╔═══██╗╚══██╔══╝██╔════╝
+#    ██╔██╗ ██║██║   ██║██║        ██║   ███████║██████╔╝███████║█████╗██║  ██║██║   ██║   ██║   ███████╗
+#    ██║╚██╗██║██║   ██║██║        ██║   ██╔══██║██╔══██╗██╔══██║╚════╝██║  ██║██║   ██║   ██║   ╚════██║
+#    ██║ ╚████║╚██████╔╝╚██████╗   ██║   ██║  ██║██║  ██║██║  ██║      ██████╔╝╚██████╔╝   ██║   ███████║
+#    ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝      ╚═════╝  ╚═════╝    ╚═╝   ╚══════╝
+#                                                                                                        
+
+# This is mostly made by keeping noctalia-shell in mind
+# Settings live in modules/. Keep this file to includes only, because anything set here overrides the modules.
+[include]
+files = [
+  "modules/input.toml",
+  "modules/outputs.toml",
+  "modules/env.toml",
+  "modules/general.toml",
+  "modules/layout.toml",
+  "modules/appearance.toml",
+  "modules/effects.toml",
+  "modules/animations.toml",
+  "shaders/community/animation/old-tv/effect.toml",
+  "shaders/local/fun/effect.toml",
+  "modules/layer-rules.toml",
+  "modules/overview.toml",
+  "modules/window-rules.toml",
+  "modules/scratchpads.toml",
+  "modules/keybinds.toml",
+  "shaders/community/cursor/pointer-smear/effect.toml",
+  "modules/anim_preset.toml",
+]
+
+[include.optional]
+files = ["noctalia.toml"]

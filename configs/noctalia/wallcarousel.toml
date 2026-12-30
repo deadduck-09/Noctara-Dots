@@ -1,0 +1,6 @@
+[theme.templates]
+enable_user_templates = true
+
+[theme.templates.user.wallcarousel]
+input_path = "/home/gigi/.config/quickshell/wallcarousel/colors.template.json"
+output_path = "/home/gigi/.cache/wallcarousel/colors.json"

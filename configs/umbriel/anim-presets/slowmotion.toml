@@ -1,0 +1,60 @@
+# slowmotion animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 1600
+curve = "0.85,0,0.15,1"
+style = "popin"
+scale = 0.5
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 1400
+curve = "0.85,0,0.15,1"
+style = "popin"
+scale = 0.6
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,35"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,40"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:1,30"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,30"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:1,30"
+
+[animation.border]
+enabled = true
+duration_ms = 1200
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 1200
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 1200
+curve = "0.2,0,0,1"
+effect = ""

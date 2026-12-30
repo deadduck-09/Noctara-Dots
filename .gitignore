@@ -1,6 +1,7 @@
 # Editor
 .vscode/
 .idea/
+.obsidian/
 
 # OS
 .DS_Store
@@ -8,6 +9,11 @@ Thumbs.db
 
 # Cache
 .cache/
+__pycache__/
+*.pyc
+
+# Noctalia runtime data
+local/state/noctalia/plugins/
 
 # Logs
 *.log

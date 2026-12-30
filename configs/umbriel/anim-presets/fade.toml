@@ -1,0 +1,64 @@
+# fade animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 320
+curve = "0.33,0,0.2,1"
+style = "fade"
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 240
+curve = "0.33,0,0.2,1"
+style = "fade"
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,500"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,550"
+
+[animation.workspaces]
+enabled = true
+duration_ms = 400
+curve = "0.33,0,0.2,1"
+style = "reveal"
+effect = "anim-crossfade"
+
+[animation.scratchpad]
+enabled = true
+duration_ms = 300
+curve = "0.33,0,0.2,1"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:1,500"
+
+[animation.border]
+enabled = true
+duration_ms = 300
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 300
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 300
+curve = "0.2,0,0,1"
+effect = ""
+
+[effects.preset.anim-crossfade]
+kind = "animation"
+shader = "anim_crossfade.glsl"

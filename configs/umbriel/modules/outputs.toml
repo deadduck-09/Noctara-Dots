@@ -1,0 +1,20 @@
+
+#     ██████╗ ██╗   ██╗████████╗██████╗ ██╗   ██╗████████╗███████╗
+#    ██╔═══██╗██║   ██║╚══██╔══╝██╔══██╗██║   ██║╚══██╔══╝██╔════╝
+#    ██║   ██║██║   ██║   ██║   ██████╔╝██║   ██║   ██║   ███████╗
+#    ██║   ██║██║   ██║   ██║   ██╔═══╝ ██║   ██║   ██║   ╚════██║
+#    ╚██████╔╝╚██████╔╝   ██║   ██║     ╚██████╔╝   ██║   ███████║
+#     ╚═════╝  ╚═════╝    ╚═╝   ╚═╝      ╚═════╝    ╚═╝   ╚══════╝
+#                                                                 
+
+[output.eDP-1]
+mode = "1366x768@60.004"
+position = [0, 0]
+scale = 1.0
+transform = "normal"
+# vrr = "fullscreen" # Hardware cursor movement can follow the game's frame rate while VRR is active.
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+

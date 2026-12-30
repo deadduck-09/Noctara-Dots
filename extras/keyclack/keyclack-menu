@@ -1,0 +1,43 @@
+#!/bin/sh
+# usage: keyclack-menu [thocky_linear|creamy_tactile|crisp_clicky|typewriter|minimal_tick|silent_tactile|brown|blue|red|stop]
+set -u
+choice=${1-}
+
+if [ -z "$choice" ]; then
+    prompt='switch: '
+    options=$(printf '%s\n' \
+        thocky_linear creamy_tactile crisp_clicky \
+        typewriter minimal_tick silent_tactile stop)
+    menu=
+    if command -v fuzzel >/dev/null 2>&1; then
+        choice=$(printf '%s\n' "$options" | fuzzel --dmenu --prompt "$prompt") || exit 0
+    elif command -v rofi >/dev/null 2>&1; then
+        choice=$(printf '%s\n' "$options" | rofi -dmenu -p "$prompt") || exit 0
+    elif command -v wofi >/dev/null 2>&1; then
+        choice=$(printf '%s\n' "$options" | wofi --dmenu --prompt "$prompt") || exit 0
+    elif command -v bemenu >/dev/null 2>&1; then
+        choice=$(printf '%s\n' "$options" | bemenu -p "$prompt") || exit 0
+    elif command -v dmenu >/dev/null 2>&1; then
+        choice=$(printf '%s\n' "$options" | dmenu -p "$prompt") || exit 0
+    else
+        menu=missing
+    fi
+    if [ -n "$menu" ]; then
+        printf '%s\n' 'keyclack-menu: pass a Dusky Click preset name or stop (no menu launcher found)' >&2
+        exit 1
+    fi
+fi
+
+case "$choice" in
+    brown|thocky_linear) choice=thocky_linear ;;
+    blue|crisp_clicky) choice=crisp_clicky ;;
+    red|silent_tactile) choice=silent_tactile ;;
+    creamy_tactile|typewriter|minimal_tick|stop) ;;
+    *) exit 1 ;;
+esac
+
+dir=$HOME/.config/keyclack
+mkdir -p "$dir" || exit 1
+printf '%s\n' "$choice" > "$dir/switch" || exit 1
+pkill -USR1 -x keyclack 2>/dev/null || true
+exit 0

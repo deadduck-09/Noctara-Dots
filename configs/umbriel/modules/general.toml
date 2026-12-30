@@ -1,0 +1,19 @@
+
+#     ██████╗ ███████╗███╗   ██╗███████╗██████╗  █████╗ ██╗     
+#    ██╔════╝ ██╔════╝████╗  ██║██╔════╝██╔══██╗██╔══██╗██║     
+#    ██║  ███╗█████╗  ██╔██╗ ██║█████╗  ██████╔╝███████║██║     
+#    ██║   ██║██╔══╝  ██║╚██╗██║██╔══╝  ██╔══██╗██╔══██║██║     
+#    ╚██████╔╝███████╗██║ ╚████║███████╗██║  ██║██║  ██║███████╗
+#     ╚═════╝ ╚══════╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
+#                                                               
+
+[general]
+autostart = [
+  "noctalia",
+  "mpd-mpris",
+  "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+  "sh -c 'PATH=$HOME/.local/bin:$PATH exec qs -p $HOME/.config/quickshell/wallclock'",
+  "bash ~/.config/umbriel/bin/tiling.sh",
+]
+xwayland = true
+show_cheatsheet = false    #Skips the keybinds cheatsheet on startup

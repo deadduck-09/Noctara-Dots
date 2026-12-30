@@ -1,0 +1,198 @@
+
+#    ██╗  ██╗███████╗██╗   ██╗██████╗ ██╗███╗   ██╗██████╗ ███████╗
+#    ██║ ██╔╝██╔════╝╚██╗ ██╔╝██╔══██╗██║████╗  ██║██╔══██╗██╔════╝
+#    █████╔╝ █████╗   ╚████╔╝ ██████╔╝██║██╔██╗ ██║██║  ██║███████╗
+#    ██╔═██╗ ██╔══╝    ╚██╔╝  ██╔══██╗██║██║╚██╗██║██║  ██║╚════██║
+#    ██║  ██╗███████╗   ██║   ██████╔╝██║██║ ╚████║██████╔╝███████║
+#    ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═════╝ ╚═╝╚═╝  ╚═══╝╚═════╝ ╚══════╝
+#                                                                  
+
+[keybinds]
+
+# Remove an inherited binding (from defaults or an included file) without intercepting the key:
+# "Mod+Space" = "unbind"
+
+"Mod+Shift+Slash" = "cheatsheet-toggle"
+"Mod+F5" = "spawn kitty noctara-help --interactive"
+
+# ---------- Noctalia ----------
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Comma" = "spawn noctara-walls show ~/Pictures/Wallpapers/"
+"Mod+Period" = "spawn noctalia msg panel-toggle local/gifi:search"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+D" = "spawn noctalia msg panel-toggle control-center"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Alt+I" = "spawn noctalia msg settings-toggle"
+"Alt+Tab" = "window-switcher-hold"
+"Alt+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Shift+M" = "spawn noctalia msg panel-toggle deadduck-09/manga:reader"
+"Mod+Shift+N" = "spawn noctalia msg panel-toggle gigi/novel:reader"
+"Mod+Shift+Comma" = "spawn noctalia msg panel-toggle noctalia/mpvpaper:picker"
+
+# ---------- Applications ----------
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn helium-browser --profile-directory=Default", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+M" = { action = "scratchpad-toggle music", repeat = false }
+"Mod+O" = { action = "spawn obsidian", repeat = false }
+"Mod+C" = { action = "spawn vscodium", repeat = false }
+
+# ---------- Session ----------
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Ctrl+Alt+Delete" = "session-quit"
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+# Optional live window overview, independent of the workspace overview.
+#"Mod+grave" = { action = "overview-toggle spread", repeat = false }
+
+# ---------- Fun screen effects & scripts ----------
+"Mod+Alt+S" = "spawn ~/.config/umbriel/bin/shader-menu.sh"
+"Mod+Alt+A" = "spawn ~/.config/umbriel/bin/anim-menu.sh"
+"Mod+Alt+K" = "spawn keyclack-menu"
+"Mod+Alt+N" = "spawn ~/.local/bin/noctalia-preset.py menu"
+
+# ---------- Screenshots ----------
+"Print" = "screenshot-region"
+"Ctrl+Print" = "screenshot-output"
+"Alt+Print" = "screenshot-window"
+
+# ---------- Focus and movement ----------
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Alt+H" = "window-focus-left"
+"Alt+J" = "window-focus-down"
+"Alt+K" = "window-focus-up"
+"Alt+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Alt+Shift+H" = "column-move-left"
+"Alt+Shift+J" = "window-move-down"
+"Alt+Shift+K" = "window-move-up"
+"Alt+Shift+L" = "column-move-right"
+"Alt+Shift+Left" = "column-move-left"
+"Alt+Shift+Down" = "window-move-down"
+"Alt+Shift+Up" = "window-move-up"
+"Alt+Shift+Right" = "column-move-right"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Ctrl+Mod+Home" = "column-move-to-first"
+"Ctrl+Mod+End" = "column-move-to-last"
+
+# ---------- Layout switching ----------
+"Ctrl+Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+"Ctrl+Mod+L" = { action = "spawn bash ~/.config/umbriel/bin/layout-notify.sh toggle", repeat = false }
+"Ctrl+Alt+T" = "layout-toggle-split"     # Requires dwindle
+
+# ---------- Monitors ----------
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Down" = "output-focus-down"
+"Mod+Ctrl+Up" = "output-focus-up"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# ---------- Window state and layout ----------
+"Ctrl+Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Ctrl+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+Shift+C" = "column-center"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Alt+bracketleft" = "window-consume-or-expel-left"
+"Alt+bracketright" = "window-consume-or-expel-right"
+"Mod+Ctrl+Comma" = "window-consume-from-right"
+"Mod+Ctrl+Period" = "window-consume-or-expel-right"
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+
+# ---------- Mouse wheel ----------
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+# Magnify the output under the pointer, following it.
+"Mod+Alt+WheelUp" = "zoom-in"
+"Mod+Alt+WheelDown" = "zoom-out"
+
+# ---------- Workspaces ----------
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+# ---------- Scratchpad ----------
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad stash", repeat = false }
+"Mod+Space" = "scratchpad-toggle stash"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad stash", repeat = false }
+"Mod+Alt+Tab" = "scratchpad-focus-next stash"
+
+# ---------- Media, volume and brightness (your niri commands) ----------
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl --class=backlight set +10%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl --class=backlight set 10%-", allow_when_locked = true }
+

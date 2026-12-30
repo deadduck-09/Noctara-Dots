@@ -1,0 +1,658 @@
+config_version = 20
+
+[accessibility]
+ui_scale = 0.8000000044703484
+
+[audio]
+colorize_icons = true
+enable_sounds = true
+
+[bar]
+order = [ "Utils" ]
+
+    [bar.Utils]
+    auto_hide_reserve_space = true
+    capsule_padding = 7.0
+    capsule_radius = 0
+    capsule_thickness = 0.8999999836087227
+    center = [ "cat", "clock" ]
+    color = "primary"
+    concave_edge_corners = false
+    contact_shadow = true
+    end = [ "group:g2", "group:g1" ]
+    font_family = "Minecraft"
+    icon_color = "#FFFFFF"
+    margin_ends = 0
+    padding = 13
+    position = "left"
+    radius = 0
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    radius_top_right = 0
+    scale = 0.9500000067055225
+    start = [ "dns-switcher", "workspaces", "sysmon", "keybinds", "shaders-bar" ]
+    thickness = 30
+    widget_spacing = 11
+
+        [[bar.Utils.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "notifications", "bar_2", "battery", "session" ]
+        opacity = 0.0
+        padding = 7.0
+        radius = 0.0
+
+        [[bar.Utils.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "audio_visualizer", "media" ]
+        opacity = 0.0
+        padding = 7.0
+        radius = 0.0
+
+[battery]
+warning_threshold = 15
+
+    [battery.device."/org/freedesktop/UPower/devices/headphones_dev_C8_2B_6B_5B_DC_63"]
+    warning_threshold = 15
+
+[calendar.account.personal_google]
+name = "Gigi"
+type = "google"
+
+[control_center]
+hidden_tabs = [ "monitor" ]
+show_session_button = false
+show_shortcut_labels = false
+sidebar_section = "none"
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [control_center.media]
+    show_visualizer = false
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "noctalia/screen_recorder:toggle"
+
+    [[control_center.shortcuts]]
+    type = "dark_mode"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000001", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 368.0
+    box_width = 1344.0
+    cx = 699.0
+    cy = 584.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = -0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        bands = 56
+        centered = false
+        color_1 = "primary"
+        color_2 = "primary"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 272.0
+    box_width = 512.0
+    cx = 1115.0
+    cy = 184.0
+    enabled = false
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "secondary"
+        font_family = "Minecraft"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 64.0
+    box_width = 352.0
+    cx = 1099.0
+    cy = 288.0
+    enabled = false
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        font_family = "Minecraft"
+
+[dock]
+colorize_icons = true
+cross_axis_padding = 14
+icon_size = 34
+item_spacing = 10
+launcher_position = "end"
+main_axis_padding = 8
+pinned = [ "kitty" ]
+position = "right"
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[hot_corners.top_left]
+action = "window_switcher"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 5
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 90.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 420.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 150.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+allow_empty_password = true
+blurred_desktop = false
+edge_smoothness = 0.9999999776482582
+tint_intensity = 0.6399999856948853
+transition = [ "crt" ]
+transition_duration = 600
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@WL-1",
+    "lockscreen-login-box@WAYLAND-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000009"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 167.5
+    cy = 241.0
+    output = "WAYLAND-1"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 658.0
+    cy = 570.0
+    output = "WL-1"
+    placement_height = 752.0
+    placement_width = 1316.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 683.0
+    cy = 544.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "primary"
+        background_opacity = 0.0
+        background_radius = 0.0
+        center_password_text = true
+        input_opacity = 0.0
+        input_radius = 0.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = false
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 32.0
+    box_width = 368.0
+    cx = 683.0
+    cy = 240.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+        color = "tertiary"
+        description = ""
+        font_family = "Minecraft"
+        title = "L  O  C  K  E  D"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 64.0
+    box_width = 64.0
+    cx = 451.0
+    cy = 547.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "yocraft/battery-widget:widget"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background = false
+        color = "primary"
+        hide_full = true
+        hide_plugged = true
+        layout = "vertical"
+        show_label = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
+    box_height = 416.0
+    box_width = 800.0
+    cx = 699.0
+    cy = 368.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "primary"
+        font_family = "Minecraft"
+        format = "{:%H : %M}"
+
+[nightlight]
+enabled = true
+
+[notification]
+colorize_icons = true
+layer = "overlay"
+
+[osd]
+orientation = "vertical"
+position = "top_right"
+position_vertical = "top_right"
+
+    [osd.kinds]
+    media = false
+
+[shell]
+app_icon_color = "#FFFFFF"
+avatar_path = "/home/gigi/Pictures/Pfps-and-logos/adventure-time.jpg"
+circular_avatar = false
+corner_radius_scale = 0.0
+font_family = "JetBrains Mono"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+password_style = "random"
+polkit_agent = true
+polkit_colorize_icons = true
+screen_time_colorize_icons = true
+screen_time_enabled = true
+show_close_buttons = false
+show_location = false
+ui_scale = 0.8000000044703484
+umbriel_audio_provider_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.animation]
+    enabled = true
+
+    [shell.launcher]
+    categories = false
+    colorize_icons = true
+    default_view = "pinned"
+    ignore_mouse = true
+    layout = "simple"
+    pinned = [ "helium", "dev.noctalia.luciole", "kitty", "yazi", "nvim", "sonora", "codium", "org.neovim.nvim", "obsidian" ]
+    show_session_button = false
+    show_settings_button = false
+    width = 610
+
+        [shell.launcher.providers.calculator]
+        prefix = "="
+
+        [shell.launcher.providers.wallpaper]
+        global = true
+
+    [shell.panel]
+    border_width = 0.0
+    borders = false
+    clipboard_position = "top_center"
+    control_center_placement = "floating"
+    launcher_position = "top_center"
+    open_near_click_clipboard = true
+    open_near_click_control_center = true
+    open_near_click_launcher = true
+    open_near_click_wallpaper = true
+    polkit_position = "top_center"
+    session_placement = "floating"
+    session_position = "top_center"
+    wallpaper_placement = "floating"
+    wallpaper_position = "bottom_center"
+
+    [shell.screen_corners]
+    size = 1
+
+    [shell.session]
+    grid = true
+    grid_columns = 4
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "4"
+        variant = "destructive"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = false
+        shortcut = "3"
+        variant = "default"
+
+    [shell.shadow]
+    alpha = 0.9999999776482582
+    direction = "center"
+
+    [shell.window_switcher]
+    colorize_icons = true
+    current_workspace_only = true
+    show_count = false
+
+[theme]
+builtin = "Rosé Pine"
+community_palette = "ADW"
+custom_palette = "skwd-wall"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [
+        "btop",
+        "cava",
+        "foot",
+        "gtk3",
+        "gtk4",
+        "hyprland",
+        "kcolorscheme",
+        "kitty",
+        "luciole",
+        "niri",
+        "qt",
+        "umbriel"
+    ]
+    community_ids = [
+        "opencode",
+        "sonora",
+        "zen-browser",
+        "blender",
+        "libreoffice",
+        "neovim",
+        "obsidian",
+        "vscode",
+        "zed",
+        "steam",
+        "fuzzel",
+        "fastfetch",
+        "obs",
+        "zathura",
+        "thunar",
+        "fzf",
+        "starship",
+        "yazi"
+    ]
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+fill_color = "primary"
+transition = [ "melt" ]
+transition_duration = 900
+
+    [wallpaper.default]
+    path = "/home/gigi/Pictures/Wallpapers/vagabond-2.jpg"
+
+    [wallpaper.last]
+    path = "/home/gigi/Pictures/Wallpapers/vagabond-2.jpg"
+
+    [wallpaper.monitor.eDP-1]
+    fill_color = "primary"
+
+    [wallpaper.monitors.WAYLAND-1]
+    path = "/home/gigi/Pictures/Wallpapers/dwarf-saber.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/gigi/Pictures/Wallpapers/vagabond-2.jpg"
+
+[widget.active_window]
+colorize_icons = true
+
+[widget.audio_visualizer]
+bands = 128
+capsule = true
+capsule_radius = 0
+width = 95
+
+[widget.bar]
+show_idle_on_horizontal = false
+type = "noctalia/timer:bar"
+
+[widget.bar_2]
+type = "noctalia/timer:bar"
+
+[widget.battery]
+capsule = true
+display_mode = "graphic"
+show_label = false
+
+[widget.cat]
+cat_color = "on_surface"
+cat_color_mode = "custom"
+cat_size = 32
+type = "dotnetrob/cat:cat"
+
+[widget.cat_2]
+type = "dotnetrob/cat:cat"
+
+[widget.clock]
+capsule_padding = 8
+color = "#FFFFFF"
+font_scale = 1.09
+format = "{:%H:%M -- :%a}"
+tooltip_format = "{:%a %d %b}"
+
+[widget.control-center]
+color = "primary"
+custom_image_colorize = true
+enabled = false
+glyph = "hexagon-letter-g"
+icon_color = "primary"
+scale = 1.1
+
+[widget.dns-switcher]
+enable_scroll = false
+show_label = false
+type = "nightwatch75/dns-switcher:dns-switcher"
+
+[widget.keybinds]
+enabled = false
+type = "kenn/keybind-cheatsheet:keybinds"
+
+[widget.launcher]
+anchor = true
+capsule = true
+
+[widget.media]
+art_size = 31
+capsule = true
+capsule_radius = 0
+circular_album_art = true
+hide_artist = true
+hide_when_no_media = true
+max_length = 152
+min_length = 59
+rotate_album_art = true
+title_scroll = "on_hover"
+
+[widget.notifications]
+capsule = true
+capsule_radius = 0
+
+[widget.session]
+capsule = true
+capsule_radius = 0
+color = "#FF000C"
+font_family = "ESPACION"
+glyph = "power"
+icon_color = "#FF000C"
+
+[widget.shaders-bar]
+type = "barrulus/umbriel-shaders:shaders-bar"
+
+[widget.sysmon]
+capsule_radius = 0
+stat = "cpu_temp"
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.tray]
+colorize_icons = true
+
+[widget.workspaces]
+capsule = true
+capsule_border_width = 0.0
+capsule_opacity = 0.0
+colorize_icons = true
+style = "minimal"

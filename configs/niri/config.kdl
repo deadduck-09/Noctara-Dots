@@ -30,7 +30,7 @@ include "./modules/layer-rules.kdl" // Shell rules
 include "./modules/keybinds.kdl"       // Change them to your default apps 
 include "./modules/window-rules.kdl"  // Windows behavior
 
-// ========================================================================================\\
+// ======================================================================================== \\
 
 
 //    ██╗      █████╗ ██╗   ██╗ ██████╗ ██╗   ██╗████████╗███████╗
@@ -87,7 +87,10 @@ layout {
 }
 
 
-include "./noctalia.kdl"
 
 
 include "bin/focus.kdl"
+
+
+
+include "noctalia.kdl"

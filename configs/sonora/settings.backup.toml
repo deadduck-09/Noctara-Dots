@@ -1,0 +1,106 @@
+# Sonora keeps only the settings that differ from their defaults here.
+# See full configuration docs: https://sonorahq.org/docs/settings
+
+# Language, the first screen and how Sonora sits on the desktop
+[general]
+font = "JetBrains Mono NL"
+adaptive_menu = true
+close_to_tray = false
+
+# How new releases are found and installed
+[updates]
+check = true
+
+# Theme, icons and the shape of the interface
+[appearance]
+theme = "noctalia"
+rounding = "square"
+row_size = "compact"
+
+# The window frame and its controls
+[window]
+transparent = true
+transparency = 0.1020813
+
+# The player bar
+[player_bar]
+island = "fits"
+transparent = false
+time_left = true
+
+# The visualizer
+[visualizer]
+
+[visualizer.screens]
+lyrics = true
+queue = true
+
+# How tracks play
+[playback]
+normalisation = true
+
+# The equalizer. Its profiles are files in the equalizer folder beside this one
+[equalizer]
+enabled = true
+
+# Local folders, offline mode and the tracks kept after they play
+[library]
+folders = ["/home/gigi/Music"]
+cache_gb = 1
+
+# Where lyrics come from and how they show
+[lyrics]
+sources = [
+    "Apple Music",
+    "Jellyfin",
+    "Local",
+    "LrcLib",
+    "Musixmatch",
+    "Plex",
+    "Spotify",
+    "Subsonic",
+    "YouTube Music",
+]
+priority = [
+    "Local",
+    "Subsonic",
+    "Jellyfin",
+    "Spotify",
+    "YouTube Music",
+    "Apple Music",
+    "Musixmatch",
+    "LrcLib",
+    "Kugou",
+    "NetEase",
+]
+
+[lyrics.romanization]
+cyrillic = true
+greek = true
+arabic = true
+other = true
+
+# The Discord status
+[discord]
+presence = true
+
+# What every slot of the title bar, the sidebar and the player bar holds
+[panels]
+library = ["albums", "playlists", "new"]
+player = ["lyrics", "queue", "sessions"]
+sidebar = ["home", "search"]
+title-end = []
+title-start = ["back", "forward", "refresh"]
+
+# Keys chosen for shortcuts, by shortcut id. An empty list leaves one without a key
+[keybinds]
+navigate-back = ["back"]
+navigate-forward = ["forward"]
+open-search = ["ctrl-f"]
+open-settings = ["alt-,"]
+refresh = ["alt-r"]
+song-next = ["alt-right"]
+song-previous = ["alt-left"]
+toggle-powerbar = ["alt-f"]
+toggle-repeat = ["r"]
+toggle-shuffle = ["s"]

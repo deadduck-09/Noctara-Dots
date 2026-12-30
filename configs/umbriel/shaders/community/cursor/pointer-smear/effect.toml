@@ -1,0 +1,4 @@
+[effects.preset."cursor.pointer-smear"]
+kind = "cursor"
+shader = "shader.glsl"
+radius = 72

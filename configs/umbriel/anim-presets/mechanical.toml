@@ -1,0 +1,58 @@
+# mechanical animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 160
+curve = "0,0,0,1"
+style = "slide"
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 130
+curve = "0.5,0,0.5,1"
+style = "slide"
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,1300"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,1400"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:1,1100"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,1100"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:1,1100"
+
+[animation.border]
+enabled = true
+duration_ms = 60
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 60
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 60
+curve = "0.2,0,0,1"
+effect = ""

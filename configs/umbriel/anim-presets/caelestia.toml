@@ -1,0 +1,66 @@
+# caelestia animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 500
+curve = "0.05,0.7,0.1,1"
+style = "popin"
+scale = 0.1
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 300
+curve = "0.3,0,0.8,0.15"
+style = "popin"
+scale = 0.1
+effect = ""
+
+[animation.windows_move]
+enabled = true
+duration_ms = 600
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+duration_ms = 600
+curve = "0.2,0,0,1"
+
+[animation.workspaces]
+enabled = true
+duration_ms = 500
+curve = "0.2,0,0,1"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+duration_ms = 400
+curve = "0.05,0.7,0.1,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 600
+curve = "0.2,0,0,1"
+
+[animation.dim_unfocused]
+enabled = true
+duration_ms = 600
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.border]
+enabled = true
+duration_ms = 600
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.layers]
+enabled = true
+duration_ms = 500
+curve = "0.05,0.7,0.1,1"
+effect = ""

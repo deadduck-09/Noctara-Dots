@@ -1,0 +1,66 @@
+# hallucination animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 950
+curve = "0.68,-0.55,0.27,1.55"
+style = "zoom"
+effect = "anim-reveal"
+
+[animation.windows_out]
+enabled = true
+duration_ms = 800
+curve = "0.68,-0.55,0.27,1.55"
+style = "zoom"
+effect = "anim-reveal"
+
+[animation.windows_move]
+enabled = true
+curve = "spring:0.3,110"
+effect = "anim-squash"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:0.5,150"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:0.45,100"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:0.45,100"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:0.45,100"
+
+[animation.border]
+enabled = true
+duration_ms = 800
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 800
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 800
+curve = "0.2,0,0,1"
+effect = ""
+
+[effects.preset.anim-reveal]
+kind = "animation"
+shader = "/usr/share/umbriel/effects/animation/reveal/shader.glsl"
+
+[effects.preset.anim-squash]
+kind = "animation"
+shader = "/usr/share/umbriel/effects/animation/squash/shader.glsl"

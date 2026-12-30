@@ -1,0 +1,59 @@
+# rage animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 130
+curve = "0.1,1.9,0.3,1"
+style = "popin"
+scale = 0.4
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 100
+curve = "1,0,1,0.5"
+style = "slide"
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:0.55,2000"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:0.7,2200"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:0.62,1800"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:0.62,1800"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:0.62,1800"
+
+[animation.border]
+enabled = true
+duration_ms = 50
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 50
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 50
+curve = "0.2,0,0,1"
+effect = ""

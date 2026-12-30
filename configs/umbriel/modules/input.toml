@@ -1,0 +1,45 @@
+
+#    ██╗███╗   ██╗██████╗ ██╗   ██╗████████╗
+#    ██║████╗  ██║██╔══██╗██║   ██║╚══██╔══╝
+#    ██║██╔██╗ ██║██████╔╝██║   ██║   ██║   
+#    ██║██║╚██╗██║██╔═══╝ ██║   ██║   ██║   
+#    ██║██║ ╚████║██║     ╚██████╔╝   ██║   
+#    ╚═╝╚═╝  ╚═══╝╚═╝      ╚═════╝    ╚═╝   
+#                                           
+
+# [input]
+# x11_input_allow = false # true lets any X11 app control the desktop without a prompt
+# tiled_edge_resize = false # true resizes tiled windows by dragging their edges
+
+[input.keyboard]
+numlock_toggle = true     
+# layout = "us,ru"         # empty uses the system keymap, 
+
+[input.touchpad]
+tap = true                 # niri: tap
+disable_while_typing = true # niri: dwt
+natural_scroll = true      # niri: natural-scroll
+
+# Focus can follow the pointer across tiled, floating, and pinned windows.
+[input.focus]
+follows_mouse = "always"   # "off", "sloppy", or "always"; sloppy matches niri's focus-follows-mouse.
+hover_raises = false       # Hover focuses only; clicks and keybinds raise.
+# hover_raise_delay_ms = 500 # Only applies when hover_raises = true.
+# follows_mouse_max_scroll = 0.0 # only fully visible windows.
+# refocus_raises = false # Refocused windows (workspace/output switches, unfocusing layers, etc) only focus and do not raise the window.
+
+[input.cursor]
+theme = "Bibata-Original-Classic"
+size = 24
+follows_focus = true      
+warp_on_open = true        # also warp to newly opened windows
+
+# Confine touch input to one display.
+#
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"

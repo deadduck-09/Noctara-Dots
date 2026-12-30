@@ -13,9 +13,10 @@ binds {
 
   // Noctalia binds // 
   Super+L { spawn-sh "noctalia msg session lock"; }
-  Super+Comma { spawn-sh "noctalia msg panel-toggle wallpaper"; }
-  Super+Period { spawn-sh "noctalia msg panel-toggle launcher \"/emo \""; }
-  Super+Shift+Period { spawn-sh "noctalia msg panel-toggle launcher \"/kao \""; }
+  //Super+Comma { spawn-sh "noctalia msg panel-toggle wallpaper"; }  -- Use this for default noctalia wallpaper-switcher
+  Super+Comma { spawn-sh "noctara-walls show ~/Pictures/Wallpapers/"; }
+  //Super+Period { spawn-sh "noctalia msg panel-toggle launcher \"/emo \""; }  -- Use this if you want the original noctalia emoji picker
+  Super+Period { spawn-sh "noctalia msg panel-toggle local/gifi:search"; }
   Super+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
   Super+D { spawn-sh "noctalia msg panel-toggle control-center"; }
   Super+N { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
@@ -30,14 +31,16 @@ binds {
 
   // Apps // 
   Super+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-  Super+B hotkey-overlay-title="Open a Browser: Helium" { spawn "helium-browser" "--profile-directory=Default"; }
-  Super+E hotkey-overlay-title="Open a File Manager" { spawn "thunar"; }
+  Super+B hotkey-overlay-title="Open a Browser: Zen" { spawn "helium-browser" "--profile-directory=Default"; }
+  Super+E hotkey-overlay-title="Open a File Manager" { spawn "luciole"; }
   Super+M hotkey-overlay-title="Open a Media Player" {spawn "sonora"; }
   Super+O hotkey-overlay-title="Open a Notes App" { spawn "obsidian"; }
   Super+C hotkey-overlay-title="Open a Code Editor" { spawn "vscodium"; }
 
-  // Focus Mode
+  // Focus Mode & Layout switcher
   Super+Alt+F {spawn "~/.config/niri/bin/toggle-focus.sh"; }
+  Super+Alt+N {spawn "~/.local/bin/noctalia-preset.py" "menu"; }
+  Super+Alt+K {spawn "keyclack-menu"; }
 
   // Closing Tabs & Overview
   Super+Q repeat=false { close-window; }

@@ -1,0 +1,64 @@
+# bounce animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 420
+curve = "0.34,1.7,0.64,1"
+style = "popin"
+scale = 0.6
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 220
+curve = "0.36,0,0.66,-0.4"
+style = "popin"
+scale = 0.7
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:0.48,600"
+effect = "anim-squash"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:0.62,700"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:0.6,550"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:0.6,550"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:0.6,550"
+
+[animation.border]
+enabled = true
+duration_ms = 220
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 220
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 220
+curve = "0.2,0,0,1"
+effect = ""
+
+[effects.preset.anim-squash]
+kind = "animation"
+shader = "/usr/share/umbriel/effects/animation/squash/shader.glsl"

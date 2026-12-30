@@ -1,0 +1,38 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+chooser_list_icon_size = 32
+chooser_show_hidden = true
+corner_radius_scale = 0.0
+expandable_folders = true
+preview_width = 250
+remember_folder_views = true
+show_close_buttons = false
+show_hidden = true
+show_parent_button = false
+show_preview = false
+show_sidebar = true
+show_sidebar_button = false
+show_size_caption = true
+show_sort_button = false
+show_view_switch = false
+sidebar_width = 160
+toolbar_order = [
+    "sidebar",
+    "back",
+    "forward",
+    "parent",
+    "location",
+    "new_folder",
+    "search",
+    "empty_trash",
+    "sort",
+    "view",
+    "operations",
+    "menu"
+]
+view_mode = "grid"
+
+    [browser.keybinds]
+    search = [ "Ctrl+f", "Ctrl+k", "Alt+f" ]

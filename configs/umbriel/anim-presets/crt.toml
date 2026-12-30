@@ -1,0 +1,45 @@
+# crt animation preset: old television
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 400
+curve = "linear"
+effect = "old-tv"
+
+[animation.windows_out]
+enabled = true
+duration_ms = 450
+curve = "linear"
+effect = "old-tv"
+
+[animation.windows_move]
+enabled = true
+duration_ms = 320
+curve = "0.2,0,0,1"
+effect = "crt-move"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,800"
+
+[animation.workspaces]
+enabled = true
+duration_ms = 380
+curve = "linear"
+style = "reveal"
+effect = "crt-channel"
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,700"
+effect = ""
+
+[effects.preset.crt-move]
+kind = "animation"
+shader = "../shaders/local/crt/crt-move.glsl"
+
+[effects.preset.crt-channel]
+kind = "animation"
+shader = "../shaders/local/crt/crt-channel.glsl"

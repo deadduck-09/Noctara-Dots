@@ -36,5 +36,8 @@ require("modules.window-rules") -- Windows behavior
 -- Misc
 require("modules.misc") -- Default wallpapers and logo
 
+
+
+
 -- For Noctalia Color templates
 require("noctalia").apply_theme()

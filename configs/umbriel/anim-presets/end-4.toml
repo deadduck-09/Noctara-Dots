@@ -1,0 +1,55 @@
+# end-4 animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 300
+curve = "0.05,0.7,0.1,1"
+style = "popin"
+scale = 0.8
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 200
+curve = "0.05,0.7,0.1,1"
+style = "popin"
+scale = 0.9
+effect = ""
+
+[animation.windows_move]
+enabled = true
+duration_ms = 300
+curve = "0.05,0.7,0.1,1"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+duration_ms = 300
+curve = "0.05,0.7,0.1,1"
+
+[animation.workspaces]
+enabled = true
+duration_ms = 700
+curve = "0.1,1,0,1"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+duration_ms = 280
+curve = "0.05,0.7,0.1,1"
+effect = ""
+
+[animation.border]
+enabled = true
+duration_ms = 1000
+curve = "0.05,0.7,0.1,1"
+effect = ""
+
+[animation.layers]
+enabled = true
+duration_ms = 270
+curve = "0.05,0.7,0.1,1"
+effect = ""

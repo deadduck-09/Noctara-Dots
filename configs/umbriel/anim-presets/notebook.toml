@@ -1,0 +1,50 @@
+# notebook animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 750
+curve = "linear"
+effect = "paper-ball"
+
+[animation.windows_out]
+enabled = true
+duration_ms = 650
+curve = "linear"
+effect = "paper-ball"
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,900"
+
+[animation.workspaces]
+enabled = true
+duration_ms = 550
+curve = "0.4,0,0.2,1"
+style = "reveal"
+effect = "page-turn"
+
+[animation.overview]
+enabled = true
+duration_ms = 500
+curve = "0.4,0,0.2,1"
+workspace_curve = "spring:1,900"
+effect = "notebook-close"
+
+[effects.preset.paper-ball]
+kind = "animation"
+shader = "../shaders/community/animation/paper-animation/shader.glsl"
+
+[effects.preset.page-turn]
+kind = "animation"
+shader = "../shaders/local/notebook/page-turn.glsl"
+
+[effects.preset.notebook-close]
+kind = "animation"
+shader = "../shaders/local/notebook/notebook-close.glsl"

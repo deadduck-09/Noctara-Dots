@@ -1,0 +1,60 @@
+# fast animation preset
+[animation]
+enabled = true
+
+[animation.windows_in]
+enabled = true
+duration_ms = 100
+curve = "0.05,0.9,0.1,1"
+style = "popin"
+scale = 0.95
+effect = ""
+
+[animation.windows_out]
+enabled = true
+duration_ms = 70
+curve = "0.3,0,0.8,0.15"
+style = "popin"
+scale = 0.95
+effect = ""
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,2400"
+effect = ""
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,2500"
+
+[animation.workspaces]
+enabled = true
+curve = "spring:1,2200"
+style = "slide"
+effect = ""
+
+[animation.scratchpad]
+enabled = true
+curve = "spring:1,2200"
+effect = ""
+
+[animation.overview]
+enabled = true
+curve = "spring:1,2200"
+
+[animation.border]
+enabled = true
+duration_ms = 70
+curve = "0.2,0,0,1"
+effect = ""
+
+[animation.windows_opacity]
+enabled = true
+duration_ms = 70
+curve = "0.2,0,0,1"
+
+[animation.layers]
+enabled = true
+duration_ms = 70
+curve = "0.2,0,0,1"
+effect = ""

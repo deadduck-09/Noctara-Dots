@@ -8,7 +8,7 @@
 live-config = 1
 
 # Smoothing mode. Can be 'normal', 'scientific' or 'waves'. DEPRECATED as of 0.6.0
-mode = waves
+mode = normal
 
 # Accepts only non-negative values.
 ; framerate = 60
@@ -289,7 +289,7 @@ theme = "noctalia"
 
 # use theme file instead of defining colors in this file
 # themes are located in $HOME/.config/cava/themes
-; theme = 'none'
+; theme = 'your-theme'
 
 
 [smoothing]

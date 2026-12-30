@@ -12,7 +12,7 @@ IFS=$'\n\t'
 START_TIME=$(date +%s)
 readonly START_TIME
 
-readonly VERSION="3.3.0"
+readonly VERSION="3.4.0"
 readonly AUTHOR="Gigi"
 readonly LOG_DIR="$HOME/.cache/noctara-dots"
 readonly LOG_FILE="$LOG_DIR/install.log"
@@ -34,6 +34,7 @@ readonly PREFERRED_ORDER=(
     "niri"
     "hypr"
     "mango"
+    "umbriel"
     "noctalia"
     "kitty"
     "waybar"
@@ -42,6 +43,7 @@ readonly PREFERRED_ORDER=(
     "fastfetch"
     "yazi"
     "rmpc"
+    "luciole"
 )
 
 # --- Window managers: config dir -> binaries that prove the WM is installed ---
@@ -51,6 +53,7 @@ declare -A WM_BINARIES=(
     ["niri"]="niri"
     ["hypr"]="Hyprland hyprland"
     ["mango"]="mango mangowc"
+    ["umbriel"]="umbriel"
 )
 
 # --- Regular programs: config dir -> binary / package ---
@@ -93,6 +96,8 @@ MISSING_PKGS=()
 
 AUR_HELPER=""
 DRY_RUN=false
+AUTO=false
+SUDO_PID=""
 HAS_INTERNET=true
 
 # ==============================================================================
@@ -116,6 +121,7 @@ trap 'err_handler $? $LINENO "$BASH_COMMAND"' ERR
 
 cleanup_handler() {
     local exit_code=$?
+    if [ -n "$SUDO_PID" ]; then kill "$SUDO_PID" 2>/dev/null || true; fi
     if [ "$exit_code" -ne 0 ] && [ "$exit_code" -ne 130 ]; then
         echo -e "\n\n${RED}${BOLD}❌ Script died. Last log lines:${NC}" >&2
         tail -n 5 "$LOG_FILE" >&2 || true
@@ -242,7 +248,46 @@ get_deployable_modules() {
 }
 
 # ==============================================================================
-# 4. Package helpers
+# 4. Prompt and file helpers
+# ==============================================================================
+
+# Yes/no question, default yes. Full Auto answers it by itself.
+confirm() {
+    if $AUTO; then return 0; fi
+    local reply
+    read -rp "  $1 [Y/n]: " reply
+    [[ "${reply:-Y}" =~ ^[Yy]$ ]]
+}
+
+# Ask for the sudo password once, then keep it fresh until the script exits.
+keep_sudo_alive() {
+    sudo -v
+    ( while sleep 50; do sudo -n -v 2>/dev/null || exit; done ) &
+    SUDO_PID=$!
+}
+
+# Copy one file into $HOME, backing up only what actually gets overwritten.
+deploy_file() {
+    local src=$1 dest=$2 saved
+    if [[ -e "$dest" || -L "$dest" ]]; then
+        if cmp -s "$src" "$dest"; then return 0; fi
+        saved="$BACKUP_DIR/${dest#"$HOME"/}"
+        mkdir -p "${saved%/*}" && cp -aT "$dest" "$saved" || return 1
+    fi
+    mkdir -p "${dest%/*}" && cp -aT --remove-destination "$src" "$dest"
+}
+
+# Merge a folder into another. Files that aren't in the repo are left alone.
+deploy_tree() {
+    local src=$1 dest=$2 file failed=0
+    while IFS= read -r -d '' file; do
+        deploy_file "$file" "$dest/${file#"$src"/}" 2>>"$LOG_FILE" || failed=1
+    done < <(find "$src" \( -type f -o -type l \) -print0)
+    return "$failed"
+}
+
+# ==============================================================================
+# 5. Package helpers
 # ==============================================================================
 
 install_aur_helper() {
@@ -365,10 +410,7 @@ phase_system_refresh() {
         return
     fi
 
-    local choice
-    read -rp "  Run a pacman upgrade first? [Y/n]: " choice
-    choice=${choice:-Y}
-    if [[ "$choice" =~ ^[Yy]$ ]]; then
+    if confirm "Run a pacman upgrade first?"; then
         log_info "Running pacman -Syu..."
         if sudo pacman -Syu --noconfirm; then
             log_success "System updated."
@@ -418,10 +460,8 @@ phase_resolve_dependencies() {
     fi
 
     echo -e "  Missing packages: ${YELLOW}${MISSING_PKGS[*]}${NC}" >&2
-    local choice pkg
-    read -rp "  Install them now? [Y/n]: " choice
-    choice=${choice:-Y}
-    if [[ ! "$choice" =~ ^[Yy]$ ]]; then
+    local pkg
+    if ! confirm "Install them now?"; then
         log_warn "Skipped package installs. Some configs may not work."
         return
     fi
@@ -438,131 +478,115 @@ phase_resolve_dependencies() {
     done
 }
 
-phase_execute_backup() {
-    log_step "Backing Up Your Old Configs"
-    if $DRY_RUN; then log_info "Dry Run: Not touching your files."; return; fi
+# Noctara Walls isn't in any repo, so install the release file from GitHub.
+# To update: change the version and checksum (sha256sum of the new file).
+readonly WALLS_VERSION="1.1.0"
+readonly WALLS_SHA256="64582cbfafb053934934e6e6f713dca48ea522a1c4a749a9cf2b4444bd7a21f1"
 
-    local to_backup=() mod
-    while IFS= read -r mod; do
-        if [ -z "$mod" ]; then continue; fi
-        if [ -e "$HOME/.config/$mod" ]; then to_backup+=("$mod"); fi
-    done < <(get_deployable_modules)
+phase_install_noctara_walls() {
+    log_step "Installing Noctara Walls"
+    local file="noctara-walls-${WALLS_VERSION}-1-x86_64.pkg.tar.zst"
+    local url="https://github.com/deadduck-09/noctara-walls/releases/download/v${WALLS_VERSION}/${file}"
 
-    local backup_local=false backup_pics=false
-    if [ -d "local" ] && [ -e "$HOME/.local" ]; then backup_local=true; fi
-    if [ -d "Pictures" ] && [ -e "$HOME/Pictures" ]; then backup_pics=true; fi
-
-    if [ ${#to_backup[@]} -eq 0 ] && ! $backup_local && ! $backup_pics; then
-        log_info "Nothing to back up."
-        return
+    if [ "$(pacman -Q noctara-walls 2>/dev/null)" = "noctara-walls ${WALLS_VERSION}-1" ]; then
+        log_success "Noctara Walls ${WALLS_VERSION} is already installed."
+        ALREADY_PRESENT_PACKAGES+=("noctara-walls")
+        return 0
+    fi
+    if $DRY_RUN; then log_info "Dry Run: Would install ${file}"; return 0; fi
+    if ! $HAS_INTERNET; then log_warn "Offline. Skipping Noctara Walls."; return 0; fi
+    if [ "$(uname -m)" != "x86_64" ]; then
+        log_warn "Noctara Walls is only built for x86_64. Skipping."
+        return 0
     fi
 
-    mkdir -p "$BACKUP_DIR/.config" 2>>"$LOG_FILE" || { log_fail "Can't create backup dir."; exit 1; }
-
-    for mod in "${to_backup[@]}"; do
-        if cp -a "$HOME/.config/$mod" "$BACKUP_DIR/.config/" 2>>"$LOG_FILE"; then
-            log_success "Backed up ~/.config/$mod"
-        else
-            log_fail "Failed to back up ~/.config/$mod"
-        fi
-    done
-    if $backup_local; then
-        if cp -a "$HOME/.local" "$BACKUP_DIR/.local" 2>>"$LOG_FILE"; then
-            log_success "Backed up ~/.local"
-        else
-            log_fail "Failed to back up ~/.local"
-        fi
+    local tmp
+    tmp=$(mktemp -d)
+    if curl -fL --retry 3 -o "$tmp/$file" "$url" 2>>"$LOG_FILE" \
+       && echo "${WALLS_SHA256}  $tmp/$file" | sha256sum -c --status \
+       && sudo pacman -U --needed --noconfirm "$tmp/$file" 2>>"$LOG_FILE"; then
+        log_success "Noctara Walls installed."
+        INSTALLED_PACKAGES+=("noctara-walls")
+    else
+        log_fail "Could not install Noctara Walls. See the log."
+        FAILED_PACKAGES+=("noctara-walls")
     fi
-    if $backup_pics; then
-        if cp -a "$HOME/Pictures" "$BACKUP_DIR/Pictures" 2>>"$LOG_FILE"; then
-            log_success "Backed up ~/Pictures"
-        else
-            log_fail "Failed to back up ~/Pictures"
-        fi
-    fi
+    rm -rf "$tmp"
 }
 
 phase_deploy_configs() {
     local interactive=$1
     log_step "Deploying The Rice 🍚"
 
-    if ! $DRY_RUN; then mkdir -p "$HOME/.config" 2>>"$LOG_FILE"; fi
-
-    local mod choice action tmp_dest final_dest
+    local mod dir
     while IFS= read -r mod; do
         if [ -z "$mod" ]; then continue; fi
-
-        action=true
-        if $interactive; then
-            read -rp "  Install configs for [${mod}]? [Y/n]: " choice
-            choice=${choice:-Y}
-            if [[ ! "$choice" =~ ^[Yy]$ ]]; then action=false; fi
-        fi
-
-        if ! $action; then
+        if $interactive && ! confirm "Install configs for [${mod}]?"; then
             log_warn "Skipped: $mod"
             SKIPPED_CONFIGS+=("$mod")
             continue
         fi
-
         if $DRY_RUN; then
             log_info "Dry Run: Would install: $mod"
             INSTALLED_CONFIGS+=("$mod")
-            continue
-        fi
-
-        tmp_dest="$HOME/.config/.$mod.tmp.$TIMESTAMP"
-        final_dest="$HOME/.config/$mod"
-        rm -rf "$tmp_dest"
-        if cp -r "configs/$mod" "$tmp_dest" 2>>"$LOG_FILE" \
-           && { [ ! -e "$final_dest" ] || rm -rf "$final_dest" 2>>"$LOG_FILE"; } \
-           && mv "$tmp_dest" "$final_dest" 2>>"$LOG_FILE"; then
+        elif deploy_tree "configs/$mod" "$HOME/.config/$mod"; then
             log_success "Riced out: $mod"
             INSTALLED_CONFIGS+=("$mod")
         else
             log_fail "Failed to install config: $mod"
             FAILED_CONFIGS+=("$mod")
-            rm -rf "$tmp_dest"
         fi
     done < <(get_deployable_modules)
 
-    if [ -d "local" ]; then
+    for dir in local:.local Pictures:Pictures; do
+        local src="${dir%:*}" dest="$HOME/${dir#*:}"
+        if [ ! -d "$src" ]; then continue; fi
         if $DRY_RUN; then
-            log_info "Dry Run: Would copy local/ -> ~/.local/"
+            log_info "Dry Run: Would copy $src/ -> $dest/"
+        elif deploy_tree "$src" "$dest"; then
+            log_success "Copied $src/ -> $dest/"
         else
-            mkdir -p "$HOME/.local"
-            if cp -a local/. "$HOME/.local/" 2>>"$LOG_FILE"; then
-                log_success "Copied local/ -> ~/.local/"
-            else
-                log_fail "Failed to copy local/"
-            fi
+            log_fail "Failed to copy some files from $src/"
         fi
-    fi
+    done
+}
 
-    if [ -d "Pictures" ]; then
-        if $DRY_RUN; then
-            log_info "Dry Run: Would copy Pictures/ -> ~/Pictures/"
-        else
-            mkdir -p "$HOME/Pictures"
-            if cp -a Pictures/. "$HOME/Pictures/" 2>>"$LOG_FILE"; then
-                log_success "Copied Pictures/ -> ~/Pictures/"
-            else
-                log_fail "Failed to copy Pictures/"
-            fi
-        fi
+# Sprites for poke-pick are downloaded, not stored in the repo. Never fatal.
+install_pokemon_gifs() {
+    local dir="$HOME/.local/share/poke-gifs"
+    local base="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated"
+
+    if ! pacman -Q python-pillow &>/dev/null; then
+        install_pkg python-pillow || log_warn "Install python-pillow manually."
     fi
+    if ! $HAS_INTERNET; then log_warn "Offline. Skipping Pokemon GIFs."; return 0; fi
+
+    mkdir -p "$dir"
+    log_info "Downloading Pokemon GIFs (about 30 MB)..."
+    if curl -fsSL --parallel --retry 3 --remove-on-error \
+        "$base/[1-649].gif" -o "$dir/#1.gif" 2>>"$LOG_FILE"; then
+        log_success "Pokemon GIFs installed."
+    else
+        log_warn "Some GIFs failed to download. Re-run the installer to retry."
+    fi
+    rm -f "$HOME/.cache/poke-gif-hues.json"   # make poke-pick rescan
 }
 
 phase_install_shell_config() {
     log_step "Terminal Makeover Time"
 
-    echo -e "  ${BOLD}Pick your shell:${NC}"
-    echo -e "  ${GREEN}[1]${NC} Zsh + Powerlevel10k"
-    echo -e "  ${GREEN}[2]${NC} Fish + Starship"
-    echo -e "  ${YELLOW}[3]${NC} Leave my shell alone"
-    echo -e "───────────────────────────────────────────────────────────────────"
     local shell_choice
-    read -rp "Selection [1-3]: " shell_choice
+    if $AUTO; then
+        # Fish by default. Override: NOCTARA_SHELL=1 (Zsh) or 3 (keep yours)
+        shell_choice="${NOCTARA_SHELL:-2}"
+    else
+        echo -e "  ${BOLD}Pick your shell:${NC}"
+        echo -e "  ${GREEN}[1]${NC} Zsh + Powerlevel10k"
+        echo -e "  ${GREEN}[2]${NC} Fish + Starship"
+        echo -e "  ${YELLOW}[3]${NC} Leave my shell alone"
+        echo -e "───────────────────────────────────────────────────────────────────"
+        read -rp "Selection [1-3]: " shell_choice
+    fi
 
     if [[ "$shell_choice" == "3" ]]; then
         log_info "Keeping your shell as is."
@@ -610,8 +634,7 @@ phase_install_shell_config() {
         local f
         for f in ".zshrc" ".p10k.zsh"; do
             if [ -f "home/$f" ]; then
-                if [ -f "$HOME/$f" ]; then mv "$HOME/$f" "$HOME/$f.backup"; fi
-                cp -f "home/$f" "$HOME/$f"
+                deploy_file "home/$f" "$HOME/$f"
                 log_success "Applied: ~/$f"
             fi
         done
@@ -628,18 +651,14 @@ phase_install_shell_config() {
         done
 
         if [ -d "configs/fish" ]; then
-            if [ -e "$HOME/.config/fish" ] && [ ! -d "$BACKUP_DIR/.config/fish" ]; then
-                mkdir -p "$BACKUP_DIR/.config"
-                cp -a "$HOME/.config/fish" "$BACKUP_DIR/.config/" 2>>"$LOG_FILE" || true
-            fi
-            rm -rf "$HOME/.config/fish"
-            cp -r configs/fish "$HOME/.config/" 2>>"$LOG_FILE"
+            deploy_tree configs/fish "$HOME/.config/fish"
             log_success "Fish config installed."
         fi
         if [ -f "configs/starship.toml" ]; then
-            cp -f configs/starship.toml "$HOME/.config/starship.toml" 2>>"$LOG_FILE"
+            deploy_file configs/starship.toml "$HOME/.config/starship.toml"
             log_success "Starship config installed."
         fi
+        install_pokemon_gifs
 
         target_shell=$(command -v fish 2>/dev/null || echo "/usr/bin/fish")
         log_info "Changing default shell to Fish..."
@@ -729,6 +748,13 @@ execute_restore_operation() {
             cp -a "$target_dir/Pictures/." "$HOME/Pictures/" 2>>"$LOG_FILE"
             log_success "Restored ~/Pictures items."
         fi
+        local f
+        for f in ".zshrc" ".p10k.zsh"; do
+            if [ -e "$target_dir/$f" ]; then
+                cp -a --remove-destination "$target_dir/$f" "$HOME/$f"
+                log_success "Restored ~/$f"
+            fi
+        done
         log_success "Rollback finished."
     else
         log_info "Cancelled."
@@ -741,12 +767,14 @@ execute_restore_operation() {
 
 run_orchestrated_installer() {
     local interactive=$1
+    if $interactive; then AUTO=false; else AUTO=true; fi
+    if $AUTO && ! $DRY_RUN; then keep_sudo_alive; fi
     phase_validate_env
     phase_build_noctalia
     phase_system_refresh
     phase_inspect_dependencies
     phase_resolve_dependencies
-    phase_execute_backup
+    phase_install_noctara_walls
     phase_deploy_configs "$interactive"
     phase_install_shell_config
     phase_signal_environments
