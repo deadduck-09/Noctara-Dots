@@ -105,7 +105,7 @@ HAS_INTERNET=true
 # ==============================================================================
 
 mkdir -p "$LOG_DIR"
-echo "=== Noctara Installer woke up at $(date) ===" > "$LOG_FILE"
+echo "=== Noctara Installer woke up at $(date) ===" >> "$LOG_FILE"
 
 log_to_file() {
     echo "[$(date +'%Y-%m-%d %H:%M:%S')] [$1] $2" >> "$LOG_FILE"
@@ -138,7 +138,7 @@ trap 'exit 130' SIGINT SIGTERM
 # ==============================================================================
 
 print_banner() {
-    clear
+    clear 2>/dev/null || true
     echo -e "${PURPLE}"
     echo '███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██████╗  █████╗ '
     echo '████╗  ██║██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔══██╗'
@@ -185,8 +185,14 @@ log_warn()    { echo -e "  ${YELLOW}⚠${NC} $1" >&2; log_to_file "WARN" "$1"; }
 # ==============================================================================
 
 verify_environment() {
+    # Works from any folder: always run from where this script lives.
+    cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+    if [ "$(id -u)" -eq 0 ]; then
+        log_fail "Run as your normal user, without sudo. It will ask for the password itself."
+        exit 1
+    fi
     if [ ! -d "configs" ]; then
-        log_fail "Run this script from inside the git repository (no configs/ here)."
+        log_fail "Put this script inside the git repository (no configs/ here)."
         exit 1
     fi
     if [ ! -f /etc/arch-release ]; then
@@ -196,14 +202,13 @@ verify_environment() {
 }
 
 probe_network() {
-    if { true > "/dev/tcp/1.1.1.1/53"; } &>/dev/null || \
-       { true > "/dev/tcp/8.8.8.8/53"; } &>/dev/null; then
-        HAS_INTERNET=true
-        log_to_file "NETWORK" "Online"
-    else
-        HAS_INTERNET=false
-        log_to_file "NETWORK" "Offline"
-    fi
+    # Test over HTTPS (what downloads use); some networks block direct DNS.
+    local url
+    HAS_INTERNET=false
+    for url in https://archlinux.org https://github.com; do
+        if curl -sI --max-time 10 -o /dev/null "$url"; then HAS_INTERNET=true; break; fi
+    done
+    log_to_file "NETWORK" "Online=$HAS_INTERNET"
 }
 
 # Every directory under configs/, preferred ones first.
@@ -384,12 +389,12 @@ phase_build_noctalia() {
     log_warn "Noctalia shell is missing."
     if $DRY_RUN; then log_info "Dry Run: Skipping the Noctalia build."; return; fi
     if ! $HAS_INTERNET; then
-        log_fail "No internet, can't build Noctalia. Aborting."
-        exit 1
+        log_fail "No internet, can't build Noctalia."
+        FAILED_PACKAGES+=("noctalia-git"); return 0
     fi
     if ! ensure_aur_helper; then
-        log_fail "No AUR helper available. Aborting."
-        exit 1
+        log_fail "No AUR helper available."
+        FAILED_PACKAGES+=("noctalia-git"); return 0
     fi
 
     log_info "Asking $AUR_HELPER for noctalia-git..."
@@ -398,30 +403,29 @@ phase_build_noctalia() {
         INSTALLED_PACKAGES+=("noctalia-git")
     else
         log_fail "Noctalia install failed."
-        exit 1
+        FAILED_PACKAGES+=("noctalia-git")
     fi
 }
 
 phase_system_refresh() {
     log_step "Updating Your System"
     if $DRY_RUN; then log_info "Dry Run: Skipping system updates."; return; fi
-    if ! $HAS_INTERNET; then
-        log_warn "Offline. Skipping pacman update."
-        return
-    fi
+    if ! $HAS_INTERNET; then log_warn "Offline. Skipping pacman update."; return; fi
+    if ! confirm "Run a pacman upgrade first?"; then log_info "Skipping system update."; return; fi
 
-    if confirm "Run a pacman upgrade first?"; then
-        log_info "Running pacman -Syu..."
-        if sudo pacman -Syu; then
-            log_success "System updated."
-        else
-            # Not fatal: --noconfirm answers "no" to conflict prompts, which
-            # makes -Syu fail on perfectly fixable things.
-            log_warn "pacman -Syu failed (see output above). Continuing without a full upgrade."
-            log_warn "Fix it manually afterwards: sudo pacman -Syu"
-        fi
+    local flags=()
+    if $AUTO; then flags=(--noconfirm); fi
+
+    # A stale keyring is a common reason for the first update to fail.
+    sudo pacman -Sy --needed --noconfirm archlinux-keyring 2>&1 | tee -a "$LOG_FILE" \
+        || log_warn "Keyring refresh failed."
+
+    if sudo pacman -Su "${flags[@]}" 2>&1 | tee -a "$LOG_FILE"; then
+        log_success "System updated."
     else
-        log_info "Skipping system update."
+        log_warn "System update failed. Later installs may fail too."
+        log_warn "Fix it with: sudo pacman -Syu"
+        FAILED_PACKAGES+=("system-update")
     fi
 }
 
@@ -572,6 +576,22 @@ install_pokemon_gifs() {
     rm -f "$HOME/.cache/poke-gif-hues.json"   # make poke-pick rescan
 }
 
+set_login_shell() {
+    local shell=$1 user
+    user=$(id -un)
+    if ! grep -qxF "$shell" /etc/shells; then
+        echo "$shell" | sudo tee -a /etc/shells >/dev/null || true
+    fi
+    sudo chsh -s "$shell" "$user" </dev/null >>"$LOG_FILE" 2>&1 \
+        || sudo usermod -s "$shell" "$user" >>"$LOG_FILE" 2>&1 || true
+    if [ "$(getent passwd "$user" | cut -d: -f7)" = "$shell" ]; then
+        log_success "Login shell is now $shell"
+    else
+        log_fail "Could not change the shell. Run: chsh -s $shell"
+        FAILED_PACKAGES+=("shell-change")
+    fi
+}
+
 phase_install_shell_config() {
     log_step "Terminal Makeover Time"
 
@@ -641,7 +661,7 @@ phase_install_shell_config() {
 
         target_shell=$(command -v zsh 2>/dev/null || echo "/usr/bin/zsh")
         log_info "Changing default shell to Zsh..."
-        sudo chsh -s "$target_shell" "$USER" </dev/null >>"$LOG_FILE" 2>&1 || log_warn "chsh failed. Run: chsh -s $target_shell"
+        set_login_shell "$target_shell"
 
     elif [[ "$shell_choice" == "2" ]]; then
         for dep in fish starship; do
@@ -662,7 +682,7 @@ phase_install_shell_config() {
 
         target_shell=$(command -v fish 2>/dev/null || echo "/usr/bin/fish")
         log_info "Changing default shell to Fish..."
-        sudo chsh -s "$target_shell" "$USER" </dev/null >>"$LOG_FILE" 2>&1 || log_warn "chsh failed. Run: chsh -s $target_shell"
+        set_login_shell "$target_shell"
     else
         log_fail "That wasn't one of the options."
         exit 1
@@ -686,6 +706,7 @@ phase_signal_environments() {
 phase_compile_summary() {
     log_step "How'd We Do?"
     local elapsed=$(( $(date +%s) - START_TIME ))
+    local IFS=' '
 
     echo -e "  ${BOLD}✓ Installed:${NC}          ${GREEN}${INSTALLED_PACKAGES[*]:-Nothing}${NC}"
     echo -e "  ${BOLD}✓ Already had:${NC}        ${CYAN}${ALREADY_PRESENT_PACKAGES[*]:-Nothing}${NC}"
@@ -768,7 +789,7 @@ execute_restore_operation() {
 run_orchestrated_installer() {
     local interactive=$1
     if $interactive; then AUTO=false; else AUTO=true; fi
-    if $AUTO && ! $DRY_RUN; then keep_sudo_alive; fi
+    if ! $DRY_RUN; then keep_sudo_alive; fi
     phase_validate_env
     phase_system_refresh
     phase_build_noctalia
@@ -781,7 +802,7 @@ run_orchestrated_installer() {
     phase_compile_summary
 
     echo -e "\n${GREEN}═══════════════════════════════════════════════════════════════════${NC}"
-    echo -e "${GREEN}${BOLD}                    All Done! The Rice is Served.                    ${NC}"
+    echo -e "${GREEN}${BOLD}                    Finished. Check the summary above.               ${NC}"
     echo -e "${GREEN}          Log out and log back in to see the magic happen.          ${NC}"
     echo -e "${GREEN}                      Enjoy Noctara-Dots 🌿                         ${NC}"
     echo -e "${GREEN}═══════════════════════════════════════════════════════════════════${NC}\n"
@@ -791,6 +812,13 @@ main() {
     verify_environment
     probe_network
     print_banner
+
+    # Default: full install, no questions. "--menu" shows the other options.
+    if [ "${1:-}" != "--menu" ]; then
+        DRY_RUN=false
+        run_orchestrated_installer false
+        return
+    fi
 
     echo -e "  ${BOLD}What are we doing today?${NC}"
     echo -e "  ${GREEN}[1]${NC} Full Auto-Install"
@@ -816,4 +844,4 @@ main() {
     esac
 }
 
-main
+main "$@"
