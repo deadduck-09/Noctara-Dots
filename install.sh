@@ -518,6 +518,38 @@ phase_install_noctara_walls() {
     rm -rf "$tmp"
 }
 
+# Copies the Noctalia settings and queues a one-time plugin download for first login.
+setup_noctalia() {
+    if [ ! -f noctalia-settings.toml ]; then log_warn "noctalia-settings.toml missing, skipping."; return 0; fi
+    if $DRY_RUN; then log_info "Dry Run: Would apply Noctalia settings and plugins."; return 0; fi
+
+    local tmp hook="$HOME/.config/noctalia/zz-first-run.toml" run="$HOME/.local/bin/noctara-first-run"
+    tmp=$(mktemp -d)
+    sed "s|/home/gigi/|$HOME/|g" noctalia-settings.toml > "$tmp/settings.toml"
+    cat > "$tmp/first-run" <<'EOF'
+#!/usr/bin/env bash
+# Runs after Noctalia starts; removes its own hook once every plugin is enabled.
+log="$HOME/.cache/noctara-dots/first-run.log"
+failed=0
+while read -r id; do
+    noctalia msg plugins enable "$id" >>"$log" 2>&1 || { echo "FAILED: $id" >>"$log"; failed=1; }
+done < <(sed -n '/^\[plugins\]/,/^ *]/p' "$HOME/.local/state/noctalia/settings.toml" | grep -oE '"[^"]+/[^"]+"' | tr -d '"')
+noctalia msg config-reload >>"$log" 2>&1
+[ "$failed" -eq 0 ] && rm -f "$HOME/.config/noctalia/zz-first-run.toml"
+EOF
+    chmod +x "$tmp/first-run"
+    printf '[hooks]\nstarted = "%s"\n' "$run" > "$tmp/hook.toml"
+
+    if deploy_file "$tmp/settings.toml" "$HOME/.local/state/noctalia/settings.toml" \
+        && deploy_file "$tmp/first-run" "$run" && deploy_file "$tmp/hook.toml" "$hook"; then
+        log_success "Noctalia settings applied. Plugins download on next login."
+    else
+        log_fail "Could not apply Noctalia settings."
+        FAILED_CONFIGS+=("noctalia-settings")
+    fi
+    rm -rf "$tmp"
+}
+
 phase_deploy_configs() {
     local interactive=$1
     log_step "Deploying The Rice 🍚"
@@ -553,6 +585,7 @@ phase_deploy_configs() {
             log_fail "Failed to copy some files from $src/"
         fi
     done
+    setup_noctalia
 }
 
 # Sprites for poke-pick are downloaded, not stored in the repo. Never fatal.
