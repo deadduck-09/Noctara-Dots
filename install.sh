@@ -255,7 +255,7 @@ get_deployable_modules() {
 confirm() {
     if $AUTO; then return 0; fi
     local reply
-    read -rp "  $1 [Y/n]: " reply
+    read -rp "  $1 [Y/n]: " reply </dev/tty
     [[ "${reply:-Y}" =~ ^[Yy]$ ]]
 }
 
@@ -412,7 +412,7 @@ phase_system_refresh() {
 
     if confirm "Run a pacman upgrade first?"; then
         log_info "Running pacman -Syu..."
-        if sudo pacman -Syu --noconfirm; then
+        if sudo pacman -Syu; then
             log_success "System updated."
         else
             # Not fatal: --noconfirm answers "no" to conflict prompts, which
@@ -770,8 +770,8 @@ run_orchestrated_installer() {
     if $interactive; then AUTO=false; else AUTO=true; fi
     if $AUTO && ! $DRY_RUN; then keep_sudo_alive; fi
     phase_validate_env
-    phase_build_noctalia
     phase_system_refresh
+    phase_build_noctalia
     phase_inspect_dependencies
     phase_resolve_dependencies
     phase_install_noctara_walls
