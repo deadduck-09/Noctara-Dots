@@ -6,10 +6,18 @@ return {
     local lualine = require("lualine")
     local lazy_status = require("lazy.status")
 
-    -- Read colors from the Matugen-generated Kitty theme
+    -- Read colors from the Noctalia/Matugen-generated Kitty theme.
+    -- themes/noctalia.conf is the file Noctalia actually updates; fall back
+    -- to current-theme.conf for older installs.
     local function parse_kitty_theme()
-      local path = vim.fn.expand("~/.config/kitty/current-theme.conf")
-      local file = io.open(path, "r")
+      local file
+      for _, path in ipairs({
+        vim.fn.expand("~/.config/kitty/themes/noctalia.conf"),
+        vim.fn.expand("~/.config/kitty/current-theme.conf"),
+      }) do
+        file = io.open(path, "r")
+        if file then break end
+      end
 
       if not file then
         return {}
@@ -32,12 +40,12 @@ return {
     local function setup_lualine()
       local k = parse_kitty_theme()
 
-      -- Dynamic colors with safe fallbacks
+      -- Dynamic colors with neutral fallbacks (never a hardcoded blue)
       local colors = {
-        bg = k.background or "#011628",
-        fg = k.foreground or "#CBE0F0",
-        inactive_bg = k.color0 or "#112638",
-        inactive_fg = k.color8 or "#5c6370",
+        bg = k.background or "#151316",
+        fg = k.foreground or "#e7e1e5",
+        inactive_bg = k.color0 or "#211f22",
+        inactive_fg = k.color8 or "#968e98",
 
         red = k.color1 or "#FF4A4A",
         green = k.color2 or "#3EFFDC",

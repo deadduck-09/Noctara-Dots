@@ -585,7 +585,36 @@ phase_deploy_configs() {
             log_fail "Failed to copy some files from $src/"
         fi
     done
+
+    setup_mpd
     setup_noctalia
+}
+
+# MPD needs its data directory (database/log/state/sticker) to exist before it
+# starts, and the user service must be enabled or it dies after a reboot.
+setup_mpd() {
+    if [ ! -d "$HOME/.config/mpd" ] || ! command -v mpd &>/dev/null; then
+        return 0
+    fi
+    if $DRY_RUN; then
+        log_info "Dry Run: Would create MPD data dirs and enable mpd.service"
+        return 0
+    fi
+
+    mkdir -p "$HOME/.local/share/mpd/playlists" "$HOME/.config/mpd/playlists"
+
+    if command -v systemctl &>/dev/null; then
+        if systemctl --user enable --now mpd.service >>"$LOG_FILE" 2>&1; then
+            systemctl --user restart mpd.service >>"$LOG_FILE" 2>&1 || true
+            if systemctl --user is-active --quiet mpd.service; then
+                log_success "MPD service enabled and running."
+            else
+                log_warn "mpd.service enabled but not running. Check: journalctl --user -u mpd"
+            fi
+        else
+            log_warn "Could not enable mpd.service. Run: systemctl --user enable --now mpd"
+        fi
+    fi
 }
 
 # Sprites for poke-pick are downloaded, not stored in the repo. Never fatal.
