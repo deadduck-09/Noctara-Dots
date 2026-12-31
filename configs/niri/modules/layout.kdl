@@ -1,0 +1,50 @@
+
+//    ██╗      █████╗ ██╗   ██╗ ██████╗ ██╗   ██╗████████╗███████╗
+//    ██║     ██╔══██╗╚██╗ ██╔╝██╔═══██╗██║   ██║╚══██╔══╝██╔════╝
+//    ██║     ███████║ ╚████╔╝ ██║   ██║██║   ██║   ██║   ███████╗
+//    ██║     ██╔══██║  ╚██╔╝  ██║   ██║██║   ██║   ██║   ╚════██║
+//    ███████╗██║  ██║   ██║   ╚██████╔╝╚██████╔╝   ██║   ███████║
+//    ╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝  ╚═════╝    ╚═╝   ╚══════╝
+//                                                                
+
+layout {
+  gaps 6 // Set gaps around windows in logical pixels.
+  center-focused-column "never"
+  always-center-single-column
+  preset-column-widths {
+    proportion 0.5
+    proportion 0.66667
+    proportion 1.0
+  }
+
+  default-column-width { proportion 0.5; }
+
+  focus-ring {
+    off // Comment this line to enable focus ring.
+    width 4
+  }
+
+  border {
+    // settings are same as focus ring
+    // if borders are enabled, consider disabling the focus ring.
+    on 
+    width 2
+  }
+
+  shadow {
+    on // Comment the line to disable shadows
+    softness 30
+    spread 5
+    offset x=0 y=5
+  }
+
+  // Struts shrink the area occupied by windows, similarly to layer-shell panels.
+  struts {
+    // left 64
+    // right 64
+    // top 64
+    // bottom 64 
+  }
+}
+
+
