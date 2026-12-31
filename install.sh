@@ -528,14 +528,26 @@ setup_noctalia() {
     sed "s|/home/gigi/|$HOME/|g" "$src" > "$tmp/settings.toml"
     cat > "$tmp/first-run" <<'EOF'
 #!/usr/bin/env bash
-# Runs after Noctalia starts; removes its own hook once every plugin is enabled.
+# Runs once after Noctalia starts. Only enables plugins that Noctalia actually
+# knows about and that are still disabled, then removes its own hook even if
+# some optional plugins are missing from the configured sources.
 log="$HOME/.cache/noctara-dots/first-run.log"
+mkdir -p "$(dirname "$log")"
 failed=0
+known="$(noctalia msg plugins list 2>/dev/null || true)"
+
 while read -r id; do
+    line="$(printf '%s\n' "$known" | awk -v id="$id" '$1 == id { print; exit }')"
+    [ -n "$line" ] || continue
+    case "$line" in
+        *" disabled"*) ;;
+        *) continue ;;
+    esac
     noctalia msg plugins enable "$id" >>"$log" 2>&1 || { echo "FAILED: $id" >>"$log"; failed=1; }
 done < <(sed -n '/^\[plugins\]/,/^ *]/p' "$HOME/.local/state/noctalia/settings.toml" | grep -oE '"[^"]+/[^"]+"' | tr -d '"')
-noctalia msg config-reload >>"$log" 2>&1
-[ "$failed" -eq 0 ] && rm -f "$HOME/.config/noctalia/zz-first-run.toml"
+
+noctalia msg config-reload >>"$log" 2>&1 || true
+rm -f "$HOME/.config/noctalia/zz-first-run.toml"
 EOF
     chmod +x "$tmp/first-run"
     printf '[hooks]\nstarted = "%s"\n' "$run" > "$tmp/hook.toml"

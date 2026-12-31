@@ -1,0 +1,28 @@
+id           = "gigi/novel"
+name         = "Novel"
+version      = "1.0.0"
+plugin_api   = 43
+author       = "gigi"
+license      = "MIT"
+icon         = "book"
+description  = "Novel browser and reader panel (Browse, Library, Reader) with multiple sources."
+tags         = ["fun"]
+dependencies = ["python3", "python-curl-cffi", "python-pillow"]
+
+[[setting]]
+key             = "python"
+type            = "string"
+label_key       = "settings.python.label"
+description_key = "settings.python.description"
+default         = "python3"
+
+[[panel]]
+id        = "reader"
+entry     = "panel.luau"
+width     = 860
+height    = "fill"
+placement = "floating"
+dismiss_on_outside_click = false
+capture_keys = [
+  "b", "l", "s", "c", "n", "p", "j", "k", "m", "equal", "minus",
+]

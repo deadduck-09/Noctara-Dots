@@ -1,0 +1,4 @@
+{
+  "settings.python.label": "Python executable",
+  "settings.python.description": "Python used to run the novel backend. Point it at a venv (e.g. /home/you/.venvs/novel/bin/python) where curl_cffi and Pillow are installed."
+}
