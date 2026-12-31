@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: layout-notify.sh toggle|scrolling|dwindle|master
+# Usage: layout-notify.sh toggle|current|scrolling|dwindle|master|stacking [quiet]
 # Changes the layout for ALL workspaces by editing layout.toml.
 
 file="${XDG_CONFIG_HOME:-$HOME/.config}/umbriel/modules/layout.toml"
@@ -12,6 +12,10 @@ if [[ -z $current ]]; then
 fi
 
 target=${1:-toggle}
+if [[ $target == current ]]; then
+    echo "$current"
+    exit 0
+fi
 if [[ $target == toggle ]]; then
     case $current in
         scrolling) target=dwindle ;;
@@ -24,9 +28,10 @@ case $target in
     master)    title="You are a master now";  body="Every workspace now answers to you." ;;
     dwindle)   title="Dwindle mode engaged";  body="Dividing all space with discipline." ;;
     scrolling) title="Back to the scroll";    body="Infinite room, everywhere." ;;
+    stacking)  title="Free to float";         body="Windows go wherever you put them." ;;
     *)         echo "Unknown layout: $target" >&2; exit 1 ;;
 esac
 
 # Saving the file makes Umbriel reload it.
 sed -i "$section s/^mode *=.*/mode = \"$target\"/" "$file"
-notify-send -a Umbriel -t 2000 "$title" "$body"
+[[ $2 == quiet ]] || notify-send -a Umbriel -t 2000 "$title" "$body"

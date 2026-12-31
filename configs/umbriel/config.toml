@@ -1,31 +1,39 @@
-
 #    ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██████╗  █████╗       ██████╗  ██████╗ ████████╗███████╗
 #    ████╗  ██║██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔══██╗      ██╔══██╗██╔═══██╗╚══██╔══╝██╔════╝
 #    ██╔██╗ ██║██║   ██║██║        ██║   ███████║██████╔╝███████║█████╗██║  ██║██║   ██║   ██║   ███████╗
 #    ██║╚██╗██║██║   ██║██║        ██║   ██╔══██║██╔══██╗██╔══██║╚════╝██║  ██║██║   ██║   ██║   ╚════██║
 #    ██║ ╚████║╚██████╔╝╚██████╗   ██║   ██║  ██║██║  ██║██║  ██║      ██████╔╝╚██████╔╝   ██║   ███████║
 #    ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝      ╚═════╝  ╚═════╝    ╚═╝   ╚══════╝
-#                                                                                                        
 
-# This is mostly made by keeping noctalia-shell in mind
-# Settings live in modules/. Keep this file to includes only, because anything set here overrides the modules.
+# Made mostly with noctalia-shell in mind.
+# Settings live in modules/. Keep this file to includes only,
+# because anything set here overrides the modules.
+# The order below is deliberate: later files can override earlier ones.
+
 [include]
 files = [
+  # System
   "modules/input.toml",
   "modules/outputs.toml",
   "modules/env.toml",
   "modules/general.toml",
+
+  # Look and feel
   "modules/layout.toml",
   "modules/appearance.toml",
   "modules/effects.toml",
   "modules/animations.toml",
   "shaders/community/animation/old-tv/effect.toml",
   "shaders/local/fun/effect.toml",
+
+  # Rules and behavior
   "modules/layer-rules.toml",
   "modules/overview.toml",
   "modules/window-rules.toml",
   "modules/scratchpads.toml",
   "modules/keybinds.toml",
+
+  # Overrides (keep last)
   "shaders/community/cursor/pointer-smear/effect.toml",
   "modules/anim_preset.toml",
 ]

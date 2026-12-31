@@ -69,6 +69,8 @@ declare -A BINARY_MAP=(
     ["noctalia"]="noctalia"
     ["rmpc"]="rmpc"
     ["yazi"]="yazi"
+    ["luciole"]="luciole"
+    ["sonora"]="sonora"
 )
 
 declare -A PACKAGE_MAP=(
@@ -81,6 +83,8 @@ declare -A PACKAGE_MAP=(
     ["noctalia"]="noctalia-git"
     ["rmpc"]="rmpc"
     ["yazi"]="yazi"
+    ["luciole"]="luciole"
+    ["sonora"]="sonora-bin"
 )
 
 CURRENT_STEP=0
@@ -600,6 +604,62 @@ phase_deploy_configs() {
 
     setup_mpd
     setup_noctalia
+    setup_icons
+}
+
+# YAMIS is downloaded, not stored in the repo. Re-running the installer updates it.
+readonly YAMIS_REPO="https://github.com/googIyEYES/YAMIS"
+
+download_icons() {
+    local icons="$HOME/.local/share/icons" stamp="$LOG_DIR/yamis.commit" tmp latest
+    if ! $HAS_INTERNET; then log_warn "Offline. Skipping the icon update."; return 0; fi
+
+    latest=$(git ls-remote "$YAMIS_REPO" HEAD 2>>"$LOG_FILE" | cut -f1) || latest=""
+    if [ -z "$latest" ]; then log_warn "Could not check YAMIS. Keeping current icons."; return 0; fi
+    if [ -f "$icons/YAMIS/index.theme" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$latest" ]; then
+        log_success "YAMIS icons are up to date."
+        return 0
+    fi
+
+    tmp=$(mktemp -d)
+    # Unpack aside first, so a broken download never removes working icons.
+    if curl -fsSL --retry 3 -o "$tmp/yamis.tar.gz" "$YAMIS_REPO/raw/$latest/monochrome-icon-theme.tar.gz" 2>>"$LOG_FILE" \
+        && tar -xzf "$tmp/yamis.tar.gz" -C "$tmp" 2>>"$LOG_FILE" \
+        && [ -f "$tmp/YAMIS/index.theme" ] \
+        && mkdir -p "$icons" \
+        && rm -rf "$icons/YAMIS" \
+        && mv "$tmp/YAMIS" "$icons/YAMIS"; then
+        echo "$latest" > "$stamp"
+        log_success "YAMIS icons installed/updated."
+    else
+        log_fail "Could not update YAMIS. See the log."
+    fi
+    rm -rf "$tmp"
+}
+
+# Downloads the icons if needed, then activates them. Never fatal.
+setup_icons() {
+    local theme="YAMIS"
+    local dir="$HOME/.local/share/icons/$theme"
+    if $DRY_RUN; then log_info "Dry Run: Would download and set the $theme icons"; return 0; fi
+    download_icons
+
+    if [ ! -f "$dir/index.theme" ]; then
+        log_warn "$dir/index.theme missing, icon theme not applied."
+        FAILED_CONFIGS+=("icon-theme")
+        return 0
+    fi
+
+    if command -v gtk-update-icon-cache &>/dev/null; then
+        gtk-update-icon-cache -qtf "$dir" >>"$LOG_FILE" 2>&1 || true
+    fi
+
+    if command -v gsettings &>/dev/null \
+        && gsettings set org.gnome.desktop.interface icon-theme "$theme" >>"$LOG_FILE" 2>&1; then
+        log_success "Icon theme set to $theme."
+    else
+        log_warn "Could not set icons. After login run: gsettings set org.gnome.desktop.interface icon-theme $theme"
+    fi
 }
 
 # MPD needs its data directory (database/log/state/sticker) to exist before it

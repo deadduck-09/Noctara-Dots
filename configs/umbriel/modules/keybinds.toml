@@ -13,7 +13,6 @@
 # "Mod+Space" = "unbind"
 
 "Mod+Shift+Slash" = "cheatsheet-toggle"
-"Mod+F5" = "spawn kitty noctara-help --interactive"
 
 # ---------- Noctalia ----------
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
@@ -87,8 +86,7 @@
 "Ctrl+Mod+End" = "column-move-to-last"
 
 # ---------- Layout switching ----------
-"Ctrl+Mod+T" = { action = "column-toggle-tabbed", repeat = false }
-"Ctrl+Mod+L" = { action = "spawn bash ~/.config/umbriel/bin/layout-notify.sh toggle", repeat = false }
+"Ctrl+Mod+L" = "spawn noctalia msg panel-toggle me/layout-picker:picker"
 "Ctrl+Alt+T" = "layout-toggle-split"     # Requires dwindle
 
 # ---------- Monitors ----------

@@ -1,54 +1,62 @@
-
 #    ██╗    ██╗██╗███╗   ██╗██████╗  ██████╗ ██╗    ██╗      ██████╗ ██╗   ██╗██╗     ███████╗███████╗
 #    ██║    ██║██║████╗  ██║██╔══██╗██╔═══██╗██║    ██║      ██╔══██╗██║   ██║██║     ██╔════╝██╔════╝
 #    ██║ █╗ ██║██║██╔██╗ ██║██║  ██║██║   ██║██║ █╗ ██║█████╗██████╔╝██║   ██║██║     █████╗  ███████╗
 #    ██║███╗██║██║██║╚██╗██║██║  ██║██║   ██║██║███╗██║╚════╝██╔══██╗██║   ██║██║     ██╔══╝  ╚════██║
 #    ╚███╔███╔╝██║██║ ╚████║██████╔╝╚██████╔╝╚███╔███╔╝      ██║  ██║╚██████╔╝███████╗███████╗███████║
 #     ╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝╚═════╝  ╚═════╝  ╚══╝╚══╝       ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝╚══════╝
-#                                                                                                     
+
 # Rules combine in order, with later values overriding earlier ones.
 
-# Blur windows over the cached wallpaper blur. Set blur_optimized = false to include overlapping windows behind them
-[[window_rule]]
-blur = true
-blur_optimized = false   
-opacity = 0.975          
+# ── Global defaults ──────────────────────────────────
 
-#helium-browser uses xray blur and does not open maximized.
+# Live blur, so overlapping windows behind show through.
+# Set blur_optimized = true to blur only the cached wallpaper.
 [[window_rule]]
-match.app_id = "^helium-browser$"
-blur = true
-blur_optimized = true
+blur           = true
+blur_optimized = false
+opacity        = 0.975
+
+# ── Applications ─────────────────────────────────────
+
+# Helium uses xray (wallpaper-only) blur and opens maximized.
+[[window_rule]]
+match.app_id     = "^helium-browser$"
+blur             = true
+blur_optimized   = true
 default_maximize = true
 
-[[window_rule]]
-match.app_id = "^dev.noctalia.Noctalia$"
-default_floating = true
-default_floating_size_px = { width = 850, height = 700 }  
+# ── Noctalia windows ─────────────────────────────────
 
 [[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielSharePicker$"
-default_floating = true
+match.app_id             = "^dev.noctalia.Noctalia$"
+default_floating         = true
+default_floating_size_px = { width = 850, height = 700 }
+
+[[window_rule]]
+match.app_id             = "^dev.noctalia.UmbrielSharePicker$"
+default_floating         = true
 default_floating_size_px = { width = 800, height = 600 }
 
 [[window_rule]]
-match.app_id = "^dev.noctalia.UmbrielShortcuts$"
-default_floating = true
+match.app_id             = "^dev.noctalia.UmbrielShortcuts$"
+default_floating         = true
 default_floating_size_px = { width = 940, height = 640 }
 
-# Firefox Picture-in-Picture rule.
+# ── Popups and overlays ──────────────────────────────
+
+# Firefox Picture-in-Picture.
 [[window_rule]]
-match.title = "^(Picture-in-Picture|Picture in picture)$"
+match.title      = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
-# Uncomment both to keep focus on your current window when Picture-in-Picture opens or requests activation.
-# default_focused = false
+# Uncomment both to keep focus on your current window when PiP opens or requests activation.
+# default_focused   = false
 # focus_on_activate = false
 
+# Notification toasts.
 [[window_rule]]
-match.title = "^notificationtoasts_.+_desktop"
+match.title      = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
-default_focused = false
-default_pinned = true
-
+default_focused  = false
+default_pinned   = true

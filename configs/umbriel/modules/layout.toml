@@ -1,49 +1,77 @@
-
 #    ██╗      █████╗ ██╗   ██╗ ██████╗ ██╗   ██╗████████╗███████╗
 #    ██║     ██╔══██╗╚██╗ ██╔╝██╔═══██╗██║   ██║╚══██╔══╝██╔════╝
 #    ██║     ███████║ ╚████╔╝ ██║   ██║██║   ██║   ██║   ███████╗
 #    ██║     ██╔══██║  ╚██╔╝  ██║   ██║██║   ██║   ██║   ╚════██║
 #    ███████╗██║  ██║   ██║   ╚██████╔╝╚██████╔╝   ██║   ███████║
 #    ╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝  ╚═════╝    ╚═╝   ╚══════╝
-#                                                                
 
+# ─── Picker cards ──────────────────────────────────────────────
+# Show a card: start the line with #@    Hide it: start with #
+
+#@ Scrolling   | A row that moves along  | mode=scrolling scrolling.default_extent_fraction=0.5 gap=5
+#@ Dwindle     | Splits repeatedly       | mode=dwindle gap=5
+#@ Master      | Main on the left        | mode=master position=left master.default_width_fraction=0.5 gap=5
+#@ Center Tile | Main between stacks     | mode=master position=center master.default_width_fraction=0.5 gap=5
+#@ Tabs        | Tabbed focused area     | mode=master position=left master.default_width_fraction=0.5 gap=5 tabs=true
+#@ Stacking    | Floating windows        | mode=stacking
+
+# Extras (hidden)
+#  Gaming      | No gaps, big main       | mode=master position=left master.default_width_fraction=0.75 gap=0
+#  Study       | Book large, notes aside | mode=master position=right master.default_width_fraction=0.65 gap=8
+#  Focus       | One window per screen   | mode=scrolling scrolling.default_extent_fraction=1.0 gap=5
+#  Mirrored    | Main on the right       | mode=master position=right master.default_width_fraction=0.5 gap=5
+
+
+# ─── General ───────────────────────────────────────────────────
 [layout]
 mode = "scrolling"
-gap = 5                              
+gap = 5
 extent_presets = [0.5, 0.66667, 1.0]
 client_maximize = "column"
 
-[layout.struts]                      
+[layout.struts]
 left = 0
 right = 0
 top = 0
 bottom = 0
 
-[layout.stacking]
-# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
-# What each drop zone does with a window dropped on it: "region" puts it in the zone's
-# half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
-# The keys are the region names window-set-region uses.
-# [layout.stacking.drop_zone_actions]
-# top = "maximize"
 
+# ─── Scrolling ─────────────────────────────────────────────────
 [layout.scrolling]
-default_extent_fraction = 0.5        # niri: default-column-width 0.5
+# 0.5 matches niri's default-column-width
+default_extent_fraction = 0.5
 center_underfull_strip = true        # niri: always-center-single-column
 center_focused = "never"             # niri: center-focused-column "never"
 center_on_overview_select = false
 scroll_step = 60
 
+
+# ─── Dwindle ───────────────────────────────────────────────────
 [layout.dwindle]
 preserve_split = false
 new_toward_cursor = false
 
+
+# ─── Master ────────────────────────────────────────────────────
 [layout.master]
 position = "left"
 default_width_fraction = 0.5
 new_on_top = true
 new_becomes_master = true
 
+
+# ─── Stacking ──────────────────────────────────────────────────
+[layout.stacking]
+# Disable the edge and corner drop zones used when dragging:
+# drop_zones = false
+
+# What a zone does with a dropped window: "region" (half or quarter),
+# "maximize", or "none". Keys are window-set-region names.
+# [layout.stacking.drop_zone_actions]
+# top = "maximize"
+
+
+# ─── Tabs ──────────────────────────────────────────────────────
 [layout.tabs]
 default_display = "normal"
 new_tab_position = "end"
@@ -53,11 +81,11 @@ middle_click_closes = true
 
 [appearance.tab_bar]
 position = "top"
-attach = "none"          # "joined" meets the window, "framed" shares its border
+attach = "none"                      # "joined" meets the window, "framed" shares its border
 height = 24
 padding = 8
 tab_gap = 2
-gap = -1                 # space between bar and window; -1 follows layout.gap
+gap = -1                             # bar to window space; -1 follows layout.gap
 corner_radius = -1
 title_format = "{title}"
 title_align = "center"
@@ -66,4 +94,3 @@ hide_when_single = false
 max_tabs = 0
 overflow = "scroll"
 font = "sans 10"
-

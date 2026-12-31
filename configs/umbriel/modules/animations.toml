@@ -1,55 +1,57 @@
-
 #     █████╗ ███╗   ██╗██╗███╗   ███╗ █████╗ ████████╗██╗ ██████╗ ███╗   ██╗███████╗
 #    ██╔══██╗████╗  ██║██║████╗ ████║██╔══██╗╚══██╔══╝██║██╔═══██╗████╗  ██║██╔════╝
 #    ███████║██╔██╗ ██║██║██╔████╔██║███████║   ██║   ██║██║   ██║██╔██╗ ██║███████╗
 #    ██╔══██║██║╚██╗██║██║██║╚██╔╝██║██╔══██║   ██║   ██║██║   ██║██║╚██╗██║╚════██║
 #    ██║  ██║██║ ╚████║██║██║ ╚═╝ ██║██║  ██║   ██║   ██║╚██████╔╝██║ ╚████║███████║
 #    ╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝
-#                                                                                   
 
 [animation]
 enabled = true
 
-[animation.windows_in]       
+# ── Windows ──────────────────────────────────────────
+
+[animation.windows_in]
 duration_ms = 220
-curve = "0.05,0.9,0.1,1.0"
-style = "popin"
-scale = 0.8
+curve       = "0.05,0.9,0.1,1.0"
+style       = "popin"
+scale       = 0.8
 
-[animation.windows_out]      
+[animation.windows_out]
 duration_ms = 170
-curve = "0.05,0.9,0.1,1.0"
-style = "popin"
-scale = 0.8
+curve       = "0.05,0.9,0.1,1.0"
+style       = "popin"
+scale       = 0.8
 
-[animation.windows_move]     
+[animation.windows_move]
 curve = "spring:1,850"
 
 [animation.windows_resize]
 curve = "spring:1,850"
 
-[animation.workspaces]       
+[animation.windows_opacity]
+duration_ms = 180
+curve       = "0.05,0.9,0.1,1.0"
+
+# ── Workspaces and views ─────────────────────────────
+
+[animation.workspaces]
 style = "slide"
 curve = "spring:1,750"
 
-[animation.scratchpad]       
+[animation.scratchpad]
 curve = "spring:1,750"
 
 [animation.overview]
-curve = "spring:1,750"
+curve           = "spring:1,750"
 workspace_curve = "spring:1,850"
 
-[animation.layers]           
-enabled = true
-duration_ms = 160
-curve = "0.05,0.9,0.1,1.0"
+# ── Decorations and layers ───────────────────────────
 
-[animation.border]          
+[animation.border]
 duration_ms = 200
-curve = "0.05,0.9,0.1,1.0"
+curve       = "0.05,0.9,0.1,1.0"
 
-[animation.windows_opacity]
-duration_ms = 180
-curve = "0.05,0.9,0.1,1.0"
-
-
+[animation.layers]
+enabled     = true
+duration_ms = 160
+curve       = "0.05,0.9,0.1,1.0"

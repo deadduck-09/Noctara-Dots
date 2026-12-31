@@ -1,40 +1,50 @@
-
 #    ██╗      █████╗ ██╗   ██╗███████╗██████╗       ██████╗ ██╗   ██╗██╗     ███████╗███████╗
 #    ██║     ██╔══██╗╚██╗ ██╔╝██╔════╝██╔══██╗      ██╔══██╗██║   ██║██║     ██╔════╝██╔════╝
 #    ██║     ███████║ ╚████╔╝ █████╗  ██████╔╝█████╗██████╔╝██║   ██║██║     █████╗  ███████╗
 #    ██║     ██╔══██║  ╚██╔╝  ██╔══╝  ██╔══██╗╚════╝██╔══██╗██║   ██║██║     ██╔══╝  ╚════██║
 #    ███████╗██║  ██║   ██║   ███████╗██║  ██║      ██║  ██║╚██████╔╝███████╗███████╗███████║
 #    ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝      ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚══════╝╚══════╝
-#                                                                                            
 
+# Order matters: when two matching rules set the same key, the later one wins.
+
+# ── Noctalia blur ────────────────────────────────────
+
+# Base settings for all Noctalia surfaces.
 [[layer_rule]]
-match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
-blur = true
+match.namespace   = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur              = true
 blur_ignore_alpha = 0.4
-blur_popups = true
+blur_popups       = true
 
+# Live (non-optimized) blur for surfaces that open over windows.
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
-blur_optimized = false
+blur_optimized  = false
 
-# Delete this rule if you prefer them blurred.
+# Turns surface blur off again for everything except desktop widgets.
+# Delete this rule if you want them blurred.
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
-blur = false
-blur_optimized = false
+blur            = false
+blur_optimized  = false
 
-# live blur on the window switcher.
+# ── Window switcher ──────────────────────────────────
+
 [[layer_rule]]
 match.namespace = "noctalia-window-switcher"
-blur = true
-blur_optimized = false
+blur            = true
+blur_optimized  = false
 
-# Keep notifications visible locally but absent from screenshots and recordings.
+# ── Capture ──────────────────────────────────────────
+
+# Set to true to hide notifications from screenshots and recordings.
 [[layer_rule]]
 match.namespace = "^noctalia-notification$"
-block_capture = false
+block_capture   = false
+
+# ── Plugins ──────────────────────────────────────────
 
 [[layer_rule]]
 match.namespace = "^noctalia:plugins:wallpaperCarousel$"
-blur = true
-blur_optimized = false
+blur            = true
+blur_optimized  = false

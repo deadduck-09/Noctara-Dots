@@ -1,19 +1,25 @@
-
-#     ██████╗ ███████╗███╗   ██╗███████╗██████╗  █████╗ ██╗     
-#    ██╔════╝ ██╔════╝████╗  ██║██╔════╝██╔══██╗██╔══██╗██║     
-#    ██║  ███╗█████╗  ██╔██╗ ██║█████╗  ██████╔╝███████║██║     
-#    ██║   ██║██╔══╝  ██║╚██╗██║██╔══╝  ██╔══██╗██╔══██║██║     
+#     ██████╗ ███████╗███╗   ██╗███████╗██████╗  █████╗ ██╗
+#    ██╔════╝ ██╔════╝████╗  ██║██╔════╝██╔══██╗██╔══██╗██║
+#    ██║  ███╗█████╗  ██╔██╗ ██║█████╗  ██████╔╝███████║██║
+#    ██║   ██║██╔══╝  ██║╚██╗██║██╔══╝  ██╔══██╗██╔══██║██║
 #    ╚██████╔╝███████╗██║ ╚████║███████╗██║  ██║██║  ██║███████╗
 #     ╚═════╝ ╚══════╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝
-#                                                               
 
 [general]
+xwayland        = true
+show_cheatsheet = false   # skip the keybinds cheatsheet on startup
+
+# ── Autostart ────────────────────────────────────────
+
 autostart = [
+  # Shell and services
   "noctalia",
   "mpd-mpris",
   "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+
+  # Widgets
   "sh -c 'PATH=$HOME/.local/bin:$PATH exec qs -p $HOME/.config/quickshell/wallclock'",
+
+  # Scripts
   "bash ~/.config/umbriel/bin/tiling.sh",
 ]
-xwayland = true
-show_cheatsheet = false    #Skips the keybinds cheatsheet on startup
