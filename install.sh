@@ -382,7 +382,6 @@ phase_build_noctalia() {
     log_step "Checking for Noctalia Shell"
     if command -v noctalia &>/dev/null; then
         log_success "Noctalia is already installed."
-        ALREADY_PRESENT_PACKAGES+=("noctalia-git")
         return
     fi
 
@@ -520,12 +519,13 @@ phase_install_noctara_walls() {
 
 # Copies the Noctalia settings and queues a one-time plugin download for first login.
 setup_noctalia() {
-    if [ ! -f noctalia-settings.toml ]; then log_warn "noctalia-settings.toml missing, skipping."; return 0; fi
+    local src="local/state/noctalia/settings.toml"
+    if [ ! -f "$src" ]; then log_warn "$src missing, skipping."; return 0; fi
     if $DRY_RUN; then log_info "Dry Run: Would apply Noctalia settings and plugins."; return 0; fi
 
     local tmp hook="$HOME/.config/noctalia/zz-first-run.toml" run="$HOME/.local/bin/noctara-first-run"
     tmp=$(mktemp -d)
-    sed "s|/home/gigi/|$HOME/|g" noctalia-settings.toml > "$tmp/settings.toml"
+    sed "s|/home/gigi/|$HOME/|g" "$src" > "$tmp/settings.toml"
     cat > "$tmp/first-run" <<'EOF'
 #!/usr/bin/env bash
 # Runs after Noctalia starts; removes its own hook once every plugin is enabled.
