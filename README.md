@@ -130,7 +130,7 @@ Every compositor gets basic maintenance, compatibility fixes, and updates, thoug
 - **Hyprland:** A clean starting point with color syncing, keybindings, and plenty of room to make it your own.
 - **MangoWM:** A lighter starter setup focused on working basics and bug fixes without heavy extra layers.
 
-I'm just a college student maintaining this in my free time, so I can't port every single feature to every WM right away—PRs and ideas are always welcome! Check out `CONTRIBUTION.md` if you want to jump in.
+I'm just a college student maintaining this in my free time, so I can't port every single feature to every WM right away—PRs and ideas are always welcome! Check out `CONTRIBUTING.md` if you want to jump in.
 
 ---
 
