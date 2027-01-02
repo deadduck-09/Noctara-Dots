@@ -18,7 +18,7 @@ autostart = [
   "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
 
   # Widgets
-  "sh -c 'PATH=$HOME/.local/bin:$PATH exec qs -p $HOME/.config/quickshell/wallclock'",
+  "sh -c 'PATH=\"$HOME/.local/bin:$PATH\" exec \"$HOME/.local/bin/wallclock-rs\"'",
 
   # Scripts
   "bash ~/.config/umbriel/bin/tiling.sh",

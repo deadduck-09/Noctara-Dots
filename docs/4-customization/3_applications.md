@@ -8,24 +8,24 @@ tags:
   - noctara
   - apps
 ---
+
 # Applications
 
 Beyond the compositor and the Noctalia shell, Noctara-Dots wires together an editor, a media stack, file managers, system monitors, and a wallpaper-aware desktop clock. This note covers each one, what the config actually changes, and where the bodies are buried.
 
-| Application          | Destination                    |
-| -------------------- | ------------------------------ |
-| Neovim               | `~/.config/nvim`               |
-| mpv                  | `~/.config/mpv`                |
-| Yazi                 | `~/.config/yazi`               |
-| MPD                  | `~/.config/mpd`                |
-| rmpc                 | `~/.config/rmpc`               |
-| Sonora               | `~/.config/sonora`             |
-| Luciole              | `~/.config/luciole`            |
-| btop                 | `~/.config/btop`               |
-| cava                 | `~/.config/cava`               |
-| fastfetch            | `~/.config/fastfetch`          |
-| Quickshell wallclock | `~/.config/quickshell`         |
-| XDG portals          | `~/.config/xdg-desktop-portal` |
+| Application | Destination                    |
+| ----------- | ------------------------------ |
+| Neovim      | `~/.config/nvim`               |
+| mpv         | `~/.config/mpv`                |
+| Yazi        | `~/.config/yazi`               |
+| MPD         | `~/.config/mpd`                |
+| rmpc        | `~/.config/rmpc`               |
+| Sonora      | `~/.config/sonora`             |
+| Luciole     | `~/.config/luciole`            |
+| btop        | `~/.config/btop`               |
+| cava        | `~/.config/cava`               |
+| fastfetch   | `~/.config/fastfetch`          |
+| XDG portals | `~/.config/xdg-desktop-portal` |
 
 > [!note] Package names are guesses that happen to work on Arch
 > `PACKAGE_MAP` maps config module names to Arch packages (`neovim`, `sonora-bin`, `noctalia-git`, etc.). `rmpc` in particular lives on the AUR or in the official repos depending on your mirror and date; the installer tries `pacman` first and falls back to your AUR helper.
@@ -50,13 +50,13 @@ if ok then matugen.setup() end
 
 Leader is **Space**. Highlights from `core/keymaps.lua`:
 
-| Binding | Action |
-| --- | --- |
-| `jk` (insert) | Escape |
-| `<leader>nh` | Clear search highlights |
-| `<leader>+` / `<leader>-` | Increment / decrement number |
-| `<leader>sv`, `<leader>sh`, `<leader>se`, `<leader>sx` | Vertical split, horizontal split, equalize, close |
-| `<leader>to`, `tx`, `tn`, `tp`, `tf` | New tab, close tab, next/previous tab, current buffer in new tab |
+| Binding                                                | Action                                                           |
+| ------------------------------------------------------ | ---------------------------------------------------------------- |
+| `jk` (insert)                                          | Escape                                                           |
+| `<leader>nh`                                           | Clear search highlights                                          |
+| `<leader>+` / `<leader>-`                              | Increment / decrement number                                     |
+| `<leader>sv`, `<leader>sh`, `<leader>se`, `<leader>sx` | Vertical split, horizontal split, equalize, close                |
+| `<leader>to`, `tx`, `tn`, `tp`, `tf`                   | New tab, close tab, next/previous tab, current buffer in new tab |
 
 Plugin keymaps add window management, Telescope finders, nvim-tree toggling, LSP navigation, Git signs, and session save/restore. Run `:WhichKey` (with `<leader>`) once plugins finish installing; the which-key spec will list the rest without spoiling the discovery process.
 
@@ -64,32 +64,32 @@ Plugin keymaps add window management, Telescope finders, nvim-tree toggling, LSP
 
 The specs live in `lua/gigi/plugins/`:
 
-| File | Plugin | Notes |
-| --- | --- | --- |
-| `init.lua` | `plenary.nvim`, `vim-tmux-navigator` | Base dependencies |
-| `autopairs.lua` | `nvim-autopairs` | Treesitter-aware pairing, integrates with cmp |
-| `auto-session.lua` | `auto-session` | Auto-restore disabled; manual `<leader>wr` restore / `<leader>ws` save; suppresses `~/`, `~/Dev`, `~/Downloads`, `~/Documents`, `~/Desktop` |
-| `base16.lua` | `base16-nvim` | Loads priority 1000, applies Noctalia/matugen palette |
-| `bufferline.lua` | `bufferline.nvim` | Tabs mode, no separators |
-| `comment.lua` | `Comment.nvim` + `nvim-ts-context-commentstring` | Context-aware TSX/JSX/Svelte comments |
-| `dashboard.lua` | `dashboard-nvim` | Doom theme with ASCII art header (the big one stored inline in the file) |
-| `dressing.lua` | `dressing.nvim` | Loaded on VeryLazy |
-| `formatting.lua` | `conform.nvim` | Format on save: prettier for web/lang files, stylua for Lua, isort+black for Python |
-| `gitsigns.lua` | `gitsigns.nvim` | Hunk navigation `]h`/`[h`, stage/reset/undo/preview mappings |
-| `indent-backline.lua` | `indent-blankline.nvim` | `┊` indent character |
-| `lazygit.lua` | lazygit integration | Opens lazygit from inside Neovim |
-| `linting.lua` | Linter setup | See file for configured linters |
-| `lsp/mason.lua`, `lsp/lspconfig.lua` | `mason.nvim`, `mason-lspconfig`, `nvim-lspconfig` | Ensures Lua, TS, HTML, CSS, Tailwind, Svelte, GraphQL, Emmet, Prisma, and Pyright language servers; auto-installs missing ones; diagnostics signs and LSP keymaps |
-| `lualine.lua` | `lualine.nvim` | Statusline |
-| `nvim-cmp.lua` | `nvim-cmp` + buffer/path/LSP/LuaSnip sources | Completion |
-| `nvim-tree.lua` | `nvim-tree.lua` | Width 35, relative numbers, indent markers; disables netrw |
-| `substitute.lua` | `vim-substitute` | Better `:s` preview |
-| `surround.lua` | `nvim-surround` | Surround operations |
-| `telescope.lua` | `telescope.nvim` 0.1.x + fzf-native + web-devicons | Smart path display, insert-mode Ctrl+J/K/Q mappings, loads fzf extension |
-| `todo-comments.lua` | `todo-comments.nvim` | Highlight and search TODOs |
-| `trouble.lua` | `trouble.nvim` | Diagnostics/location list UI |
-| `vim-maximizer.lua` | `vim-maximizer` | Toggle maximizing a split |
-| `which-key.lua` | `which-key.nvim` | Keybinding hints |
+| File                                 | Plugin                                             | Notes                                                                                                                                                             |
+| ------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `init.lua`                           | `plenary.nvim`, `vim-tmux-navigator`               | Base dependencies                                                                                                                                                 |
+| `autopairs.lua`                      | `nvim-autopairs`                                   | Treesitter-aware pairing, integrates with cmp                                                                                                                     |
+| `auto-session.lua`                   | `auto-session`                                     | Auto-restore disabled; manual `<leader>wr` restore / `<leader>ws` save; suppresses `~/`, `~/Dev`, `~/Downloads`, `~/Documents`, `~/Desktop`                       |
+| `base16.lua`                         | `base16-nvim`                                      | Loads priority 1000, applies Noctalia/matugen palette                                                                                                             |
+| `bufferline.lua`                     | `bufferline.nvim`                                  | Tabs mode, no separators                                                                                                                                          |
+| `comment.lua`                        | `Comment.nvim` + `nvim-ts-context-commentstring`   | Context-aware TSX/JSX/Svelte comments                                                                                                                             |
+| `dashboard.lua`                      | `dashboard-nvim`                                   | Doom theme with ASCII art header (the big one stored inline in the file)                                                                                          |
+| `dressing.lua`                       | `dressing.nvim`                                    | Loaded on VeryLazy                                                                                                                                                |
+| `formatting.lua`                     | `conform.nvim`                                     | Format on save: prettier for web/lang files, stylua for Lua, isort+black for Python                                                                               |
+| `gitsigns.lua`                       | `gitsigns.nvim`                                    | Hunk navigation `]h`/`[h`, stage/reset/undo/preview mappings                                                                                                      |
+| `indent-backline.lua`                | `indent-blankline.nvim`                            | `┊` indent character                                                                                                                                              |
+| `lazygit.lua`                        | lazygit integration                                | Opens lazygit from inside Neovim                                                                                                                                  |
+| `linting.lua`                        | Linter setup                                       | See file for configured linters                                                                                                                                   |
+| `lsp/mason.lua`, `lsp/lspconfig.lua` | `mason.nvim`, `mason-lspconfig`, `nvim-lspconfig`  | Ensures Lua, TS, HTML, CSS, Tailwind, Svelte, GraphQL, Emmet, Prisma, and Pyright language servers; auto-installs missing ones; diagnostics signs and LSP keymaps |
+| `lualine.lua`                        | `lualine.nvim`                                     | Statusline                                                                                                                                                        |
+| `nvim-cmp.lua`                       | `nvim-cmp` + buffer/path/LSP/LuaSnip sources       | Completion                                                                                                                                                        |
+| `nvim-tree.lua`                      | `nvim-tree.lua`                                    | Width 35, relative numbers, indent markers; disables netrw                                                                                                        |
+| `substitute.lua`                     | `vim-substitute`                                   | Better `:s` preview                                                                                                                                               |
+| `surround.lua`                       | `nvim-surround`                                    | Surround operations                                                                                                                                               |
+| `telescope.lua`                      | `telescope.nvim` 0.1.x + fzf-native + web-devicons | Smart path display, insert-mode Ctrl+J/K/Q mappings, loads fzf extension                                                                                          |
+| `todo-comments.lua`                  | `todo-comments.nvim`                               | Highlight and search TODOs                                                                                                                                        |
+| `trouble.lua`                        | `trouble.nvim`                                     | Diagnostics/location list UI                                                                                                                                      |
+| `vim-maximizer.lua`                  | `vim-maximizer`                                    | Toggle maximizing a split                                                                                                                                         |
+| `which-key.lua`                      | `which-key.nvim`                                   | Keybinding hints                                                                                                                                                  |
 
 `lazy-lock.json` pins plugin commits for reproducibility. `stylua.toml` configures the formatter for the Lua config itself.
 
@@ -124,25 +124,6 @@ Keybinds in the RON file cover the usual: `q` quit, `?` help, `:` command mode, 
 - `themes/noctalia.jsonc`: generated theme. Because the key colors in `config.jsonc` are hardcoded, the theme file alone does not recolor keys; either remove `keyColor` entries or use `fastfetch --config` overrides if you want pure theme-driven output.
 
 `pokefetch` (see [Terminal](4-customization/2_terminal.md) --> Pokefetch) uses fastfetch under the hood with a blank raw logo sized to the Pokémon GIF box.
-
-## Quickshell wallclock
-
-`configs/quickshell/wallclock/` is a standalone Quickshell (`qs`) widget that places a large clock on the wallpaper, matching Noctalia's colors and fonts and trying to find a "calm" corner of the image. It is started by Niri, Hyprland, and Umbriel with:
-
-```bash
-sh -c 'PATH=$HOME/.local/bin:$PATH exec qs -p $HOME/.config/quickshell/wallclock'
-```
-
-### How it works
-
-- `shell.qml` is a single-file `ShellRoot` for Quickshell. It parses the Noctalia state TOML with a small `tomlScan` reader (to find font, colors, wallpaper path), merges nested tables, and picks a font in priority order: desktop clock widget font, then `bar.Utils` font, then any bar font.
-- `timeScale = 0.17` sets clock height as 17% of screen height. `inset` reserves 44px on the left under shell chrome, `marginFrac = 0.04` keeps it off the usable-area edges.
-- Lighting/edge analysis chooses a row in order `top`, `bottom`, `middle` and nudges horizontally (`colBias` prefers the right). Springs (`stiffness 800`, `damping 0.5`) animate position; `fadeMs = 0` makes color swaps instant on reload.
-- It reads `settings.json` for manual placement, mask, date, scale, and time format: `manual: false`, `manualX/Y` roughly `0.77/0.18`, `mask: false`, `showDate: false`, `sizeScale: 1.6`, `timeFormat: "HH:mm"`.
-- A depth-mask feature (`mask`, `maskModel: "u2netp"`, `maskKeep: 4`) can cut out the wallpaper subject with `rembg` models (`u2netp` 4 MB, `silueta` 43 MB, `isnet-general-use` 170 MB) and draw it above the clock. It is off in the shipped settings.
-- Noctalia's `wallclock` user template (`configs/noctalia/wallclock.toml`) renders the colors it reads to `~/.cache/wallclock/colors.json`; the template input is `configs/noctalia/templates/wallclock.json`. 
-
-The widget ships **no date** by default (`showDate: false`). Enable it in `settings.json` or via whatever edit panel the QML exposes (`mask` toggle is mentioned in comments).
 
 ---
 

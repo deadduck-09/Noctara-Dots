@@ -88,7 +88,7 @@ declare -A PACKAGE_MAP=(
 )
 
 CURRENT_STEP=0
-TOTAL_STEPS=10
+TOTAL_STEPS=11
 
 INSTALLED_CONFIGS=()
 SKIPPED_CONFIGS=()
@@ -521,6 +521,70 @@ phase_install_noctara_walls() {
     rm -rf "$tmp"
 }
 
+# Wallclock comes from its GitHub release and installs into ~/.local/bin.
+# To update: change the version and checksum (the .sha256 file in the release).
+readonly WALLCLOCK_VERSION="0.3.1"
+readonly WALLCLOCK_SHA256="89f720477f88f5160f2e1e5a256baa19e81c5ad18c69f12293344c302bc684fb"
+
+# rembg powers the clock's depth mask. It is optional, so a failure is never fatal.
+install_rembg() {
+    if command -v rembg &>/dev/null || [ -x "$HOME/.local/bin/rembg" ]; then
+        log_success "rembg is already installed."
+        ALREADY_PRESENT_PACKAGES+=("rembg")
+        return 0
+    fi
+    log_info "Installing rembg (a large download)..."
+    if { command -v uv &>/dev/null || install_pkg uv; } \
+        && uv tool install --python 3.13 "rembg[cpu,cli]" >>"$LOG_FILE" 2>&1; then
+        log_success "rembg installed."
+        INSTALLED_PACKAGES+=("rembg")
+    else
+        log_fail "Could not install rembg. The clock works, but without the depth mask."
+        FAILED_PACKAGES+=("rembg")
+    fi
+}
+
+phase_install_wallclock() {
+    log_step "Installing Wallclock"
+    local name="wallclock-rs-${WALLCLOCK_VERSION}-x86_64-linux"
+    local url="https://github.com/deadduck-09/Wallclock-rs/releases/download/v${WALLCLOCK_VERSION}/${name}.tar.gz"
+    local stamp="$LOG_DIR/wallclock.version" tmp dep
+
+    if $DRY_RUN; then log_info "Dry Run: Would install Wallclock ${WALLCLOCK_VERSION} and rembg"; return 0; fi
+    if ! $HAS_INTERNET; then log_warn "Offline. Skipping Wallclock."; return 0; fi
+    if [ "$(uname -m)" != "x86_64" ]; then
+        log_warn "Wallclock is only built for x86_64. Skipping."
+        return 0
+    fi
+
+    for dep in libxkbcommon fontconfig; do
+        pacman -Q "$dep" &>/dev/null || install_pkg "$dep" || log_warn "Install $dep manually."
+    done
+
+    if [ -x "$HOME/.local/bin/wallclock-rs" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$WALLCLOCK_VERSION" ]; then
+        log_success "Wallclock ${WALLCLOCK_VERSION} is already installed."
+        ALREADY_PRESENT_PACKAGES+=("wallclock-rs")
+    else
+        tmp=$(mktemp -d)
+        if curl -fL --retry 3 -o "$tmp/$name.tar.gz" "$url" 2>>"$LOG_FILE" \
+            && echo "${WALLCLOCK_SHA256}  $tmp/$name.tar.gz" | sha256sum -c --status \
+            && tar -xzf "$tmp/$name.tar.gz" -C "$tmp" 2>>"$LOG_FILE" \
+            && "$tmp/$name/install.sh" >>"$LOG_FILE" 2>&1; then
+            echo "$WALLCLOCK_VERSION" > "$stamp"
+            log_success "Wallclock installed."
+            INSTALLED_PACKAGES+=("wallclock-rs")
+        else
+            log_fail "Could not install Wallclock. See the log."
+            FAILED_PACKAGES+=("wallclock-rs")
+            rm -rf "$tmp"
+            return 0
+        fi
+        rm -rf "$tmp"
+    fi
+
+    install_rembg
+}
+
 # Copies the Noctalia settings and queues a one-time plugin download for first login.
 setup_noctalia() {
     local src="local/state/noctalia/settings.toml"
@@ -930,6 +994,7 @@ run_orchestrated_installer() {
     phase_inspect_dependencies
     phase_resolve_dependencies
     phase_install_noctara_walls
+    phase_install_wallclock
     phase_deploy_configs "$interactive"
     phase_install_shell_config
     phase_signal_environments
