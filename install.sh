@@ -521,10 +521,8 @@ phase_install_noctara_walls() {
     rm -rf "$tmp"
 }
 
-# Wallclock comes from its GitHub release and installs into ~/.local/bin.
-# To update: change the version and checksum (the .sha256 file in the release).
-readonly WALLCLOCK_VERSION="0.3.1"
-readonly WALLCLOCK_SHA256="89f720477f88f5160f2e1e5a256baa19e81c5ad18c69f12293344c302bc684fb"
+# Wallclock installs into ~/.local/bin from its newest GitHub release.
+readonly WALLCLOCK_REPO="https://github.com/deadduck-09/Wallclock-rs"
 
 # rembg powers the clock's depth mask. It is optional, so a failure is never fatal.
 install_rembg() {
@@ -546,11 +544,9 @@ install_rembg() {
 
 phase_install_wallclock() {
     log_step "Installing Wallclock"
-    local name="wallclock-rs-${WALLCLOCK_VERSION}-x86_64-linux"
-    local url="https://github.com/deadduck-09/Wallclock-rs/releases/download/v${WALLCLOCK_VERSION}/${name}.tar.gz"
-    local stamp="$LOG_DIR/wallclock.version" tmp dep
+    local stamp="$LOG_DIR/wallclock.version" latest version name url tmp dep
 
-    if $DRY_RUN; then log_info "Dry Run: Would install Wallclock ${WALLCLOCK_VERSION} and rembg"; return 0; fi
+    if $DRY_RUN; then log_info "Dry Run: Would install the latest Wallclock and rembg"; return 0; fi
     if ! $HAS_INTERNET; then log_warn "Offline. Skipping Wallclock."; return 0; fi
     if [ "$(uname -m)" != "x86_64" ]; then
         log_warn "Wallclock is only built for x86_64. Skipping."
@@ -561,23 +557,31 @@ phase_install_wallclock() {
         pacman -Q "$dep" &>/dev/null || install_pkg "$dep" || log_warn "Install $dep manually."
     done
 
-    if [ -x "$HOME/.local/bin/wallclock-rs" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$WALLCLOCK_VERSION" ]; then
-        log_success "Wallclock ${WALLCLOCK_VERSION} is already installed."
+    # /releases/latest redirects to .../releases/tag/vX.Y.Z
+    latest=$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' "$WALLCLOCK_REPO/releases/latest" 2>>"$LOG_FILE") || latest=""
+    version="${latest##*/v}"
+    name="wallclock-rs-${version}-x86_64-linux"
+    url="$WALLCLOCK_REPO/releases/download/v${version}/${name}.tar.gz"
+
+    if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        log_fail "Could not find the latest Wallclock release."
+        FAILED_PACKAGES+=("wallclock-rs")
+    elif [ -x "$HOME/.local/bin/wallclock-rs" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$version" ]; then
+        log_success "Wallclock ${version} is already installed."
         ALREADY_PRESENT_PACKAGES+=("wallclock-rs")
     else
         tmp=$(mktemp -d)
         if curl -fL --retry 3 -o "$tmp/$name.tar.gz" "$url" 2>>"$LOG_FILE" \
-            && echo "${WALLCLOCK_SHA256}  $tmp/$name.tar.gz" | sha256sum -c --status \
+            && curl -fL --retry 3 -o "$tmp/$name.tar.gz.sha256" "$url.sha256" 2>>"$LOG_FILE" \
+            && (cd "$tmp" && sha256sum -c --status "$name.tar.gz.sha256") \
             && tar -xzf "$tmp/$name.tar.gz" -C "$tmp" 2>>"$LOG_FILE" \
             && "$tmp/$name/install.sh" >>"$LOG_FILE" 2>&1; then
-            echo "$WALLCLOCK_VERSION" > "$stamp"
-            log_success "Wallclock installed."
+            echo "$version" > "$stamp"
+            log_success "Wallclock ${version} installed."
             INSTALLED_PACKAGES+=("wallclock-rs")
         else
-            log_fail "Could not install Wallclock. See the log."
+            log_fail "Could not install Wallclock ${version}. See the log."
             FAILED_PACKAGES+=("wallclock-rs")
-            rm -rf "$tmp"
-            return 0
         fi
         rm -rf "$tmp"
     fi
